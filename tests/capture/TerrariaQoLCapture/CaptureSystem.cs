@@ -76,9 +76,8 @@ public class CaptureSystem : ModSystem
     private bool graveyardBuilt;
     private Vector2 cameraFocus;
     private float zoom = 2f;
-    private NPC pinned;
-    private Vector2 pinnedPosition;
     private Vector2 mouseTarget;
+    private bool timedOut;
 
     public override void Load()
     {
@@ -207,7 +206,11 @@ public class CaptureSystem : ModSystem
         }
         else if (timer > ShotTimeout)
         {
-            Fail($"{ShotFiles[shotIndex]} never finished");
+            // Save the frame anyway so every image can be judged, and fail the run once all shots are taken.
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never finished");
+            timedOut = true;
+            waitingForSave = true;
+            pendingFile = ShotFiles[shotIndex];
         }
     }
 
@@ -243,7 +246,6 @@ public class CaptureSystem : ModSystem
         phase = 0;
         timer = 0;
         waitingForSave = false;
-        pinned = null;
         if (index == ResourcePackShot)
         {
             BeginResourcePackShot();
@@ -265,10 +267,10 @@ public class CaptureSystem : ModSystem
         Main.hoverItemName = "";
         Main.mouseText = false;
         Main.chatMonitor.Clear();
-        Main.MouseShowBuildingGrid = false;
+        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot;
         Main.SmartCursorWanted_Mouse = false;
         Main.GameZoomTarget = 1f;
-        Main.UIScale = showUi ? 1.5f : 1f;
+        Main.UIScale = index is CursorShot or CursorOpaqueShot ? 1.5f : 1f;
         SetMouse(4000, 4000);
 
         Player player = Main.LocalPlayer;
@@ -286,23 +288,19 @@ public class CaptureSystem : ModSystem
             BuildGraveyard();
             graveyardBuilt = true;
         }
-        else if (index == CursorShot)
-        {
-            BuildCamp();
-        }
 
         switch (index)
         {
             case CursorShot:
             case CursorOpaqueShot:
-                Frame(player, 3f, 5f * 16f, 0);
-                SpawnPinnedSlime(player);
+                Frame(player, 5f, 0f, 0);
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(4f, -14f) - cameraFocus) * zoom;
                 break;
             case GridShot:
             case GridFullShot:
                 player.direction = -1;
                 Frame(player, 3.4f, 0f, 11, absoluteFocusX: baseX * 16f + 24f);
-                Vector2 target = new((baseX + 5) * 16f + 8f, (groundY - 8) * 16f + 8f);
+                Vector2 target = new((baseX + 6) * 16f + 8f, (groundY - 10) * 16f + 8f);
                 mouseTarget = target - (cameraFocus - new Vector2(Main.screenWidth, Main.screenHeight) / 2f).Floor();
                 break;
             case DustShot:
@@ -311,7 +309,7 @@ public class CaptureSystem : ModSystem
                 break;
             case FogVanillaShot:
             case FogShot:
-                Frame(player, 2.4f, 9f * 16f, -2);
+                Frame(player, 2.4f, 8f * 16f, 2);
                 break;
             default:
                 Frame(player, 2f, 0f, 0);
@@ -424,16 +422,6 @@ public class CaptureSystem : ModSystem
         cameraFocus = new Vector2(focusX, groundY * 16f - (GroundLine - 0.5f) * Main.screenHeight / zoom);
     }
 
-    private void SpawnPinnedSlime(Player player)
-    {
-        int index = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("capture"), (int)player.Center.X + 8 * 16, groundY * 16, NPCID.BlueSlime);
-        pinned = Main.npc[index];
-        pinnedPosition = new Vector2(player.Center.X + 8 * 16 - pinned.width / 2f, groundY * 16f - pinned.height);
-        Vector2 slimeCenter = pinnedPosition + pinned.Size / 2f;
-        Vector2 screenCentre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-        mouseTarget = screenCentre + (slimeCenter - cameraFocus) * zoom + new Vector2(-6f, -4f);
-    }
-
     private void SetMouse(float x, float y)
     {
         Main.mouseX = (int)x;
@@ -460,7 +448,7 @@ public class CaptureSystem : ModSystem
         InGameNotificationsTracker.Clear();
         foreach (NPC npc in Main.npc)
         {
-            if (npc.active && npc != pinned)
+            if (npc.active)
             {
                 npc.active = false;
             }
@@ -479,13 +467,6 @@ public class CaptureSystem : ModSystem
         foreach (PopupText text in Main.popupText)
         {
             text.active = false;
-        }
-
-        if (pinned != null && pinned.active)
-        {
-            pinned.position = pinnedPosition;
-            pinned.velocity = Vector2.Zero;
-            pinned.life = pinned.lifeMax;
         }
 
         switch (shotIndex)
@@ -668,34 +649,22 @@ public class CaptureSystem : ModSystem
         }
     }
 
-    /// <summary>Places furniture on the first free spot in a column range, so natural trees and slopes never block it.</summary>
-    private bool TryPlace(int type, int style, int fromOffset, int toOffset)
+    private void BuildGraveyard()
     {
-        for (int x = baseX + fromOffset; x <= baseX + toOffset; x++)
+        int placed = 0;
+        for (int offset = 7; offset <= 26 && placed < 6; offset++)
         {
-            if (WorldGen.PlaceObject(x, groundY - 1, type, true, style))
+            if (WorldGen.PlaceObject(baseX + offset, groundY - 1, TileID.Tombstones, true, placed % 5 + 1))
             {
-                WorldGen.RangeFrame(x - 4, groundY - 6, x + 4, groundY + 1);
-                return true;
+                WorldGen.RangeFrame(baseX + offset - 3, groundY - 4, baseX + offset + 3, groundY + 1);
+                placed++;
+                offset += 2;
             }
         }
 
-        Mod.Logger.Warn($"{Prefix} could not place tile {type} between {fromOffset} and {toOffset}");
-        return false;
-    }
-
-    private void BuildCamp()
-    {
-        TryPlace(TileID.Campfire, 0, -9, -4);
-        TryPlace(TileID.WorkBenches, 0, -16, -11);
-        TryPlace(TileID.Containers, 0, 14, 18);
-    }
-
-    private void BuildGraveyard()
-    {
-        for (int i = 0; i < 6; i++)
+        if (placed < 4)
         {
-            TryPlace(TileID.Tombstones, i % 5 + 1, 4 + i * 3, 6 + i * 3);
+            Mod.Logger.Warn($"{Prefix} placed only {placed} tombstones");
         }
     }
 
@@ -1004,6 +973,12 @@ public class CaptureSystem : ModSystem
         timer = 0;
         if (savedCount >= ShotFiles.Length)
         {
+            if (timedOut)
+            {
+                Fail("a shot never finished, see UNCLEAR lines");
+                return;
+            }
+
             done = true;
             Mod.Logger.Info($"{Prefix} DONE");
             Main.instance.Exit();

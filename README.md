@@ -6,7 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![The default Translucent cursor fades to 60% over a slime, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
+![The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
 
 ## Install
 
@@ -46,9 +46,9 @@ Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the 
 
 Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
 
-![The tile grid at the default 50% while building the last wall of a wooden house.](docs/screenshots/tile-grid.png)
+![The tile grid at the default 50% around the tile the player is about to build on.](docs/screenshots/tile-grid.png)
 
-![The same spot with the grid at 100%, the vanilla strength.](docs/screenshots/tile-grid-full.png)
+![The same tile with the grid at 100%, the vanilla strength.](docs/screenshots/tile-grid-full.png)
 
 ## Particle effects
 

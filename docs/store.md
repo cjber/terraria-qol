@@ -2,7 +2,7 @@
 
 Terraria Quality of Life collects six interface and client options into one tModLoader mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options share one config with a section per feature, and each can be turned off.
 
-![The default Translucent cursor fades to 60% over a slime, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
+![The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
 
 ## Cursor and held item
 
@@ -14,9 +14,9 @@ Set the cursor to Opaque, Translucent (60%, the default), Near-transparent (25%)
 
 Set the tile grid from 0% to 100% in steps of 5, with 50% by default; 100% matches vanilla and 0% hides the grid while leaving the vanilla Tile Grid setting on. Fade while moving sets how strongly the grid fades while walking from 100% (vanilla) to 0% (keep the chosen opacity while moving). Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid with a chat line, and holding `\` shows it at 100% even while hidden. Rebind both under Controls > Mod Keybinds, or turn Enable tile grid options off to leave the grid vanilla.
 
-![The tile grid at the default 50% while building the last wall of a wooden house.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid.png)
+![The tile grid at the default 50% around the tile the player is about to build on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid.png)
 
-![The same spot with the grid at 100%, the vanilla strength.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid-full.png)
+![The same tile with the grid at 100%, the vanilla strength.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid-full.png)
 
 ## Particle effects
 

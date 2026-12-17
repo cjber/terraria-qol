@@ -14,7 +14,7 @@
     {
       "file": "docs/screenshots/cursor.png",
       "title": "Fading cursor with held item",
-      "description": "The default Translucent cursor fades to 60% over a slime, with the held Gold Broadsword icon beside it."
+      "description": "The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it."
     },
     {
       "file": "docs/screenshots/cursor-opaque.png",
@@ -24,12 +24,12 @@
     {
       "file": "docs/screenshots/tile-grid.png",
       "title": "Tile grid at 50%",
-      "description": "The tile grid at the default 50% while building the last wall of a wooden house."
+      "description": "The tile grid at the default 50% around the tile the player is about to build on."
     },
     {
       "file": "docs/screenshots/tile-grid-full.png",
       "title": "Tile grid at 100%",
-      "description": "The same spot with the grid at 100%, the vanilla strength."
+      "description": "The same tile with the grid at 100%, the vanilla strength."
     },
     {
       "file": "docs/screenshots/particles-visible.png",
