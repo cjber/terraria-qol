@@ -16,7 +16,6 @@ if [[ ! -f dist/terraria-qol.tmod ]]; then
   exit 1
 fi
 
-shots=(cursor tile-grid particles-visible particles-suppressed fog pvp-lock)
 save=$PWD/.tml-save/capture
 scratch=${SCRATCH_DIR:-$HOME/.cache/agent-scratch/terraria-qol-capture}
 out=$scratch/out
@@ -270,7 +269,7 @@ fifo=$scratch/gen.stdin
 mkfifo "$fifo"
 exec 3<>"$fifo"
 port=$((20000 + (RANDOM % 20000)))
-( cd "$run_tml" && exec env -u TERRARIA_QOL_CAPTURE -u TERRARIA_QOL_CAPTURE_MENU -u TERRARIA_QOL_CAPTURE_DIR \
+( cd "$run_tml" && exec env -u TERRARIA_QOL_CAPTURE -u TERRARIA_QOL_CAPTURE_DIR \
     dotnet "$run_tml/tModLoader.dll" -server -nosteam -tmlsavedirectory "$save" -modpath "$save/Mods" \
     -world "$save/Worlds/$world.wld" -autocreate 1 -seed terraria-qol-capture -worldname "$world" -port "$port" ) \
   <&3 > "$genlog" 2>&1 &
@@ -317,7 +316,6 @@ run_client() {
     export TERRARIA_QOL_CAPTURE_DIR="'"$out"'"
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
-    unset TERRARIA_QOL_CAPTURE_MENU
     exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam \
       -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods" \
       -skipselect "Capture:$CAPTURE_WORLD"
