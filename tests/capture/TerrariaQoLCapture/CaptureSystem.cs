@@ -144,13 +144,15 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot))
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot))
         {
             return;
         }
 
-        // The cursor shots show the cursor alone: no hotbar, item name or life bar.
-        layers.RemoveAll(layer => layer.Name is "Vanilla: Hotbar" or "Vanilla: Resource Bars");
+        // These shots show only the cursor or the tile grid: no hotbar, item name, life bar or tooltips.
+        layers.RemoveAll(layer => layer.Name.StartsWith("Vanilla:", StringComparison.Ordinal)
+            && !layer.Name.Contains("Cursor") && !layer.Name.Contains("Tile Grid")
+            && !layer.Name.Contains("Interface Logic") && !layer.Name.Contains("Hide UI"));
     }
 
     public override void ModifyScreenPosition()
@@ -271,7 +273,7 @@ public class CaptureSystem : ModSystem
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or PvpShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or PvpShot;
         Main.hideUI = !showUi;
         Main.playerInventory = false;
         Main.HoverItem = new Item();
