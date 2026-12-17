@@ -62,7 +62,7 @@ public class GridOpacitySystem : ModSystem
     {
         QoLConfig config = ModContent.GetInstance<QoLConfig>();
         if (config == null)
-            return GridOpacity.MaxPercent;
+            return GridOpacity.VanillaPercent;
         bool peek = TerrariaQoL.PeekTileGridKeybind?.Current == true;
         bool hidden = Instance?.GridHidden == true;
         bool bossAlive = false;

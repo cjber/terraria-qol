@@ -375,7 +375,7 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "CursorHeldItemScale", 1f);
         SetConfig(config, "CursorHeldItemOpacityPercent", 100);
         SetConfig(config, "TileGridEnabled", true);
-        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot or LeadBuildShot or LeadDuskShot ? 100 : 50);
+        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot ? 100 : index is LeadBuildShot or LeadDuskShot ? 300 : 50);
         SetConfig(config, "TileGridMovementFadePercent", 100);
         SetConfig(config, "TileGridHideDuringBosses", false);
         SetConfig(config, "ParticleEffectsEnabled", index == DustSuppressedShot);
@@ -701,8 +701,8 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>
-    /// Lead candidate: a two-storey painted house in a Hallow meadow, finished on the left and still open on the right,
-    /// with the tile grid over the next tile to place.
+    /// Lead candidate: a two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
+    /// player standing on the upper floor and the tile grid over the next block of the right-hand wall.
     /// </summary>
     private void StageLeadBuild(Player player)
     {
@@ -718,63 +718,94 @@ public class CaptureSystem : ModSystem
             }
 
             BuildUpperStorey();
+            SolidifyGround();
         }
 
+        int floor = groundY - 8;
+        Frame(player, 3f, 0f, 6, absoluteFocusX: (baseX + 3) * 16f, groundLine: 0.83f);
+        player.position.Y = floor * 16f - player.height;
         player.direction = 1;
-        Frame(player, 2.5f, 0f, 12, absoluteFocusX: (baseX + 2) * 16f, groundLine: 0.83f);
-        Vector2 target = new((baseX + 5) * 16f + 8f, (groundY - 15) * 16f + 8f);
+        player.fallStart = player.fallStart2 = floor;
+        Vector2 target = new((baseX + 8) * 16f + 8f, (floor - 4) * 16f + 8f);
         mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
+    }
+
+    /// <summary>Squares off every ground tile under the build, so no sloped tile leaves a dark pocket in the dirt.</summary>
+    private void SolidifyGround()
+    {
+        for (int x = baseX - 16; x <= baseX + 16; x++)
+        {
+            for (int y = groundY; y <= groundY + 8; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                tile.Slope = SlopeType.Solid;
+                tile.IsHalfBlock = false;
+            }
+        }
+
+        WorldGen.RangeFrame(baseX - 18, groundY, baseX + 18, groundY + 10);
     }
 
     private void BuildUpperStorey()
     {
         int left = baseX - 9;
         int floor = groundY - 8;
-        int top = floor - 7;
+        int top = floor - 6;
+        for (int x = baseX + 4; x <= baseX + 8; x++)
+        {
+            SetTile(x, floor, TileID.WoodBlock);
+        }
+
         for (int y = top; y <= floor; y++)
         {
             SetTile(left, y, TileID.WoodBlock);
+        }
+
+        // The right-hand wall is built up to four tiles, the roof stops two tiles short of it.
+        for (int y = floor - 3; y <= floor; y++)
+        {
             SetTile(baseX + 8, y, TileID.WoodBlock);
         }
 
-        for (int x = left; x <= baseX + 8; x++)
+        for (int x = left; x <= baseX + 2; x++)
         {
-            SetTile(x, top, x <= baseX + 1 ? TileID.RedBrick : TileID.WoodBlock);
-            if (x > baseX + 1 && x < baseX + 8)
-            {
-                Tile gap = Main.tile[x, top];
-                gap.HasTile = false;
-            }
+            SetTile(x, top, TileID.RedBrick);
         }
 
+        // Warm planked walls, finished on the left of the storey and open on the right.
         for (int x = left + 1; x <= baseX + 7; x++)
         {
             for (int y = top + 1; y < floor; y++)
             {
-                if (x > baseX + 1 && y < floor - 2)
+                if (x > baseX + 2 && y < floor - 3)
                 {
                     continue;
                 }
 
-                Main.tile[x, y].WallType = WallID.Planked;
+                Main.tile[x, y].WallType = WallID.Wood;
             }
         }
 
-        // Painted walls and blocks, one colour per two columns.
+        for (int x = left + 1; x < baseX + 8; x++)
+        {
+            for (int y = floor + 1; y < groundY; y++)
+            {
+                if (Main.tile[x, y].WallType != 0)
+                {
+                    Main.tile[x, y].WallType = WallID.Wood;
+                }
+            }
+        }
+
+        // Painted trim: one colour per block.
         for (int x = left; x <= baseX + 8; x++)
         {
-            for (int y = top; y < groundY; y++)
+            for (int y = top; y <= groundY; y++)
             {
                 Tile tile = Main.tile[x, y];
-                byte paint = (byte)(1 + (x - left) / 2 % 9);
-                if (tile.WallType != 0)
-                {
-                    tile.WallColor = paint;
-                }
-
                 if (tile.HasTile && tile.TileType is TileID.WoodBlock or TileID.RedBrick)
                 {
-                    tile.TileColor = (byte)(1 + (x + y) % 9);
+                    tile.TileColor = (byte)(1 + (x * 3 + y) % 9);
                 }
             }
         }
@@ -782,8 +813,7 @@ public class CaptureSystem : ModSystem
         WorldGen.RangeFrame(left - 2, top - 2, baseX + 10, groundY + 2);
         PlaceAt(TileID.Chandeliers, 0, -4, top + 1);
         PlaceAt(TileID.Torches, 0, -8, floor - 3);
-        PlaceAt(TileID.Torches, 0, 0, floor - 3);
-        PlaceAt(TileID.Torches, 0, 7, floor - 3);
+        PlaceAt(TileID.Torches, 0, 1, floor - 3);
         PlaceAt(TileID.Bookcases, 0, -7, floor - 1);
         PlaceAt(TileID.Tables, 1, -3, floor - 1);
         PlaceAt(TileID.Chairs, 0, -5, floor - 1);

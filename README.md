@@ -44,7 +44,7 @@ Show held item draws the selected hotbar item icon next to the cursor in a world
 
 ## Tile grid
 
-Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 100% in steps of 5, with 50% as the default; 100% matches vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
+Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 300% in steps of 5, with 50% as the default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
 
 Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
 

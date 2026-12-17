@@ -14,7 +14,7 @@ Set the cursor to Opaque, Translucent (60%, the default), Near-transparent (25%)
 
 ## Tile grid
 
-Set the tile grid from 0% to 100% in steps of 5, with 50% by default; 100% matches vanilla and 0% hides the grid while leaving the vanilla Tile Grid setting on. Fade while moving sets how strongly the grid fades while walking from 100% (vanilla) to 0% (keep the chosen opacity while moving). Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid with a chat line, and holding `\` shows it at 100% even while hidden. Rebind both under Controls > Mod Keybinds, or turn Enable tile grid options off to leave the grid vanilla.
+Set the tile grid from 0% to 300% in steps of 5, with 50% by default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla Tile Grid setting on. Fade while moving sets how strongly the grid fades while walking from 100% (vanilla) to 0% (keep the chosen opacity while moving). Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid with a chat line, and holding `\` shows it at 100% even while hidden. Rebind both under Controls > Mod Keybinds, or turn Enable tile grid options off to leave the grid vanilla.
 
 ![The tile grid at the default 50% around the tile the player is about to build on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid.png)
 

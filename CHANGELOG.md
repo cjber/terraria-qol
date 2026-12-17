@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Redrew the mod icon as a single Terraria-style cursor.
+- Grid opacity now goes up to 300%, so the tile grid can be drawn brighter than vanilla over sky and light walls. Fade while moving stays at 0% to 100%.
 
 ### Fixed
 

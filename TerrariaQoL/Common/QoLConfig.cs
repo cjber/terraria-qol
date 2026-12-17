@@ -52,7 +52,7 @@ public class QoLConfig : ModConfig
     public int TileGridOpacityPercent { get; set; } = GridOpacity.DefaultPercent;
 
     [DefaultValue(GridOpacity.DefaultMovementFadePercent)]
-    [Range(GridOpacity.MinPercent, GridOpacity.MaxPercent)]
+    [Range(GridOpacity.MinPercent, GridOpacity.VanillaPercent)]
     [Increment(5)]
     [Slider]
     public int TileGridMovementFadePercent { get; set; } = GridOpacity.DefaultMovementFadePercent;
