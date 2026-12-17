@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+.tml-save/
+.cache/
+*.tmod
+.vs/
+.idea/
+*.user
+.dotnet-home/
