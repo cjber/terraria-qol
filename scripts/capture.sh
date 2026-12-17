@@ -11,9 +11,8 @@ if [[ ! -f $tml/tModLoader.dll || ! -f $tml/tMLMod.targets ]]; then
   echo "tModLoader not found at $tml (set TML_DIR to your tModLoader install)" >&2
   exit 1
 fi
-if [[ ! -f dist/terraria-qol.tmod ]]; then
-  echo "dist/terraria-qol.tmod not found: run scripts/gate.sh first" >&2
-  exit 1
+if [[ ! -f dist/terraria-qol.tmod || -n $(find TerrariaQoL -type f -newer dist/terraria-qol.tmod -not -path '*/obj/*' -not -path '*/bin/*' -print -quit) ]]; then
+  bash scripts/gate.sh
 fi
 
 save=$PWD/.tml-save/capture
@@ -182,51 +181,15 @@ export LD_LIBRARY_PATH="$run_tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_L
 export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null
 
 
-# tModLoader's client needs a running Steam client. Start a temporary headless one on its own
-# Xvfb display when none is running, and stop only the processes started here.
 steam_display=
 steam_xvfb_pid=
 started_steam=0
 steam_pids_before=$scratch/steam-pids-before.txt
-ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }' > "$steam_pids_before"
-if ! ps -eo comm= | grep -qx steamwebhelper; then
-  started_steam=1
-  for n in $(seq 120 199); do
-    if [[ ! -e /tmp/.X11-unix/X$n ]]; then
-      steam_display=$n
-      break
-    fi
-  done
-  if [[ -z $steam_display ]]; then
-    echo "no free X display for Steam" >&2
-    exit 1
-  fi
-  Xvfb ":$steam_display" -screen 0 1024x768x24 -nolisten tcp > "$scratch/steam-xvfb.log" 2>&1 &
-  steam_xvfb_pid=$!
-  sleep 1
-  setsid env DISPLAY=":$steam_display" SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null \
-    steam -silent -nobrowser -noreactlogin -nobootstrapupdate -skipinitialbootstrap \
-    > "$scratch/steam.log" 2>&1 &
-  deadline=$(($(date +%s) + 60))
-  while (( $(date +%s) < deadline )); do
-    if ps -eo comm= | grep -qx steamwebhelper; then
-      sleep 15
-      break
-    fi
-    sleep 1
-  done
-  if ! ps -eo comm= | grep -qx steamwebhelper; then
-    echo "temporary Steam did not start" >&2
-    tail -n 40 "$scratch/steam.log" >&2 || true
-    exit 1
-  fi
-fi
-
 gen_pid=
 client_pid=
 cleanup() {
   set +e
-  trap - EXIT INT TERM
+  trap - EXIT
   if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
     printf 'exit\n' >&3 2>/dev/null
     sleep 1
@@ -261,7 +224,46 @@ cleanup() {
     fi
   fi
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# tModLoader's client needs a running Steam client. Start a temporary headless one on its own
+# Xvfb display when none is running, and stop only the processes started here.
+ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }' > "$steam_pids_before"
+if ! ps -eo comm= | grep -qx steamwebhelper; then
+  started_steam=1
+  for n in $(seq 120 199); do
+    if [[ ! -e /tmp/.X11-unix/X$n ]]; then
+      steam_display=$n
+      break
+    fi
+  done
+  if [[ -z $steam_display ]]; then
+    echo "no free X display for Steam" >&2
+    exit 1
+  fi
+  Xvfb ":$steam_display" -screen 0 1024x768x24 -nolisten tcp > "$scratch/steam-xvfb.log" 2>&1 &
+  steam_xvfb_pid=$!
+  sleep 1
+  setsid env DISPLAY=":$steam_display" SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null \
+    steam -silent -nobrowser -noreactlogin -nobootstrapupdate -skipinitialbootstrap \
+    > "$scratch/steam.log" 2>&1 &
+  deadline=$(($(date +%s) + 60))
+  while (( $(date +%s) < deadline )); do
+    if ps -eo comm= | grep -qx steamwebhelper; then
+      sleep 15
+      break
+    fi
+    sleep 1
+  done
+  if ! ps -eo comm= | grep -qx steamwebhelper; then
+    echo "temporary Steam did not start" >&2
+    tail -n 40 "$scratch/steam.log" >&2 || true
+    exit 1
+  fi
+fi
+
 
 # Generate a fresh small world on a dedicated server so the client opens the same fixed scene.
 genlog=$scratch/gen.log
