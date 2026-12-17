@@ -306,7 +306,7 @@ run_client() {
   local logfile=$1
   local log=$save/"$(basename "$logfile")"
   export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml" CAPTURE_WORLD="$world"
-  setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid xvfb-run -a -n $((300 + RANDOM % 600)) -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -334,6 +334,10 @@ run_client() {
       break
     fi
     if grep -q 'Please ensure Steam is logged in and running\|Fatal Error\|An error occurred while loading' "$log" 2>/dev/null; then
+      break
+    fi
+    if grep -qi 'offscreen\|Invalid MIT-MAGIC-COOKIE\|Failed to create graphics device' "$log" 2>/dev/null; then
+      echo "the client got no 1600x900 X display (offscreen or display error)" >&2
       break
     fi
     if ! kill -0 "$client_pid" 2>/dev/null; then
@@ -405,6 +409,13 @@ for name in names:
     pixels = list(im.resize((160, 90)).getdata())
     dark = sum(1 for r, g, b in pixels if (r + g + b) / 3.0 < 20) / len(pixels)
     print(f"{name}: {w}x{h} mean={mean:.1f} std={std:.1f} dark={dark:.2f}")
+    quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
+    for q in quadrants:
+        qp = list(q.resize((80, 45)).getdata())
+        if sum(1 for r, g, b in qp if r + g + b < 15) / len(qp) > 0.6 and name != "resource-packs.png":
+            print("  rejected: a quadrant is mostly pure black", file=sys.stderr)
+            failed = True
+            break
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
         failed = True
