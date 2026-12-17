@@ -40,7 +40,7 @@ public class CaptureSystem : ModSystem
     private const int PvpShot = 8;
     private const int ResourcePackShot = 9;
     private const int LeadBuildShot = 10;
-    private const int LeadGraveShot = 11;
+    private const int LeadDuskShot = 11;
     private const int GalleryShots = 10;
 
     private static readonly string[] ShotFiles =
@@ -56,17 +56,16 @@ public class CaptureSystem : ModSystem
         "pvp-lock.png",
         "resource-packs.png",
         "lead-build.png",
-        "lead-graveyard.png",
+        "lead-dusk.png",
     };
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     private const float GroundLine = 0.86f;
+    private bool leadBuilt;
     private const int ShotTimeout = 1200;
 
     // Shots to take in order: the gallery, or only the files named in CAPTURE_ONLY (names without .png, comma separated).
     private int[] queue = Enumerable.Range(0, GalleryShots).ToArray();
-    private bool keepNpcs;
-    private NPC zombie;
 
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
     private readonly Point[] sites = new Point[3];
@@ -161,7 +160,7 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or PvpShot))
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or LeadDuskShot or PvpShot))
         {
             return;
         }
@@ -224,8 +223,7 @@ public class CaptureSystem : ModSystem
         bool ready = shotIndex switch
         {
             CursorShot or CursorOpaqueShot => timer >= 75,
-            GridShot or GridFullShot or LeadBuildShot => timer >= 130,
-            LeadGraveShot => UpdateLeadGrave(player),
+            GridShot or GridFullShot or LeadBuildShot or LeadDuskShot => timer >= 130,
             DustShot or DustSuppressedShot => UpdateDust(player),
             FogVanillaShot or FogShot => timer >= 110,
             _ => UpdatePvp(player),
@@ -273,7 +271,6 @@ public class CaptureSystem : ModSystem
 
     private void StartShot(int index)
     {
-        keepNpcs = false;
         shotIndex = index;
         phase = 0;
         timer = 0;
@@ -286,26 +283,27 @@ public class CaptureSystem : ModSystem
 
         int site = index switch
         {
-            GridShot or GridFullShot or LeadBuildShot => 2,
-            FogVanillaShot or FogShot or LeadGraveShot => 1,
+            GridShot or GridFullShot or LeadBuildShot or LeadDuskShot => 2,
+            FogVanillaShot or FogShot => 1,
             _ => 0,
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or PvpShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or LeadDuskShot or PvpShot;
         Main.hideUI = !showUi;
         Main.playerInventory = false;
         Main.HoverItem = new Item();
         Main.hoverItemName = "";
         Main.mouseText = false;
         Main.chatMonitor.Clear();
-        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot or LeadBuildShot;
+        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot;
         Main.SmartCursorWanted_Mouse = false;
         Main.GameZoomTarget = 1f;
         SetUiScale(index switch
         {
             CursorShot or CursorOpaqueShot => 4f,
             PvpShot => 2.5f,
+            LeadBuildShot or LeadDuskShot => 3f,
             _ => 1f,
         });
         SetMouse(4000, 4000);
@@ -315,12 +313,12 @@ public class CaptureSystem : ModSystem
         Outfit(player, index);
         SetConfigsForShot(index);
 
-        if (index is GridShot or LeadBuildShot && !houseBuilt)
+        if (index is GridShot or LeadBuildShot or LeadDuskShot && !houseBuilt)
         {
             BuildHouse();
             houseBuilt = true;
         }
-        else if (index is FogVanillaShot or LeadGraveShot && !graveyardBuilt)
+        else if (index is FogVanillaShot && !graveyardBuilt)
         {
             BuildGraveyard();
             graveyardBuilt = true;
@@ -342,10 +340,8 @@ public class CaptureSystem : ModSystem
                 mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
                 break;
             case LeadBuildShot:
+            case LeadDuskShot:
                 StageLeadBuild(player);
-                break;
-            case LeadGraveShot:
-                StageLeadGrave(player);
                 break;
             case DustShot:
             case DustSuppressedShot:
@@ -379,7 +375,7 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "CursorHeldItemScale", 1f);
         SetConfig(config, "CursorHeldItemOpacityPercent", 100);
         SetConfig(config, "TileGridEnabled", true);
-        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot or LeadBuildShot ? 100 : 50);
+        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot or LeadBuildShot or LeadDuskShot ? 100 : 50);
         SetConfig(config, "TileGridMovementFadePercent", 100);
         SetConfig(config, "TileGridHideDuringBosses", false);
         SetConfig(config, "ParticleEffectsEnabled", index == DustSuppressedShot);
@@ -453,7 +449,7 @@ public class CaptureSystem : ModSystem
 
         player.inventory[54].SetDefaults(ItemID.WoodenArrow);
         player.inventory[54].stack = 999;
-        player.selectedItem = index is GridShot or GridFullShot or LeadBuildShot ? 5 : 0;
+        player.selectedItem = index is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot ? 5 : 0;
         player.direction = 1;
         player.itemAnimation = 0;
         player.itemTime = 0;
@@ -539,8 +535,9 @@ public class CaptureSystem : ModSystem
             case GridShot:
             case GridFullShot:
             case LeadBuildShot:
+            case LeadDuskShot:
                 SetMouse(mouseTarget.X, mouseTarget.Y);
-                Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or LeadBuildShot;
+                Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot;
                 break;
             default:
                 SetMouse(4000, 4000);
@@ -552,8 +549,8 @@ public class CaptureSystem : ModSystem
 
     private void Ambient(Player player)
     {
-        Main.dayTime = shotIndex != LeadGraveShot;
-        Main.time = shotIndex == LeadGraveShot ? 9000.0 : 16200.0;
+        Main.dayTime = true;
+        Main.time = shotIndex == LeadDuskShot ? 50000.0 : 16200.0;
         Main.dayRate = 0.0;
         Main.bloodMoon = false;
         Main.eclipse = false;
@@ -564,7 +561,7 @@ public class CaptureSystem : ModSystem
         Main.raining = false;
         Main.maxRaining = 0f;
         Main.cloudAlpha = 0f;
-        Main.GraveyardVisualIntensity = shotIndex is FogVanillaShot or FogShot or LeadGraveShot ? 0.9f : 0f;
+        Main.GraveyardVisualIntensity = shotIndex is FogVanillaShot or FogShot ? 0.9f : 0f;
         Main.GameZoomTarget = 1f;
         Main.SmartCursorWanted_Mouse = false;
     }
@@ -580,6 +577,7 @@ public class CaptureSystem : ModSystem
                 int index = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("capture"), (int)x, groundY * 16, NPCID.Zombie);
                 NPC zombie = Main.npc[index];
                 zombie.position = new Vector2(x - zombie.width / 2f, groundY * 16f - zombie.height);
+                zombie.timeLeft = 10000;
                 zombie.velocity = Vector2.Zero;
                 zombie.StrikeInstantKill();
             }
@@ -674,11 +672,11 @@ public class CaptureSystem : ModSystem
         return null;
     }
 
-    private void ClearEntities()
+    private static void ClearEntities()
     {
         foreach (NPC npc in Main.npc)
         {
-            npc.active = npc.active && keepNpcs;
+            npc.active = false;
         }
 
         foreach (Item item in Main.item)
@@ -702,43 +700,93 @@ public class CaptureSystem : ModSystem
         }
     }
 
-    /// <summary>Lead candidate: the player is about to close the missing roof tile of a lit house, with the grid at full strength around it.</summary>
+    /// <summary>
+    /// Lead candidate: a two-storey painted house in a Hallow meadow, finished on the left and still open on the right,
+    /// with the tile grid over the next tile to place.
+    /// </summary>
     private void StageLeadBuild(Player player)
     {
-        player.direction = -1;
-        Frame(player, 3.5f, 0f, 11, absoluteFocusX: (baseX + 3) * 16f);
-        Vector2 target = new((baseX + 5) * 16f + 8f, (groundY - 8) * 16f + 8f);
+        if (!leadBuilt)
+        {
+            leadBuilt = true;
+            for (int x = baseX - 50; x <= baseX + 50; x += 6)
+            {
+                for (int y = groundY - 24; y <= groundY + 12; y += 6)
+                {
+                    WorldGen.Convert(x, y, BiomeConversionID.Hallow, 4);
+                }
+            }
+
+            BuildUpperStorey();
+        }
+
+        player.direction = 1;
+        Frame(player, 2.5f, 0f, 12, absoluteFocusX: (baseX + 2) * 16f, groundLine: 0.83f);
+        Vector2 target = new((baseX + 5) * 16f + 8f, (groundY - 15) * 16f + 8f);
         mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
     }
 
-    /// <summary>Lead candidate: a night graveyard with the fog removed, lit by torches between the stones, with a zombie among them.</summary>
-    private void StageLeadGrave(Player player)
+    private void BuildUpperStorey()
     {
-        keepNpcs = true;
-        player.direction = 1;
-        Frame(player, 3.5f, 0f, 2, absoluteFocusX: (baseX + 14) * 16f);
-        int[] styles = { 0, 2, 0, 3, 0, 1, 4 };
-        for (int i = 0; i < styles.Length; i++)
+        int left = baseX - 9;
+        int floor = groundY - 8;
+        int top = floor - 7;
+        for (int y = top; y <= floor; y++)
         {
-            WorldGen.PlaceTile(baseX + 9 + i * 3, groundY - 1, TileID.Torches, true, true, -1, styles[i]);
+            SetTile(left, y, TileID.WoodBlock);
+            SetTile(baseX + 8, y, TileID.WoodBlock);
         }
 
-        Vector2 spawn = new((baseX + 25) * 16f, groundY * 16f);
-        int index = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("capture"), (int)spawn.X, (int)spawn.Y, NPCID.Zombie);
-        zombie = Main.npc[index];
-    }
-
-    private bool UpdateLeadGrave(Player player)
-    {
-        if (zombie is { active: true })
+        for (int x = left; x <= baseX + 8; x++)
         {
-            zombie.velocity = Vector2.Zero;
-            zombie.direction = -1;
-            zombie.spriteDirection = -1;
-            zombie.position = new Vector2((baseX + 25) * 16f, groundY * 16f - zombie.height);
+            SetTile(x, top, x <= baseX + 1 ? TileID.RedBrick : TileID.WoodBlock);
+            if (x > baseX + 1 && x < baseX + 8)
+            {
+                Tile gap = Main.tile[x, top];
+                gap.HasTile = false;
+            }
         }
 
-        return timer >= 110;
+        for (int x = left + 1; x <= baseX + 7; x++)
+        {
+            for (int y = top + 1; y < floor; y++)
+            {
+                if (x > baseX + 1 && y < floor - 2)
+                {
+                    continue;
+                }
+
+                Main.tile[x, y].WallType = WallID.Planked;
+            }
+        }
+
+        // Painted walls and blocks, one colour per two columns.
+        for (int x = left; x <= baseX + 8; x++)
+        {
+            for (int y = top; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                byte paint = (byte)(1 + (x - left) / 2 % 9);
+                if (tile.WallType != 0)
+                {
+                    tile.WallColor = paint;
+                }
+
+                if (tile.HasTile && tile.TileType is TileID.WoodBlock or TileID.RedBrick)
+                {
+                    tile.TileColor = (byte)(1 + (x + y) % 9);
+                }
+            }
+        }
+
+        WorldGen.RangeFrame(left - 2, top - 2, baseX + 10, groundY + 2);
+        PlaceAt(TileID.Chandeliers, 0, -4, top + 1);
+        PlaceAt(TileID.Torches, 0, -8, floor - 3);
+        PlaceAt(TileID.Torches, 0, 0, floor - 3);
+        PlaceAt(TileID.Torches, 0, 7, floor - 3);
+        PlaceAt(TileID.Bookcases, 0, -7, floor - 1);
+        PlaceAt(TileID.Tables, 1, -3, floor - 1);
+        PlaceAt(TileID.Chairs, 0, -5, floor - 1);
     }
 
     /// <summary>Clears everything above ground level and fills or trims each column so the plot is flat at groundY.</summary>
