@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" Link="Program.cs" />
+    <Compile Include="../TerrariaQoL/Common/CursorOpacityRules.cs" Link="CursorOpacityRules.cs" />
+    <Compile Include="../TerrariaQoL/Common/GridOpacity.cs" Link="GridOpacity.cs" />
+    <Compile Include="../TerrariaQoL/Common/ParticleEffectsPolicy.cs" Link="ParticleEffectsPolicy.cs" />
+    <Compile Include="../TerrariaQoL/Common/FogPolicy.cs" Link="FogPolicy.cs" />
+    <Compile Include="../TerrariaQoL/Common/QueryHistory.cs" Link="QueryHistory.cs" />
+    <Compile Include="../TerrariaQoL/Common/SearchFilter.cs" Link="SearchFilter.cs" />
+    <Compile Include="../TerrariaQoL/Common/SearchSyntax.cs" Link="SearchSyntax.cs" />
+    <Compile Include="../TerrariaQoL/Common/TextNormalizer.cs" Link="TextNormalizer.cs" />
+    <Compile Include="../TerrariaQoL/Common/PvpLockRules.cs" Link="PvpLockRules.cs" />
+  </ItemGroup>
+</Project>

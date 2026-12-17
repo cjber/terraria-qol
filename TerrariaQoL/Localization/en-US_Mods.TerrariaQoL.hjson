@@ -1,0 +1,230 @@
+SearchPlaceholder: Search resource packs...
+SearchHelp: Search every field, or use name:, author:, desc: or file: for one field. Put a phrase in quotes, and start a word with - to exclude it.
+AvailableFiltered: Available Packs ({Matched} of {Total})
+EnabledFiltered: Enabled Packs ({Matched} of {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Settings
+
+		Headers: {
+			Cursor: Cursor
+			TileGrid: Tile grid
+			ParticleEffects: Particle effects
+			RemoveFog: Fog
+			PackSearch: Resource pack search
+		}
+
+		CursorEnabled: {
+			Label: Enable cursor options
+			Tooltip: Turns the cursor opacity, held item icon and cycle key on or off.
+		}
+
+		CursorOpacityMode: {
+			Label: Cursor opacity
+			Tooltip: How opaque the mouse cursor is. Opaque is the vanilla cursor, Translucent fades it to 60%, Near-transparent leaves it at 25%, and Custom uses your chosen percentage.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Custom opacity
+			Tooltip: Opacity used when Cursor opacity is Custom, from 5% to 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Show held item
+			Tooltip: Draws the selected hotbar item icon next to the cursor while in a world.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Opaque in menus and UI
+			Tooltip: Keeps the cursor fully visible while inventory, map, chat or other menus are open.
+		}
+
+		CursorHeldItemScale: {
+			Label: Held item size
+			Tooltip: Scale of the held item icon beside the cursor.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Held item opacity
+			Tooltip: Opacity of the held item icon beside the cursor.
+		}
+
+		TileGridEnabled: {
+			Label: Enable tile grid options
+			Tooltip: Turns the tile grid opacity, fade, boss hiding and quick keys on or off.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Grid opacity (%)
+			Tooltip: How visible the tile grid is. 100% is the vanilla look and 0% hides it. Turn the grid on in Settings > Interface > Tile Grid.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Fade while moving (%)
+			Tooltip: How much the grid fades out while you move. 100% is the vanilla fade and 0% keeps it at your chosen opacity while moving.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Hide during boss fights
+			Tooltip: Hides the tile grid while a boss is alive.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Suppress effects
+			Tooltip: Master switch. Turn off to restore all vanilla dust, particle effects and gore.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Disable dust
+			Tooltip: Stops Terraria dust from spawning and clears active dust while suppression is active.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Disable particle effects
+			Tooltip: Stops Particle Orchestrator effects such as weapon trails and clears active ones while suppression is active.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Disable gore
+			Tooltip: Stops gore chunks from spawning and clears active gore while suppression is active.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Only during boss fights
+			Tooltip: Suppress effects only while a boss is alive, leaving normal play unchanged.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: Also during events
+			Tooltip: With Only during boss fights on, also suppress during invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain.
+		}
+
+		RemoveFogEnabled: {
+			Label: Remove fog
+			Tooltip: Turns off the surface fog overlay while this is on. The sliders below choose how much of each fog layer to keep.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Rain mist opacity
+			Tooltip: How much of the rain mist overlay to keep. 0% removes it and 100% keeps the vanilla look.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Graveyard fog opacity
+			Tooltip: How much of the graveyard fog overlay to keep. 0% removes it and 100% keeps the vanilla look.
+		}
+
+		PackSearchEnabled: {
+			Label: Enable pack search
+			Tooltip: Turns the search bar and pack list filtering on the Resource Packs screen on or off.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Remember last search
+			Tooltip: Keeps your last search while the game is running, so reopening Resource Packs shows the same filter.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Ignore accents
+			Tooltip: Lets unaccented letters match accented ones, so cafe finds Café.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Search available packs
+			Tooltip: Applies the search to the Available Packs list.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Search enabled packs
+			Tooltip: Applies the search to the Enabled Packs list.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: PvP Lock
+
+		Lock: {
+			Label: PvP Lock
+			Tooltip: Unlocked lets players toggle PvP themselves. Always On and Always Off force every player's state and block the PvP button.
+		}
+
+		Notify: {
+			Label: Lock Messages
+			Tooltip: Show a chat message when a player tries to toggle PvP while it is locked.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Opaque
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Translucent
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Near-transparent
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Custom
+			Tooltip: Use the Custom opacity slider.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Unlocked
+			Tooltip: Players toggle PvP as normal.
+		}
+
+		AlwaysOn: {
+			Label: Always On
+			Tooltip: Every player is hostile and cannot turn PvP off.
+		}
+
+		AlwaysOff: {
+			Label: Always Off
+			Tooltip: Nobody is hostile and cannot turn PvP on.
+		}
+
+		Tooltip: How the server treats every player's PvP toggle.
+	}
+}
+
+Keybinds: {
+	CycleOpacity.DisplayName: Cycle cursor opacity
+	ToggleGrid.DisplayName: Toggle tile grid
+	PeekGrid.DisplayName: Hold for full tile grid
+	ToggleSuppression.DisplayName: Toggle particle suppression
+	ToggleFog.DisplayName: Toggle fog removal
+}
+
+Messages: {
+	OpacityChanged: Cursor opacity set to {0} ({1}%)
+	GridHidden: Tile grid hidden
+	GridShown: Tile grid shown at {0}%
+	ParticleEnabled: Particle effects suppression on.
+	ParticleDisabled: Particle effects suppression off.
+	FogEnabled: Fog removal on
+	FogDisabled: Fog removal off
+	LockedOn: PvP is locked on by this server.
+	LockedOff: PvP is locked off by this server.
+	HostOnly: Only the host can change the PvP lock.
+	LockChanged: PvP lock set to {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: View or change the PvP lock.
+	Invalid: Usage: /pvp <on|off|unlocked|status>
+	Status: PvP lock is {0}.
+	SaveFailed: Could not save the PvP lock setting.
+}

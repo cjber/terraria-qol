@@ -1,0 +1,6 @@
+{
+  "name": "Terraria Quality of Life",
+  "summary": "Fade the cursor, tune the tile grid, hide dust and fog, search Resource Packs and lock PvP from one Terraria mod.",
+  "categories": ["Utility", "Interface", "Visual", "Server"],
+  "game_versions": ["1.4.4"]
+}

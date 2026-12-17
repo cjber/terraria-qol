@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Bundled the cursor, tile grid, particle effects, fog, Resource Packs search and PvP lock features into one mod with a client config section per feature and a server-side PvP lock config.
+
+## [1.0.0] - 2026-12-17
+
+### Added
+
+- Cursor section: Opaque, Translucent, Near-transparent and Custom opacity from 5% to 100%, Opaque in menus and UI, a held item icon with size and opacity settings, and a cycle opacity keybind on `]`.
+- Tile grid section: Grid opacity from 0% to 100%, Fade while moving, Hide during boss fights, `[` to toggle the grid and `\` to hold it at 100%.
+- Particle effects section: master suppression switch, separate dust, particle effect and gore switches, Only during boss fights, Also during events, and an `F7` toggle.
+- Fog section: rain mist and graveyard fog opacity sliders, Remove fog toggle and an `F8` toggle.
+- Resource pack search section: a search field on the Resource Packs screen with field filters, quoted phrases, exclusions, accent folding, live counts, a clear button and hover help, plus settings for remembering the query and choosing which lists filter.
+- PvP Lock section: server-side Unlocked, Always On and Always Off modes, Lock Messages, and `/pvp` commands for the host and server console.
+- One switch per client feature to turn it off.
