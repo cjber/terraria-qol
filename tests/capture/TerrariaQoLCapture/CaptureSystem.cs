@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -141,6 +142,17 @@ public class CaptureSystem : ModSystem
     }
 
     private bool Staging => active && !done && !Main.dedServ && !Main.gameMenu && shotIndex >= 0 && shotIndex != ResourcePackShot;
+
+    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+    {
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot))
+        {
+            return;
+        }
+
+        // The cursor shots show the cursor alone: no hotbar, item name or life bar.
+        layers.RemoveAll(layer => layer.Name is "Vanilla: Hotbar" or "Vanilla: Resource Bars");
+    }
 
     public override void ModifyScreenPosition()
     {
@@ -294,7 +306,7 @@ public class CaptureSystem : ModSystem
             case CursorShot:
             case CursorOpaqueShot:
                 Frame(player, 5f, 0f, 0);
-                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(4f, -14f) - cameraFocus) * zoom;
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-31f, -14f) - cameraFocus) * zoom;
                 break;
             case GridShot:
             case GridFullShot:
@@ -511,7 +523,7 @@ public class CaptureSystem : ModSystem
     /// <summary>Kills three zombies beside the player so the hit dust and gore are real game effects.</summary>
     private bool UpdateDust(Player player)
     {
-        if (timer == 25)
+        if (timer == 170)
         {
             for (int i = 0; i < 3; i++)
             {
@@ -524,7 +536,7 @@ public class CaptureSystem : ModSystem
             }
         }
 
-        return timer >= 42;
+        return timer >= 187;
     }
 
     /// <summary>Opens the inventory after the lock is applied, so the PvP control and the lock notice show together.</summary>

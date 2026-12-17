@@ -6,7 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
+![The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
 
 ## Install
 
@@ -84,7 +84,7 @@ The PvP Lock settings page is server-side. Set PvP Lock to Unlocked (the default
 
 On a dedicated server or in multiplayer, the host or the server console can change the lock without restarting: `/pvp` or `/pvp status` shows the current lock, `/pvp on` locks PvP on, `/pvp off` locks it off, `/pvp unlocked` lets players choose, and `/pvp help` shows the usage. Only the host or server console may change it. Changing the lock applies to every player on the same tick. On a dedicated server you can also edit `tModLoader/ModConfigs/TerrariaQoL_PvpLockConfig.json` and restart.
 
-![With PvP locked on, the PvP control stays on and the lock notice appears in chat.](docs/screenshots/pvp-lock.png)
+![With PvP locked on, the notice appears in chat and the PvP buttons sit in the inventory.](docs/screenshots/pvp-lock.png)
 
 ## Compatibility
 

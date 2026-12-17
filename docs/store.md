@@ -2,7 +2,7 @@
 
 Terraria Quality of Life collects six interface and client options into one tModLoader mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options share one config with a section per feature, and each can be turned off.
 
-![The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
+![The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
 
 ## Cursor and held item
 
@@ -46,7 +46,7 @@ The PvP Lock page is a server-side setting. Set PvP Lock to Unlocked (the defaul
 
 Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp unlocked` to change it, and `/pvp help` for usage. Only the host or server console can change it, and a change applies to every player on the same tick. Teams are untouched and the mod stores no world data.
 
-![With PvP locked on, the PvP control stays on and the lock notice appears in chat.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
+![With PvP locked on, the notice appears in chat and the PvP buttons sit in the inventory.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
 
 ## Compatibility
 

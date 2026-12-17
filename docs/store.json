@@ -14,7 +14,7 @@
     {
       "file": "docs/screenshots/cursor.png",
       "title": "Fading cursor with held item",
-      "description": "The default Translucent cursor fades to 60% over the player, with the held Gold Broadsword icon beside it."
+      "description": "The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it."
     },
     {
       "file": "docs/screenshots/cursor-opaque.png",
@@ -54,7 +54,7 @@
     {
       "file": "docs/screenshots/pvp-lock.png",
       "title": "PvP lock",
-      "description": "With PvP locked on, the PvP control stays on and the lock notice appears in chat."
+      "description": "With PvP locked on, the notice appears in chat and the PvP buttons sit in the inventory."
     },
     {
       "file": "docs/screenshots/resource-packs.png",
