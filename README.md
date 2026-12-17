@@ -40,13 +40,21 @@ The Cursor section sets how opaque the mouse cursor is: Opaque is the vanilla cu
 
 Show held item draws the selected hotbar item icon next to the cursor in a world; Held item size sets it from 50% to 150% and Held item opacity from 20% to 100%. The icon hides in menus and while other UI is open. `]` cycles through the four opacity modes and prints the new value in chat. Turn Enable cursor options off to leave the cursor and held item icon completely vanilla.
 
-![The tile grid at the default 50% opacity while placing wood blocks in the camp](docs/screenshots/tile-grid.png)
-
 ## Tile grid
 
 Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 100% in steps of 5, with 50% as the default; 100% matches vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
 
 Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
+
+![The tile grid at the default 50% opacity while placing wood blocks in the camp](docs/screenshots/tile-grid.png)
+
+The tile grid at the default 50% opacity while placing wood blocks in the camp.
+
+## Particle effects
+
+The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `F7` toggles suppression and shows a chat line.
+
+The mod hooks the game's dust, gore and particle calls on the client while suppression is active, clears active effects and still runs the vanilla dust update so its counters reset. Turn Suppress effects off to restore vanilla effects immediately.
 
 ![With suppression off, a burst of dust, gore and sparkles renders around the camp](docs/screenshots/particles-visible.png)
 
@@ -56,25 +64,15 @@ With suppression off, a burst of dust, gore and sparks renders normally.
 
 With suppression on, the same burst leaves no dust, gore or particles.
 
-## Particle effects
-
-The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `F7` toggles suppression and shows a chat line.
-
-The mod hooks the game's dust, gore and particle calls on the client while suppression is active, clears active effects and still runs the vanilla dust update so its counters reset. Turn Suppress effects off to restore vanilla effects immediately.
-
-![Rain over the graveyard edge of the camp with rain mist and graveyard fog removed](docs/screenshots/fog.png)
-
-Rain over the graveyard edge of the camp with both fog layers removed.
-
 ## Fog
 
 The Fog section removes the surface fog overlay: the rain mist and the graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Raise Rain mist opacity or Graveyard fog opacity from 0% to 100% to keep part of a layer, where 100% is the vanilla look. `F8` toggles fog removal from the world and prints a short chat line. The sliders still scale each layer when it is on, and turning Remove fog off restores vanilla fog including changes from other mods.
 
 Only the fog overlay is affected. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
-![The Resource Packs screen filtered by the word forest, with one pack in each list](docs/screenshots/resource-packs.png)
+![Rain over the graveyard edge of the camp with rain mist and graveyard fog removed](docs/screenshots/fog.png)
 
-Typing `forest` filters both lists and shows the number of matches out of the total, with the clear button at the right of the field.
+Rain over the graveyard edge of the camp with both fog layers removed.
 
 ## Resource Packs search
 
@@ -82,15 +80,19 @@ The Resource pack search section adds a text field above the Available Packs and
 
 Several words must all match, in any field. Use `name:`, `author:`, `desc:` or `file:` to search one field, put a phrase in quotes such as `"forest lighting"`, and start a word with `-` to exclude it. Accents are ignored by default so `cafe` finds `Café` and `strasse` finds `Straße`. Remember last search keeps your query while the game runs; Ignore accents, Search available packs and Search enabled packs control the matching. Enabling, disabling, reordering and going back still apply to every pack, including packs hidden by the filter. Turn Enable pack search off to remove the field and leave the screen as vanilla.
 
-![The chat notice that PvP is locked on while the inventory is open](docs/screenshots/pvp-lock.png)
+![The Resource Packs screen filtered by the word forest, with one pack in each list](docs/screenshots/resource-packs.png)
 
-The chat notice when the player tries to toggle PvP while the server holds it locked on.
+Typing `forest` filters both lists and shows the number of matches out of the total, with the clear button at the right of the field.
 
 ## PvP lock
 
 The PvP Lock settings page is server-side. Set PvP Lock to Unlocked (the default), Always On or Always Off. Always On makes every player hostile and blocks turning PvP off; Always Off keeps nobody hostile and blocks turning PvP on. The server enforces the lock every tick and drops PvP toggle requests, so a modified client cannot keep its own value and other players do not see false PvP messages. Lock Messages is on by default and shows a chat notice when a player tries to toggle PvP while it is locked.
 
 On a dedicated server or in multiplayer, the host or the server console can change the lock without restarting: `/pvp` or `/pvp status` shows the current lock, `/pvp on` locks PvP on, `/pvp off` locks it off, `/pvp unlocked` lets players choose, and `/pvp help` shows the usage. Only the host or server console may change it. Changing the lock applies to every player on the same tick. On a dedicated server you can also edit `tModLoader/ModConfigs/TerrariaQoL_PvpLockConfig.json` and restart.
+
+![The chat notice that PvP is locked on while the inventory is open](docs/screenshots/pvp-lock.png)
+
+The chat notice when the player tries to toggle PvP while the server holds it locked on.
 
 ## Compatibility
 
@@ -108,7 +110,7 @@ scripts/capture.sh           # rebuild docs/screenshots on Xvfb from a fixed-see
 scripts/build_icon.py        # rebuild the icon files from the pixel art source
 ```
 
-The build needs a local tModLoader install. Set `TML_DIR` if it is not in the default Steam folder. `scripts/gate.sh` fails when tModLoader is missing instead of skipping the mod build. `scripts/smoke.sh` starts a headless server on a small world, runs the `TERRARIA_QOL_TEST=1` checks and checks the server log. `scripts/capture.sh` builds the test-only capture helper under `tests/capture/` (kept out of `dist/terraria-qol.tmod`), runs the client on its own Xvfb display with a repo-local profile and needs a local Steam client running.
+The build needs a local tModLoader install. Set `TML_DIR` if it is not in the default Steam folder. `scripts/gate.sh` fails when tModLoader is missing instead of skipping the mod build. `scripts/smoke.sh` starts a headless server on a small world, runs the `TERRARIA_QOL_TEST=1` checks and checks the server log. `scripts/capture.sh` builds the test-only capture helper under `tests/capture/` (kept out of `dist/terraria-qol.tmod`), runs the client on its own Xvfb display with a repo-local profile and starts a temporary headless Steam client when none is running.
 
 CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and the server smoke, and uploads `dist/terraria-qol.tmod`. A signed `vX.Y.Z` tag on `main` matching `TerrariaQoL/build.txt` builds the mod and publishes a GitHub release with the `.tmod` and CHANGELOG notes. Publish to the Steam Workshop from tModLoader's Mod Sources menu.
 

@@ -165,6 +165,7 @@ cat > "$save/config.json" <<'JSON'
   "MapEnabled": false,
   "AutoSave": false,
   "QuickLaunch": true,
+  "ThrottleWhenInactive": false,
   "ShowItemText": true,
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
@@ -181,41 +182,6 @@ JSON
 export LD_LIBRARY_PATH="$run_tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null
 
-wait_for_other_captures() {
-  local deadline=$(($(date +%s) + 420))
-  local busy
-  while (( $(date +%s) < deadline )); do
-    busy=
-    for proc in /proc/[0-9]*; do
-      [[ -r $proc/cmdline ]] || continue
-      local pid=${proc#/proc/}
-      [[ $pid == "$$" ]] && continue
-      local cmd
-      cmd=$(tr '\0' ' ' < "$proc/cmdline" 2>/dev/null || true)
-      if [[ $cmd == *scripts/capture.sh* ]]; then
-        local cwd
-        cwd=$(readlink "$proc/cwd" 2>/dev/null || true)
-        if [[ -n $cwd && $cwd != "$PWD" ]]; then
-          busy="another capture script ($pid)"
-          break
-        fi
-      fi
-      if [[ $cmd == *tModLoader.dll* && $cmd != *" -server "* && $cmd != *" -build "* ]]; then
-        busy="another tModLoader client ($pid)"
-        break
-      fi
-    done
-    if [[ -z $busy ]]; then
-      return 0
-    fi
-    echo "waiting for $busy"
-    sleep 3
-  done
-  echo "timed out waiting for other capture runs" >&2
-  exit 1
-}
-
-wait_for_other_captures
 
 # tModLoader's client needs a running Steam client. Start a temporary headless one on its own
 # Xvfb display when none is running, and stop only the processes started here.
@@ -224,7 +190,7 @@ steam_xvfb_pid=
 started_steam=0
 steam_pids_before=$scratch/steam-pids-before.txt
 ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }' > "$steam_pids_before"
-if [[ ! -s $steam_pids_before ]]; then
+if ! ps -eo comm= | grep -qx steamwebhelper; then
   started_steam=1
   for n in $(seq 120 199); do
     if [[ ! -e /tmp/.X11-unix/X$n ]]; then
@@ -337,7 +303,6 @@ sleep 2
 
 run_client() {
   local logfile=$1
-  local menu=$2
   local log=$save/"$(basename "$logfile")"
   export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml" CAPTURE_WORLD="$world"
   setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
@@ -352,16 +317,10 @@ run_client() {
     export TERRARIA_QOL_CAPTURE_DIR="'"$out"'"
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
-    if [[ "'"$menu"'" == 1 ]]; then
-      export TERRARIA_QOL_CAPTURE_MENU=1
-      exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam -nosound \
-        -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods"
-    else
-      unset TERRARIA_QOL_CAPTURE_MENU
-      exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam -nosound \
-        -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods" \
-        -skipselect "Capture:$CAPTURE_WORLD"
-    fi
+    unset TERRARIA_QOL_CAPTURE_MENU
+    exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam \
+      -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods" \
+      -skipselect "Capture:$CAPTURE_WORLD"
   ' > "$log" 2>&1 &
   client_pid=$!
   local deadline=$(($(date +%s) + 600))
@@ -407,8 +366,7 @@ run_client() {
   client_pid=
 }
 
-run_client "$scratch/client-world.log" 0
-run_client "$scratch/client-menu.log" 1
+run_client "$scratch/client-world.log"
 
 python3 - "$out" <<'PY'
 import shutil

@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent.UI.States;
@@ -38,10 +39,12 @@ public class CaptureSystem : ModSystem
         "particles-suppressed.png",
         "fog.png",
         "pvp-lock.png",
+        "resource-packs.png",
     };
 
+    private const int ResourcePackShot = 6;
+
     private bool active;
-    private bool menuRun;
     private string captureDir = "";
     private bool done;
     private int savedCount;
@@ -54,10 +57,6 @@ public class CaptureSystem : ModSystem
     private int groundY;
     private Vector2 cameraFocus;
     private int burstFrames;
-    private bool menuOpened;
-    private bool menuQuerySet;
-    private UIState menuState;
-    private int menuTimer;
 
     public override void Load()
     {
@@ -67,7 +66,6 @@ public class CaptureSystem : ModSystem
             return;
         }
 
-        menuRun = Environment.GetEnvironmentVariable("TERRARIA_QOL_CAPTURE_MENU") == "1";
         captureDir = Environment.GetEnvironmentVariable("TERRARIA_QOL_CAPTURE_DIR") ?? "";
         if (string.IsNullOrEmpty(captureDir))
         {
@@ -76,7 +74,7 @@ public class CaptureSystem : ModSystem
 
         Directory.CreateDirectory(captureDir);
         Main.OnPostDraw += OnPostDraw;
-        Mod.Logger.Info($"{Prefix} START dir={captureDir} menu={menuRun}");
+        Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
 
     public override void Unload()
@@ -115,7 +113,7 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyScreenPosition()
     {
-        if (!active || menuRun || done || Main.dedServ || Main.gameMenu)
+        if (!active || done || Main.dedServ || Main.gameMenu)
         {
             return;
         }
@@ -125,18 +123,7 @@ public class CaptureSystem : ModSystem
 
     public override void PostUpdateEverything()
     {
-        if (!active || Main.dedServ || done)
-        {
-            return;
-        }
-
-        if (menuRun)
-        {
-            UpdateMenu();
-            return;
-        }
-
-        if (Main.gameMenu)
+        if (!active || Main.dedServ || done || Main.gameMenu)
         {
             return;
         }
@@ -210,30 +197,23 @@ public class CaptureSystem : ModSystem
         Mod.Logger.Info($"{Prefix} created capture player");
     }
 
-    private void UpdateMenu()
+    private void BeginResourcePackShot()
     {
-        if (!Main.gameMenu)
-        {
-            return;
-        }
+        Main.playerInventory = false;
+        Main.HoverItem = new Item();
+        Main.hoverItemName = "";
+        Main.mouseText = false;
+        Main.chatMonitor.Clear();
+        Main.gameMenu = true;
+        Main.menuMode = 888;
+        Main.OpenResourcePacksMenu(null);
+        Mod.Logger.Info($"{Prefix} opened Resource Packs menu");
+    }
 
-        menuTimer++;
-        if (menuTimer < 120 || Main.MenuUI.CurrentState == null)
-        {
-            return;
-        }
-
-        if (!menuOpened)
-        {
-            menuOpened = true;
-            menuState = Main.MenuUI.CurrentState;
-            Main.OpenResourcePacksMenu(menuState);
-            Mod.Logger.Info($"{Prefix} opened Resource Packs menu");
-            timer = 0;
-            return;
-        }
-
-        if (!menuQuerySet && timer >= 30)
+    private void UpdateResourcePackShot()
+    {
+        timer++;
+        if (phase == 0 && timer >= 25)
         {
             VanillaSearchBar bar = FindSearchBar(Main.MenuUI.CurrentState);
             if (bar == null)
@@ -243,16 +223,16 @@ public class CaptureSystem : ModSystem
             }
 
             bar.SetContents("forest", forced: true);
-            menuQuerySet = true;
+            phase = 1;
             timer = 0;
             Mod.Logger.Info($"{Prefix} set search query");
             return;
         }
 
-        if (menuQuerySet && timer >= 35 && !waitingForSave)
+        if (phase == 1 && timer >= 45)
         {
-            waitingForSave = true;
-            pendingFile = "resource-packs.png";
+            phase = 2;
+            RequestSave("resource-packs.png");
         }
     }
 
@@ -292,6 +272,11 @@ public class CaptureSystem : ModSystem
         timer = 0;
         waitingForSave = false;
         burstFrames = 0;
+        if (index == ResourcePackShot)
+        {
+            BeginResourcePackShot();
+            return;
+        }
         Main.playerInventory = false;
         Main.HoverItem = new Item();
         Main.hoverItemName = "";
@@ -482,7 +467,7 @@ public class CaptureSystem : ModSystem
         Main.maxRaining = 1f;
         Main.cloudAlpha = 0.35f;
         Main.GraveyardVisualIntensity = 0.25f;
-        SetMouse(1180, 620);
+        SetMouse(1595, 895);
         if (phase == 0 && timer >= 110)
         {
             phase = 1;
@@ -592,7 +577,18 @@ public class CaptureSystem : ModSystem
 
     private void OnPostDraw(GameTime gameTime)
     {
-        if (!active || done || Main.dedServ || !waitingForSave)
+        if (!active || done || Main.dedServ)
+        {
+            return;
+        }
+
+        // The Resource Packs screen is a main menu: world and UI updates stop while it is open, so it advances per frame.
+        if (shotIndex == ResourcePackShot && !waitingForSave)
+        {
+            UpdateResourcePackShot();
+        }
+
+        if (!waitingForSave)
         {
             return;
         }
@@ -614,20 +610,11 @@ public class CaptureSystem : ModSystem
         shotIndex = -1;
         phase = 0;
         timer = 0;
-        if (menuRun || savedCount >= ShotFiles.Length)
+        if (savedCount >= ShotFiles.Length)
         {
-            if (menuRun && pendingFile == "resource-packs.png")
-            {
-                done = true;
-                Mod.Logger.Info($"{Prefix} DONE");
-                Main.instance.Exit();
-            }
-            else if (!menuRun)
-            {
-                done = true;
-                Mod.Logger.Info($"{Prefix} DONE");
-                Main.instance.Exit();
-            }
+            done = true;
+            Mod.Logger.Info($"{Prefix} DONE");
+            Main.instance.Exit();
         }
     }
 
