@@ -1,6 +1,65 @@
 {
   "name": "Terraria Quality of Life",
   "summary": "Fade the cursor, tune the tile grid, hide dust and fog, search Resource Packs and lock PvP from one Terraria mod.",
-  "categories": ["Utility", "Interface", "Visual", "Server"],
-  "game_versions": ["1.4.4"]
+  "categories": [
+    "Utility",
+    "Interface",
+    "Visual",
+    "Server"
+  ],
+  "game_versions": [
+    "1.4.4"
+  ],
+  "gallery": [
+    {
+      "file": "docs/screenshots/cursor.png",
+      "title": "Fading cursor with held item",
+      "description": "The default Translucent cursor fades to 60% over a slime, with the held Gold Broadsword icon beside it."
+    },
+    {
+      "file": "docs/screenshots/cursor-opaque.png",
+      "title": "Opaque cursor for comparison",
+      "description": "The same view with the cursor set to Opaque: the vanilla cursor hides what is under it."
+    },
+    {
+      "file": "docs/screenshots/tile-grid.png",
+      "title": "Tile grid at 50%",
+      "description": "The tile grid at the default 50% while building the last wall of a wooden house."
+    },
+    {
+      "file": "docs/screenshots/tile-grid-full.png",
+      "title": "Tile grid at 100%",
+      "description": "The same spot with the grid at 100%, the vanilla strength."
+    },
+    {
+      "file": "docs/screenshots/particles-visible.png",
+      "title": "Dust and gore on",
+      "description": "Killing zombies with particle suppression off fills the air with dust and gore."
+    },
+    {
+      "file": "docs/screenshots/particles-suppressed.png",
+      "title": "Dust and gore off",
+      "description": "The same kills with Suppress effects on leave a clean screen."
+    },
+    {
+      "file": "docs/screenshots/fog-vanilla.png",
+      "title": "Graveyard fog, vanilla",
+      "description": "A graveyard with the vanilla fog overlay."
+    },
+    {
+      "file": "docs/screenshots/fog.png",
+      "title": "Graveyard fog removed",
+      "description": "The same graveyard with Remove fog on, so the view stays clear."
+    },
+    {
+      "file": "docs/screenshots/pvp-lock.png",
+      "title": "PvP lock",
+      "description": "With PvP locked on, the PvP control stays on and the lock notice appears in chat."
+    },
+    {
+      "file": "docs/screenshots/resource-packs.png",
+      "title": "Resource Packs search",
+      "description": "Typing forest filters both pack lists and shows the match counts."
+    }
+  ]
 }

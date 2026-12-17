@@ -376,13 +376,18 @@ out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [
     "cursor.png",
+    "cursor-opaque.png",
     "tile-grid.png",
+    "tile-grid-full.png",
     "particles-visible.png",
     "particles-suppressed.png",
+    "fog-vanilla.png",
     "fog.png",
     "pvp-lock.png",
     "resource-packs.png",
 ]
+# Daylight scenes must not be dark; the Resource Packs menu is a dark panel on a dark background.
+max_dark = {"resource-packs.png": 0.5}
 failed = False
 for name in names:
     path = out / name
@@ -404,8 +409,9 @@ for name in names:
     if mean < 20.0 or std < 8.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
         failed = True
-    if dark > 0.5:
-        print(f"  rejected: more than half dark pixels ({dark:.2f})", file=sys.stderr)
+    limit = max_dark.get(name, 0.15)
+    if dark > limit:
+        print(f"  rejected: too many dark pixels ({dark:.2f} over {limit})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)
