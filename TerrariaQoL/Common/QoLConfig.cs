@@ -5,6 +5,8 @@ namespace TerrariaQoL.Common;
 
 public class QoLConfig : ModConfig
 {
+    public static QoLConfig Instance;
+
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     [Header("Cursor")]

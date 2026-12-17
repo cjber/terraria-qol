@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -7,6 +8,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Program.cs" Link="Program.cs" />
     <Compile Include="../TerrariaQoL/Common/CursorOpacityRules.cs" Link="CursorOpacityRules.cs" />
     <Compile Include="../TerrariaQoL/Common/GridOpacity.cs" Link="GridOpacity.cs" />
     <Compile Include="../TerrariaQoL/Common/ParticleEffectsPolicy.cs" Link="ParticleEffectsPolicy.cs" />
