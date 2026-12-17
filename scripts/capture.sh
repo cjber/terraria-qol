@@ -367,6 +367,17 @@ run_client() {
 
 run_client "$scratch/client-world.log"
 
+# CAPTURE_ONLY=<name,name> takes just those shots and copies them to CAPTURE_ONLY_DIR, leaving docs/screenshots alone.
+if [[ -n "${CAPTURE_ONLY:-}" ]]; then
+  only_dir=${CAPTURE_ONLY_DIR:?set CAPTURE_ONLY_DIR with CAPTURE_ONLY}
+  mkdir -p "$only_dir"
+  for name in ${CAPTURE_ONLY//,/ }; do
+    cp "$out/$name.png" "$only_dir/$name.png"
+  done
+  echo "captured $CAPTURE_ONLY into $only_dir"
+  exit 0
+fi
+
 python3 - "$out" <<'PY'
 import shutil
 import sys
