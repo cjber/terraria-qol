@@ -12,9 +12,14 @@
   ],
   "gallery": [
     {
+      "file": "docs/screenshots/fog.png",
+      "title": "Graveyard fog removed",
+      "description": "The same graveyard with Remove fog on, so the view stays clear."
+    },
+    {
       "file": "docs/screenshots/cursor.png",
-      "title": "Fading cursor with held item",
-      "description": "The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it."
+      "title": "Near-transparent cursor",
+      "description": "The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it."
     },
     {
       "file": "docs/screenshots/cursor-opaque.png",
@@ -44,12 +49,7 @@
     {
       "file": "docs/screenshots/fog-vanilla.png",
       "title": "Graveyard fog, vanilla",
-      "description": "A graveyard with the vanilla fog overlay."
-    },
-    {
-      "file": "docs/screenshots/fog.png",
-      "title": "Graveyard fog removed",
-      "description": "The same graveyard with Remove fog on, so the view stays clear."
+      "description": "The same graveyard with the vanilla fog overlay for comparison."
     },
     {
       "file": "docs/screenshots/resource-packs.png",

@@ -6,7 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
+![The same graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
 
 ## Install
 
@@ -38,6 +38,8 @@ The Cursor section sets how opaque the mouse cursor is: Opaque is the vanilla cu
 
 Show held item draws the selected hotbar item icon next to the cursor in a world; Held item size sets it from 50% to 150% and Held item opacity from 20% to 100%. The icon hides in menus and while other UI is open. `]` cycles through the four opacity modes and prints the new value in chat. Turn Enable cursor options off to leave the cursor and held item icon completely vanilla.
 
+![The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
+
 ![The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.](docs/screenshots/cursor-opaque.png)
 
 ## Tile grid
@@ -66,9 +68,7 @@ The Fog section removes the surface fog overlay: the rain mist and the graveyard
 
 Only the fog overlay is affected. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
-![A graveyard with the vanilla fog overlay.](docs/screenshots/fog-vanilla.png)
-
-![The same graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
+![The same graveyard with the vanilla fog overlay for comparison.](docs/screenshots/fog-vanilla.png)
 
 ## Resource Packs search
 

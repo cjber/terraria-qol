@@ -2,11 +2,13 @@
 
 Terraria Quality of Life collects six interface and client options into one tModLoader mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options share one config with a section per feature, and each can be turned off.
 
-![The default Translucent cursor fades to 60% over a tree trunk, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
+![The same graveyard with Remove fog on, so the view stays clear.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog.png)
 
 ## Cursor and held item
 
 Set the cursor to Opaque, Translucent (60%, the default), Near-transparent (25%) or Custom from 5% to 100%. Opaque in menus and UI keeps the cursor fully visible while the inventory, map, chat or other menus are open. Show held item draws the selected hotbar item icon beside the cursor, with its own size from 50% to 150% and opacity from 20% to 100%; it hides in menus and while other UI is open. Press `]` to cycle cursor opacity modes and see the new value in chat. Turn Enable cursor options off to leave the cursor and held item icon vanilla.
+
+![The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
 
 ![The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor-opaque.png)
 
@@ -30,9 +32,7 @@ Suppress dust, Particle Orchestrator effects such as weapon trails and gore chun
 
 Remove the surface fog overlay: the rain mist and graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Rain mist opacity and Graveyard fog opacity scale each layer from 0% to 100%, where 100% is the vanilla look. Press `F8` to toggle fog removal with a short chat line, or turn Remove fog off to restore vanilla fog. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
-![A graveyard with the vanilla fog overlay.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog-vanilla.png)
-
-![The same graveyard with Remove fog on, so the view stays clear.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog.png)
+![The same graveyard with the vanilla fog overlay for comparison.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog-vanilla.png)
 
 ## Resource Packs search
 

@@ -424,7 +424,7 @@ for name in names:
 import numpy as np
 pairs = [
     ("cursor.png", "cursor-opaque.png", 30),
-    ("tile-grid.png", "tile-grid-full.png", 200),
+    ("tile-grid.png", "tile-grid-full.png", 400),
     ("particles-visible.png", "particles-suppressed.png", 3000),
     ("fog-vanilla.png", "fog.png", 50000),
 ]
@@ -432,6 +432,9 @@ for first, second, minimum in pairs:
     a = np.asarray(Image.open(out / first).convert("RGB"), dtype=int)
     b = np.asarray(Image.open(out / second).convert("RGB"), dtype=int)
     changed = int((np.abs(a - b).sum(axis=2) > 40).sum())
+    if first == "tile-grid.png":
+        # The grid sits in the sky above the house; only the grid differs between these frames there.
+        changed = int((np.abs(a[:330] - b[:330]).sum(axis=2) > 40).sum())
     print(f"{first} vs {second}: {changed} changed pixels")
     if changed < minimum:
         print(f"  rejected: the pair looks the same ({changed} < {minimum})", file=sys.stderr)

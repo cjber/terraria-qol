@@ -307,7 +307,7 @@ public class CaptureSystem : ModSystem
             case CursorShot:
             case CursorOpaqueShot:
                 Frame(player, 5f, 0f, 0);
-                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-31f, -14f) - cameraFocus) * zoom;
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-14f, -32f) - cameraFocus) * zoom;
                 break;
             case GridShot:
             case GridFullShot:
@@ -322,7 +322,10 @@ public class CaptureSystem : ModSystem
                 break;
             case FogVanillaShot:
             case FogShot:
-                Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 15) * 16f);
+                Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 14) * 16f);
+                break;
+            case PvpShot:
+                Frame(player, 4f, 0f, 0);
                 break;
             default:
                 Frame(player, 2f, 0f, 0);
@@ -337,7 +340,7 @@ public class CaptureSystem : ModSystem
     {
         const string config = "TerrariaQoL.Common.QoLConfig";
         SetConfig(config, "CursorEnabled", true);
-        SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "Translucent"));
+        SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "NearTransparent"));
         SetConfig(config, "CursorCustomOpacityPercent", 40);
         SetConfig(config, "CursorShowHeldItem", index != CursorOpaqueShot);
         SetConfig(config, "CursorKeepOpaqueInUi", true);
@@ -446,6 +449,12 @@ public class CaptureSystem : ModSystem
     /// <summary>Per-frame upkeep: daylight, a still player, no wandering monsters or drops, and the cursor where the shot wants it.</summary>
     private void KeepScene(Player player)
     {
+        // Still wind keeps the clouds put, so the paired shots differ only by their subject.
+        Main.windSpeedCurrent = 0f;
+        Main.windSpeedTarget = 0f;
+        // One steady cursor colour, so the two cursor shots differ only in opacity.
+        Main.cursorColorDirection = 0;
+        Main.cursorAlpha = 1f;
         player.velocity = Vector2.Zero;
         player.statLife = player.statLifeMax2;
         player.statMana = player.statManaMax2;
@@ -679,7 +688,7 @@ public class CaptureSystem : ModSystem
 
     private void BuildGraveyard()
     {
-        LevelPlot(baseX + 5, baseX + 25);
+        LevelPlot(baseX - 1, baseX + 25);
         int placed = 0;
         for (int offset = 7; offset <= 26 && placed < 6; offset++)
         {
