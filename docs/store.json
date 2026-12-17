@@ -14,7 +14,12 @@
     {
       "file": "docs/screenshots/fog.png",
       "title": "Graveyard fog removed",
-      "description": "The same graveyard with Remove fog on, so the view stays clear."
+      "description": "A graveyard with Remove fog on, so the view stays clear."
+    },
+    {
+      "file": "docs/screenshots/fog-vanilla.png",
+      "title": "Graveyard fog, vanilla",
+      "description": "The same graveyard with the vanilla fog, for comparison."
     },
     {
       "file": "docs/screenshots/cursor.png",
@@ -45,11 +50,6 @@
       "file": "docs/screenshots/particles-suppressed.png",
       "title": "Dust and gore off",
       "description": "The same kills with Suppress effects on leave a clean screen."
-    },
-    {
-      "file": "docs/screenshots/fog-vanilla.png",
-      "title": "Graveyard fog, vanilla",
-      "description": "The same graveyard with the vanilla fog overlay for comparison."
     },
     {
       "file": "docs/screenshots/resource-packs.png",

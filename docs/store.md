@@ -2,7 +2,7 @@
 
 Terraria Quality of Life collects six interface and client options into one tModLoader mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options share one config with a section per feature, and each can be turned off.
 
-![The same graveyard with Remove fog on, so the view stays clear.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog.png)
+![A graveyard with Remove fog on, so the view stays clear.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog.png)
 
 ## Cursor and held item
 
@@ -32,7 +32,7 @@ Suppress dust, Particle Orchestrator effects such as weapon trails and gore chun
 
 Remove the surface fog overlay: the rain mist and graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Rain mist opacity and Graveyard fog opacity scale each layer from 0% to 100%, where 100% is the vanilla look. Press `F8` to toggle fog removal with a short chat line, or turn Remove fog off to restore vanilla fog. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
-![The same graveyard with the vanilla fog overlay for comparison.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog-vanilla.png)
+![The same graveyard with the vanilla fog, for comparison.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog-vanilla.png)
 
 ## Resource Packs search
 
