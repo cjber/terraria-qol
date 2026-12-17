@@ -9,6 +9,10 @@ All notable changes to this project are documented here. The format follows
 
 - Redrew the mod icon as a single Terraria-style cursor.
 
+### Fixed
+
+- The faded cursor and held item icon now turn see-through instead of getting brighter.
+
 ### Added
 
 - Bundled the cursor, tile grid, particle effects, fog, Resource Packs search and PvP lock features into one mod with a client config section per feature and a server-side PvP lock config.

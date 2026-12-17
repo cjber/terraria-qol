@@ -144,14 +144,14 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot))
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or PvpShot))
         {
             return;
         }
 
-        // These shots show only the cursor or the tile grid: no hotbar, item name, life bar or tooltips.
+        // These shots show only the cursor, the tile grid or the chat notice: no hotbar, item name, life bar or tooltips.
         layers.RemoveAll(layer => layer.Name.StartsWith("Vanilla:", StringComparison.Ordinal)
-            && !layer.Name.Contains("Cursor") && !layer.Name.Contains("Tile Grid")
+            && !layer.Name.Contains("Cursor") && !layer.Name.Contains("Tile Grid") && !layer.Name.Contains("Player Chat")
             && !layer.Name.Contains("Interface Logic") && !layer.Name.Contains("Hide UI"));
     }
 
@@ -283,7 +283,12 @@ public class CaptureSystem : ModSystem
         Main.MouseShowBuildingGrid = index is GridShot or GridFullShot;
         Main.SmartCursorWanted_Mouse = false;
         Main.GameZoomTarget = 1f;
-        Main.UIScale = index is CursorShot or CursorOpaqueShot or PvpShot ? 1.5f : 1f;
+        SetUiScale(index switch
+        {
+            CursorShot or CursorOpaqueShot => 4f,
+            PvpShot => 2.5f,
+            _ => 1f,
+        });
         SetMouse(4000, 4000);
 
         Player player = Main.LocalPlayer;
@@ -306,8 +311,9 @@ public class CaptureSystem : ModSystem
         {
             case CursorShot:
             case CursorOpaqueShot:
-                Frame(player, 5f, 0f, 0);
-                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-14f, -32f) - cameraFocus) * zoom;
+                // The arrow lies over the player, so the pair shows what the fade reveals.
+                Frame(player, 6f, 0f, 0);
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-4f, -18f) - cameraFocus) * zoom;
                 break;
             case GridShot:
             case GridFullShot:
@@ -325,7 +331,8 @@ public class CaptureSystem : ModSystem
                 Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 14) * 16f);
                 break;
             case PvpShot:
-                Frame(player, 4f, 0f, 0);
+                // A deeper ground line puts dark dirt behind the chat notice.
+                Frame(player, 3f, 0f, 0, groundLine: 0.66f);
                 break;
             default:
                 Frame(player, 2f, 0f, 0);
@@ -342,7 +349,7 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "CursorEnabled", true);
         SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "NearTransparent"));
         SetConfig(config, "CursorCustomOpacityPercent", 40);
-        SetConfig(config, "CursorShowHeldItem", index != CursorOpaqueShot);
+        SetConfig(config, "CursorShowHeldItem", true);
         SetConfig(config, "CursorKeepOpaqueInUi", true);
         SetConfig(config, "CursorHeldItemScale", 1f);
         SetConfig(config, "CursorHeldItemOpacityPercent", 100);
@@ -428,14 +435,23 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>Stands the player on the site and frames the shot so the ground sits low in the picture.</summary>
-    private void Frame(Player player, float shotZoom, float focusOffsetX, int playerTileOffset, float absoluteFocusX = float.NaN)
+    private void Frame(Player player, float shotZoom, float focusOffsetX, int playerTileOffset, float absoluteFocusX = float.NaN, float groundLine = GroundLine)
     {
         zoom = shotZoom;
         player.position = new Vector2((baseX + playerTileOffset) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
         player.velocity = Vector2.Zero;
         player.fallStart = player.fallStart2 = (int)(player.position.Y / 16f);
         float focusX = float.IsNaN(absoluteFocusX) ? player.Center.X + focusOffsetX : absoluteFocusX;
-        cameraFocus = new Vector2(focusX, groundY * 16f - (GroundLine - 0.5f) * Main.screenHeight / zoom);
+        cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / zoom);
+    }
+
+    /// <summary>Sets the interface scale past the cap that Main.UIScale derives from the window size.</summary>
+    private static void SetUiScale(float scale)
+    {
+        Main.UIScale = scale;
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        typeof(Main).GetField("_uiScaleUsed", flags).SetValue(null, scale);
+        typeof(Main).GetField("_uiScaleMatrix", flags).SetValue(null, Matrix.CreateScale(scale, scale, 1f));
     }
 
     private void SetMouse(float x, float y)
