@@ -46,7 +46,7 @@ The PvP Lock page is a server-side setting. Set PvP Lock to Unlocked (the defaul
 
 Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp unlocked` to change it, and `/pvp help` for usage. Only the host or server console can change it, and a change applies to every player on the same tick. Teams are untouched and the mod stores no world data.
 
-![With PvP locked on, the notice appears in chat and the PvP buttons sit in the inventory.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
+![With PvP locked on, a notice in chat tells the player the server keeps PvP on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
 
 ## Compatibility
 

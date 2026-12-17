@@ -6,7 +6,6 @@ using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent.Drawing;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.Graphics;
@@ -282,7 +281,7 @@ public class CaptureSystem : ModSystem
         Main.MouseShowBuildingGrid = index is GridShot or GridFullShot;
         Main.SmartCursorWanted_Mouse = false;
         Main.GameZoomTarget = 1f;
-        Main.UIScale = index is CursorShot or CursorOpaqueShot ? 1.5f : 1f;
+        Main.UIScale = index is CursorShot or CursorOpaqueShot or PvpShot ? 1.5f : 1f;
         SetMouse(4000, 4000);
 
         Player player = Main.LocalPlayer;
@@ -490,9 +489,6 @@ public class CaptureSystem : ModSystem
                 SetMouse(mouseTarget.X, mouseTarget.Y);
                 Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot;
                 break;
-            case PvpShot:
-                SetMouse(4000, 4000);
-                break;
             default:
                 SetMouse(4000, 4000);
                 break;
@@ -539,7 +535,7 @@ public class CaptureSystem : ModSystem
         return timer >= 187;
     }
 
-    /// <summary>Opens the inventory after the lock is applied, so the PvP control and the lock notice show together.</summary>
+    /// <summary>Applies the lock and waits for its notice to show in chat.</summary>
     private bool UpdatePvp(Player player)
     {
         if (phase == 0 && timer >= 25)
@@ -552,15 +548,7 @@ public class CaptureSystem : ModSystem
             return false;
         }
 
-        if (phase == 1 && timer >= 12)
-        {
-            Main.playerInventory = true;
-            phase = 2;
-            timer = 0;
-            return false;
-        }
-
-        return phase == 2 && timer >= 40;
+        return phase == 1 && timer >= 40;
     }
 
     private void BeginResourcePackShot()
@@ -703,7 +691,7 @@ public class CaptureSystem : ModSystem
 
         if (placed < 4)
         {
-            Mod.Logger.Warn($"{Prefix} placed only {placed} tombstones");
+            Fail($"placed only {placed} tombstones");
         }
     }
 
@@ -761,7 +749,7 @@ public class CaptureSystem : ModSystem
         PlaceAt(TileID.Torches, 0, -8, groundY - 5);
         PlaceAt(TileID.Torches, 0, -1, groundY - 5);
         PlaceAt(TileID.Torches, 0, 6, groundY - 5);
-        PlaceAt(TileID.Chandeliers, 0, -1, roof + 1);
+        PlaceAt(TileID.Chandeliers, 0, -4, roof + 1);
     }
 
     private void PlaceAt(int type, int style, int offsetX, int y = int.MinValue)
@@ -1048,15 +1036,17 @@ public class CaptureSystem : ModSystem
         return getInstance?.MakeGenericMethod(type).Invoke(null, null);
     }
 
-    private static void SetConfig(string typeName, string propertyName, object value)
+    private void SetConfig(string typeName, string propertyName, object value)
     {
         object config = GetConfig(typeName);
-        if (config == null)
+        PropertyInfo property = config?.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance);
+        if (property == null)
         {
+            Fail($"config {typeName}.{propertyName} was not found");
             return;
         }
 
-        config.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance)?.SetValue(config, value);
+        property.SetValue(config, value);
     }
 
     private static object EnumValue(string enumTypeName, string member)
@@ -1065,13 +1055,14 @@ public class CaptureSystem : ModSystem
         return type == null ? member : Enum.Parse(type, member);
     }
 
-    private static void ApplyPvpLock(string mode)
+    private void ApplyPvpLock(string mode)
     {
         Type commandType = FindModType("TerrariaQoL.Common.PvpLockCommand");
         Type modeType = FindModType("TerrariaQoL.Common.PvpLockMode");
         MethodInfo apply = commandType?.GetMethod("Apply", BindingFlags.Public | BindingFlags.Static);
         if (apply == null || modeType == null)
         {
+            Fail("the PvP lock command was not found");
             return;
         }
 

@@ -301,7 +301,7 @@ run_client() {
   local logfile=$1
   local log=$save/"$(basename "$logfile")"
   export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml" CAPTURE_WORLD="$world"
-  setsid xvfb-run -a -n $((300 + RANDOM % 600)) -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -420,6 +420,21 @@ for name in names:
     limit = max_dark.get(name, 0.15)
     if dark > limit:
         print(f"  rejected: too many dark pixels ({dark:.2f} over {limit})", file=sys.stderr)
+        failed = True
+import numpy as np
+pairs = [
+    ("cursor.png", "cursor-opaque.png", 30),
+    ("tile-grid.png", "tile-grid-full.png", 200),
+    ("particles-visible.png", "particles-suppressed.png", 3000),
+    ("fog-vanilla.png", "fog.png", 50000),
+]
+for first, second, minimum in pairs:
+    a = np.asarray(Image.open(out / first).convert("RGB"), dtype=int)
+    b = np.asarray(Image.open(out / second).convert("RGB"), dtype=int)
+    changed = int((np.abs(a - b).sum(axis=2) > 40).sum())
+    print(f"{first} vs {second}: {changed} changed pixels")
+    if changed < minimum:
+        print(f"  rejected: the pair looks the same ({changed} < {minimum})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)

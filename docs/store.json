@@ -52,14 +52,14 @@
       "description": "The same graveyard with Remove fog on, so the view stays clear."
     },
     {
-      "file": "docs/screenshots/pvp-lock.png",
-      "title": "PvP lock",
-      "description": "With PvP locked on, the notice appears in chat and the PvP buttons sit in the inventory."
-    },
-    {
       "file": "docs/screenshots/resource-packs.png",
       "title": "Resource Packs search",
       "description": "Typing forest filters both pack lists and shows the match counts."
+    },
+    {
+      "file": "docs/screenshots/pvp-lock.png",
+      "title": "PvP lock",
+      "description": "With PvP locked on, a notice in chat tells the player the server keeps PvP on."
     }
   ]
 }
