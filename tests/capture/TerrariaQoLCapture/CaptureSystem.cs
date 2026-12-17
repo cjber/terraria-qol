@@ -301,7 +301,7 @@ public class CaptureSystem : ModSystem
                 player.direction = -1;
                 Frame(player, 3.4f, 0f, 11, absoluteFocusX: baseX * 16f + 24f);
                 Vector2 target = new((baseX + 6) * 16f + 8f, (groundY - 10) * 16f + 8f);
-                mouseTarget = target - (cameraFocus - new Vector2(Main.screenWidth, Main.screenHeight) / 2f).Floor();
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
                 break;
             case DustShot:
             case DustSuppressedShot:
@@ -309,7 +309,7 @@ public class CaptureSystem : ModSystem
                 break;
             case FogVanillaShot:
             case FogShot:
-                Frame(player, 2.4f, 8f * 16f, 2);
+                Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 15) * 16f);
                 break;
             default:
                 Frame(player, 2f, 0f, 0);
@@ -649,8 +649,35 @@ public class CaptureSystem : ModSystem
         }
     }
 
+    /// <summary>Clears everything above ground level and fills or trims each column so the plot is flat at groundY.</summary>
+    private void LevelPlot(int left, int right)
+    {
+        for (int x = left; x <= right; x++)
+        {
+            for (int y = groundY - 45; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                tile.ClearEverything();
+            }
+
+            int surface = SurfaceY(x);
+            for (int y = Math.Min(surface, groundY); y < Math.Max(surface, groundY) + 1; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (y >= groundY)
+                {
+                    tile.HasTile = true;
+                    tile.TileType = y == groundY ? TileID.Grass : TileID.Dirt;
+                }
+            }
+        }
+
+        WorldGen.RangeFrame(left - 2, groundY - 46, right + 2, groundY + 4);
+    }
+
     private void BuildGraveyard()
     {
+        LevelPlot(baseX + 5, baseX + 25);
         int placed = 0;
         for (int offset = 7; offset <= 26 && placed < 6; offset++)
         {
@@ -675,29 +702,7 @@ public class CaptureSystem : ModSystem
     private void BuildHouse()
     {
         const int reach = 14;
-        int left = baseX - reach;
-        int right = baseX + reach;
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = groundY - 45; y < groundY; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                tile.ClearEverything();
-            }
-
-            int surface = SurfaceY(x);
-            for (int y = Math.Min(surface, groundY); y < Math.Max(surface, groundY) + 1; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                if (y >= groundY)
-                {
-                    tile.HasTile = true;
-                    tile.TileType = y == groundY ? TileID.Grass : TileID.Dirt;
-                }
-            }
-        }
-
-        WorldGen.RangeFrame(left - 2, groundY - 46, right + 2, groundY + 4);
+        LevelPlot(baseX - reach, baseX + reach);
 
         int houseLeft = baseX - 9;
         int houseRight = baseX + 8;
