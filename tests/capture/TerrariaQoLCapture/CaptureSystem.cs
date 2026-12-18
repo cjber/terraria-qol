@@ -723,7 +723,7 @@ public class CaptureSystem : ModSystem
         }
 
         int floor = groundY - 8;
-        Frame(player, 2.4f, 0f, 6, absoluteFocusX: (baseX + 3) * 16f, groundLine: 0.83f);
+        Frame(player, 2.7f, 0f, 6, absoluteFocusX: (baseX + 4) * 16f, groundLine: 0.83f);
         player.position.Y = floor * 16f - player.height;
         player.direction = 1;
         player.fallStart = player.fallStart2 = floor;
