@@ -6,7 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![A graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
+![A placement grid shows exactly where each block will go.](docs/screenshots/lead-build.png)
 
 ## Install
 
@@ -67,6 +67,8 @@ The mod hooks the game's dust, gore and particle calls on the client while suppr
 The Fog section removes the surface fog overlay: the rain mist and the graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Raise Rain mist opacity or Graveyard fog opacity from 0% to 100% to keep part of a layer, where 100% is the vanilla look. `F8` toggles fog removal from the world and prints a short chat line. The sliders still scale each layer when it is on, and turning Remove fog off restores vanilla fog including changes from other mods.
 
 Only the fog overlay is affected. Clouds, rain particles, lighting, weather and the rest of the background keep working.
+
+![A graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
 
 ![The same graveyard with the vanilla fog, for comparison.](docs/screenshots/fog-vanilla.png)
 

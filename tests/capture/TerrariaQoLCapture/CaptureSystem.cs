@@ -38,10 +38,8 @@ public class CaptureSystem : ModSystem
     private const int FogVanillaShot = 6;
     private const int FogShot = 7;
     private const int PvpShot = 8;
-    private const int ResourcePackShot = 9;
-    private const int LeadBuildShot = 10;
-    private const int LeadDuskShot = 11;
-    private const int GalleryShots = 10;
+    private const int BuildShot = 9;
+    private const int ResourcePackShot = 10;
 
     private static readonly string[] ShotFiles =
     {
@@ -54,19 +52,16 @@ public class CaptureSystem : ModSystem
         "fog-vanilla.png",
         "fog.png",
         "pvp-lock.png",
-        "resource-packs.png",
         "lead-build.png",
-        "lead-dusk.png",
+        "resource-packs.png",
     };
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     private const float GroundLine = 0.86f;
-    private const int LeadWall = WallID.PalmWood;
-    private bool leadBuilt;
+    private const int BuildWall = WallID.PalmWood;
+    private bool buildStaged;
     private const int ShotTimeout = 1200;
 
-    // Shots to take in order: the gallery, or only the files named in CAPTURE_ONLY (names without .png, comma separated).
-    private int[] queue = Enumerable.Range(0, GalleryShots).ToArray();
 
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
     private readonly Point[] sites = new Point[3];
@@ -101,13 +96,6 @@ public class CaptureSystem : ModSystem
         if (string.IsNullOrEmpty(captureDir))
         {
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), "docs", "screenshots");
-        }
-
-        string only = Environment.GetEnvironmentVariable("CAPTURE_ONLY");
-        if (!string.IsNullOrEmpty(only))
-        {
-            string[] wanted = only.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            queue = Enumerable.Range(0, ShotFiles.Length).Where(i => wanted.Contains(Path.GetFileNameWithoutExtension(ShotFiles[i]))).ToArray();
         }
 
         Directory.CreateDirectory(captureDir);
@@ -161,7 +149,7 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or LeadDuskShot or PvpShot))
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot))
         {
             return;
         }
@@ -205,9 +193,9 @@ public class CaptureSystem : ModSystem
 
         if (shotIndex < 0)
         {
-            if (savedCount < queue.Length)
+            if (savedCount < ShotFiles.Length)
             {
-                StartShot(queue[savedCount]);
+                StartShot(savedCount);
             }
 
             return;
@@ -224,7 +212,7 @@ public class CaptureSystem : ModSystem
         bool ready = shotIndex switch
         {
             CursorShot or CursorOpaqueShot => timer >= 75,
-            GridShot or GridFullShot or LeadBuildShot or LeadDuskShot => timer >= 130,
+            GridShot or GridFullShot or BuildShot => timer >= 130,
             DustShot or DustSuppressedShot => UpdateDust(player),
             FogVanillaShot or FogShot => timer >= 110,
             _ => UpdatePvp(player),
@@ -284,27 +272,27 @@ public class CaptureSystem : ModSystem
 
         int site = index switch
         {
-            GridShot or GridFullShot or LeadBuildShot or LeadDuskShot => 2,
+            GridShot or GridFullShot or BuildShot => 2,
             FogVanillaShot or FogShot => 1,
             _ => 0,
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or LeadBuildShot or LeadDuskShot or PvpShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot;
         Main.hideUI = !showUi;
         Main.playerInventory = false;
         Main.HoverItem = new Item();
         Main.hoverItemName = "";
         Main.mouseText = false;
         Main.chatMonitor.Clear();
-        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot;
+        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot or BuildShot;
         Main.SmartCursorWanted_Mouse = false;
         Main.GameZoomTarget = 1f;
         SetUiScale(index switch
         {
             CursorShot or CursorOpaqueShot => 4f,
             PvpShot => 2.5f,
-            LeadBuildShot or LeadDuskShot => 3f,
+            BuildShot => 3f,
             _ => 1f,
         });
         SetMouse(4000, 4000);
@@ -314,7 +302,7 @@ public class CaptureSystem : ModSystem
         Outfit(player, index);
         SetConfigsForShot(index);
 
-        if (index is GridShot or LeadBuildShot or LeadDuskShot && !houseBuilt)
+        if (index is GridShot or BuildShot && !houseBuilt)
         {
             BuildHouse();
             houseBuilt = true;
@@ -340,9 +328,8 @@ public class CaptureSystem : ModSystem
                 Vector2 target = new((baseX + 6) * 16f + 8f, (groundY - 10) * 16f + 8f);
                 mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
                 break;
-            case LeadBuildShot:
-            case LeadDuskShot:
-                StageLeadBuild(player);
+            case BuildShot:
+                StageBuild(player);
                 break;
             case DustShot:
             case DustSuppressedShot:
@@ -371,12 +358,12 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "CursorEnabled", true);
         SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "NearTransparent"));
         SetConfig(config, "CursorCustomOpacityPercent", 40);
-        SetConfig(config, "CursorShowHeldItem", index is not (LeadBuildShot or LeadDuskShot));
+        SetConfig(config, "CursorShowHeldItem", index is not BuildShot);
         SetConfig(config, "CursorKeepOpaqueInUi", true);
         SetConfig(config, "CursorHeldItemScale", 1f);
         SetConfig(config, "CursorHeldItemOpacityPercent", 100);
         SetConfig(config, "TileGridEnabled", true);
-        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot ? 100 : index is LeadBuildShot or LeadDuskShot ? 300 : 50);
+        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot ? 100 : index is BuildShot ? 300 : 50);
         SetConfig(config, "TileGridMovementFadePercent", 100);
         SetConfig(config, "TileGridHideDuringBosses", false);
         SetConfig(config, "ParticleEffectsEnabled", index == DustSuppressedShot);
@@ -450,7 +437,7 @@ public class CaptureSystem : ModSystem
 
         player.inventory[54].SetDefaults(ItemID.WoodenArrow);
         player.inventory[54].stack = 999;
-        player.selectedItem = index is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot ? 5 : 0;
+        player.selectedItem = index is GridShot or GridFullShot or BuildShot ? 5 : 0;
         player.direction = 1;
         player.itemAnimation = 0;
         player.itemTime = 0;
@@ -535,10 +522,9 @@ public class CaptureSystem : ModSystem
             case CursorOpaqueShot:
             case GridShot:
             case GridFullShot:
-            case LeadBuildShot:
-            case LeadDuskShot:
+            case BuildShot:
                 SetMouse(mouseTarget.X, mouseTarget.Y);
-                Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or LeadBuildShot or LeadDuskShot;
+                Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or BuildShot;
                 break;
             default:
                 SetMouse(4000, 4000);
@@ -551,7 +537,7 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = shotIndex == LeadDuskShot ? 50000.0 : 16200.0;
+        Main.time = 16200.0;
         Main.dayRate = 0.0;
         Main.bloodMoon = false;
         Main.eclipse = false;
@@ -702,14 +688,14 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>
-    /// Lead candidate: a two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
+    /// A two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
     /// player standing on the upper floor and the tile grid over the next block of the right-hand wall.
     /// </summary>
-    private void StageLeadBuild(Player player)
+    private void StageBuild(Player player)
     {
-        if (!leadBuilt)
+        if (!buildStaged)
         {
-            leadBuilt = true;
+            buildStaged = true;
             for (int x = baseX - 50; x <= baseX + 50; x += 6)
             {
                 for (int y = groundY - 24; y <= groundY + 12; y += 6)
@@ -783,7 +769,7 @@ public class CaptureSystem : ModSystem
                     continue;
                 }
 
-                Main.tile[x, y].WallType = LeadWall;
+                Main.tile[x, y].WallType = BuildWall;
             }
         }
 
@@ -793,7 +779,7 @@ public class CaptureSystem : ModSystem
             {
                 if (Main.tile[x, y].WallType != 0)
                 {
-                    Main.tile[x, y].WallType = LeadWall;
+                    Main.tile[x, y].WallType = BuildWall;
                 }
             }
         }
@@ -1134,7 +1120,7 @@ public class CaptureSystem : ModSystem
         shotIndex = -1;
         phase = 0;
         timer = 0;
-        if (savedCount >= queue.Length)
+        if (savedCount >= ShotFiles.Length)
         {
             if (timedOut)
             {

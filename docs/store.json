@@ -12,6 +12,11 @@
   ],
   "gallery": [
     {
+      "file": "docs/screenshots/lead-build.png",
+      "title": "Tile grid placement",
+      "description": "A placement grid shows exactly where each block will go."
+    },
+    {
       "file": "docs/screenshots/fog.png",
       "title": "Graveyard fog removed",
       "description": "A graveyard with Remove fog on, so the view stays clear."
