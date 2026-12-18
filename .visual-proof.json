@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "7d35490ce6f104246a2b27139d3165deda275ede8eaa3044b7144b5b69cf0c93",
+  "input_digest": "57382c6901bcedd85ecab3153fc3581cdba8b470d8a86701f774c2a8161d9458",
   "digest_scheme": 3,
-  "source_commit": "39341e0ab92d2692fede22f3c27110d04a85fcac",
+  "source_commit": "ec0f0d7e51665d668d36293d3b191e15c376c4fb",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T20:27:08Z"
+    "finished_at": "2026-12-18T20:41:22Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T20:27:30Z",
+    "reviewed_at": "2026-12-18T20:41:33Z",
     "coverage": {
       "verdict": "pass",
       "note": "Every feature has its own capture: cursor, tile grid, particles, fog, PvP lock, Resource Packs search, flags, colours, compass and map."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "2380690b4e1ba19beb15d9700d7a4e0c6cd9796213ae65081395e72da620680a",
+      "sha256": "9fa74c9aead9d6b360fa87074cbedecebb1f50c5f5b836dac6ef426c22ab48e6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/cursor-opaque.png",
       "kind": "capture",
-      "sha256": "7c54d2d8c3873b2d2050aa8f5baa6c1f95499d33d2f839aa2d9f458ae02f58c4",
+      "sha256": "d4ea9a4558933b4e28678263508cddf48707b4af4a8a8f9c2f92b1b072c351f9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "bde5e339972ccb268d1a830294e64ba0ffe72711a5ac3fc2bfedd84ec6604f5f",
+      "sha256": "fc486ef4334502904b0142f14c5535f531136b6dd058a6c3381535e05ed2f92f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/flag-colours.png",
       "kind": "capture",
-      "sha256": "223e5814b99264bcdd8f8e98d7284b9ed066a4d2c2188e1c880ed3d5d5b18241",
+      "sha256": "878590c5e3e1734b76fd04dc60d8e1ca950cea13e6619d02bf494a141ba84cd0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/flag-map.png",
       "kind": "capture",
-      "sha256": "f17001b7394c04e4d3dad24ee1c0648b185f2ba5e8176d98f6d997d43cb81c6c",
+      "sha256": "a8557481487dc9ad0bb10e731dda1f15d0cb8723581af09308c872076a3a3d84",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,7 +106,7 @@
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "1670fb8f834aae0f2f8db5ea9df383f6505a237ec9b7e24351cd808f88fa987f",
+      "sha256": "235c5e68c25b8eac1e31f9989f5e485be24e0d4c9b5739188d9b6982ec74937a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "ef1be626bff2e70b8350c51a9a393f0b205d291aada5d40bc2d701cf8a15506f",
+      "sha256": "eca369e0b740aed5649a512ed5a6c49e2b5c33e5f4e88dd09a48e141d965d16f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -140,7 +140,7 @@
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "9a7d5501b6bda75721fb36c14fd3d71e9b89bbb37344f3ae5a96b019c51b45bb",
+      "sha256": "69954d8e70f653860f4b682335c6d2fff2eadad9959e6a0c2359dab24163d4cc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,7 +157,7 @@
     {
       "path": "docs/screenshots/lead-flags.png",
       "kind": "capture",
-      "sha256": "f74df2cf885e1aa21e0de2164396e3d66952295ec217904d4ae28d5f612defe6",
+      "sha256": "a84d7bd5c85ae84652d3a59c3adf19aa5d9e22754afd1a26b50a8a5338043fab",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -174,7 +174,7 @@
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "4fb36fb8aeb88f62f769b5ee16040a7d64f2c4a0d0f10fc268663d8a3a8a51e4",
+      "sha256": "174ff282a24624550f6a0b0e61c9cd5d061674fb45fbf8f4fc93b0283b692fb2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -191,7 +191,7 @@
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "adcb5c0ea0d749ed2016fda52006df1aff29135119a797f327fa8e28ee0611e9",
+      "sha256": "2e8595f31cad0911c1059b334827614328e6c827fa472cee8e56b61c40d22eec",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "159e895fb967b5347ba7d3f2cad8e03970e5279f983af715c3a11ca6c86a829b",
+      "sha256": "68c0ca95beed2dfaa96bf6e3e162f5571be103fd598a2ee71e17ab8dbe539089",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -225,7 +225,7 @@
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "3d64a9cbe71b43add2151d01cf08fe393aa73f448606cbb8b31a1758744815c1",
+      "sha256": "e58f56586b043415a80f82ef4d09f9c4343af341bc13c30e0600a1ade0b67e07",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -242,7 +242,7 @@
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "70d6530dcfa033d8feaaa50d9394a200653594ea31d69bb8939c36edf6b54981",
+      "sha256": "b911d33f99ff1488dc29ce24fd874f81090aa2a7968c540dfcc58e15936b6fa4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -259,7 +259,7 @@
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "daf4f7e777f4dab515ede5d206f5bd11838d005546cf786deada6e714e825269",
+      "sha256": "56f8e83c483766eb396dc2b4192880695569a9bd249022ee2337f64eb9713c3e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
