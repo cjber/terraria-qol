@@ -8,6 +8,8 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that adds map ma
 
 ![A red, blue and gold surveyor's flag planted on a hillside at sunset.](docs/screenshots/lead-flags.png)
 
+A red, blue and gold surveyor's flag planted on a hillside at sunset.
+
 ## Install
 
 Requires tModLoader for Terraria 1.4.4 (built against tModLoader 2026.10.3.1).
@@ -38,6 +40,8 @@ Craft Surveyor's Flags at a Work Bench from 3 Wood and 1 Silk, three flags at a 
 
 ![Surveyor's flags in four colours stepping up a hillside at dusk.](docs/screenshots/flag-colours.png)
 
+Surveyor's flags in four colours stepping up a hillside at dusk.
+
 Four flag colours, each with its own pennant shape so they can be told apart without colour.
 
 ## Surveyor's Compass
@@ -46,6 +50,8 @@ Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same met
 
 ![The compass arrow pointing at the nearest blue flag with its distance beneath.](docs/screenshots/compass.png)
 
+The compass arrow pointing at the nearest blue flag with its distance beneath.
+
 The compass set to blue, pointing at the nearest blue flag and ignoring the other colours.
 
 ## Flags on the map
@@ -53,6 +59,8 @@ The compass set to blue, pointing at the nearest blue flag and ignoring the othe
 Every planted flag is drawn on the fullscreen map and the minimap in its own colour. Hover a flag icon on the fullscreen map to see its colour.
 
 ![Three flags marked on the fullscreen map, with a tooltip over the red one.](docs/screenshots/flag-map.png)
+
+Three flags marked on the fullscreen map, with a tooltip over the red one.
 
 The fullscreen map with each flag marked in its colour.
 
@@ -64,7 +72,11 @@ Show held item draws the selected hotbar item icon next to the cursor in a world
 
 ![The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
 
+The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.
+
 ![The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.](docs/screenshots/cursor-opaque.png)
+
+The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.
 
 ## Tile grid
 
@@ -74,9 +86,15 @@ Hide during boss fights turns the grid off while a boss is alive and is off by d
 
 ![A brighter tile grid shows exactly where each block will go.](docs/screenshots/lead-build.png)
 
+A brighter tile grid shows exactly where each block will go.
+
 ![The tile grid at the default 50% around the tile the player is about to build on.](docs/screenshots/tile-grid.png)
 
+The tile grid at the default 50% around the tile the player is about to build on.
+
 ![The same tile with the grid at 100%, the vanilla strength.](docs/screenshots/tile-grid-full.png)
+
+The same tile with the grid at 100%, the vanilla strength.
 
 ## Particle effects
 
@@ -86,7 +104,11 @@ The mod hooks the game's dust, gore and particle calls on the client while suppr
 
 ![Killing zombies with particle suppression off fills the air with dust and gore.](docs/screenshots/particles-visible.png)
 
+Killing zombies with particle suppression off fills the air with dust and gore.
+
 ![The same kills with Suppress effects on leave a clean screen.](docs/screenshots/particles-suppressed.png)
+
+The same kills with Suppress effects on leave a clean screen.
 
 ## Fog
 
@@ -96,7 +118,11 @@ Only the fog overlay is affected. Clouds, rain particles, lighting, weather and 
 
 ![A graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
 
+A graveyard with Remove fog on, so the view stays clear.
+
 ![The same graveyard with the vanilla fog, for comparison.](docs/screenshots/fog-vanilla.png)
+
+The same graveyard with the vanilla fog, for comparison.
 
 ## Resource Packs search
 
@@ -106,6 +132,8 @@ Several words must all match, in any field. Use `name:`, `author:`, `desc:` or `
 
 ![Typing forest filters both pack lists and shows the match counts.](docs/screenshots/resource-packs.png)
 
+Typing forest filters both pack lists and shows the match counts.
+
 ## PvP lock
 
 The PvP Lock settings page is server-side. Set PvP Lock to Unlocked (the default), Always On or Always Off. Always On makes every player hostile and blocks turning PvP off; Always Off keeps nobody hostile and blocks turning PvP on. The server enforces the lock every tick and drops PvP toggle requests, so a modified client cannot keep its own value and other players do not see false PvP messages. Lock Messages is on by default and shows a chat notice when a player tries to toggle PvP while it is locked.
@@ -113,6 +141,8 @@ The PvP Lock settings page is server-side. Set PvP Lock to Unlocked (the default
 On a dedicated server or in multiplayer, the host or the server console can change the lock without restarting: `/pvp` or `/pvp status` shows the current lock, `/pvp on` locks PvP on, `/pvp off` locks it off, `/pvp unlocked` lets players choose, and `/pvp help` shows the usage. Only the host or server console may change it. Changing the lock applies to every player on the same tick. On a dedicated server you can also edit `tModLoader/ModConfigs/TerrariaQoL_PvpLockConfig.json` and restart.
 
 ![With PvP locked on, a notice in chat tells the player the server keeps PvP on.](docs/screenshots/pvp-lock.png)
+
+With PvP locked on, a notice in chat tells the player the server keeps PvP on.
 
 ## Compatibility
 
