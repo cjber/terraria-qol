@@ -40,6 +40,10 @@ public class CaptureSystem : ModSystem
     private const int PvpShot = 8;
     private const int BuildShot = 9;
     private const int ResourcePackShot = 10;
+    private const int FlagLeadShot = 11;
+    private const int FlagColoursShot = 12;
+    private const int FlagMapShot = 13;
+    private const int CompassShot = 14;
 
     private static readonly string[] ShotFiles =
     {
@@ -54,12 +58,17 @@ public class CaptureSystem : ModSystem
         "pvp-lock.png",
         "lead-build.png",
         "resource-packs.png",
+        "lead-flags.png",
+        "flag-colours.png",
+        "flag-map.png",
+        "compass.png",
     };
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     private const float GroundLine = 0.86f;
     private const int BuildWall = WallID.PalmWood;
     private bool buildStaged;
+    private bool flagCampLeveled;
     private const int ShotTimeout = 1200;
 
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
@@ -144,11 +153,11 @@ public class CaptureSystem : ModSystem
         Mod.Logger.Info($"{Prefix} sites {string.Join(" ", sites.Select(site => $"({site.X},{site.Y})"))}");
     }
 
-    private bool Staging => active && !done && !Main.dedServ && !Main.gameMenu && shotIndex >= 0 && shotIndex != ResourcePackShot;
+    private bool Staging => active && !done && !Main.dedServ && !Main.gameMenu && shotIndex >= 0 && shotIndex is not (ResourcePackShot or FlagMapShot);
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot))
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagLeadShot or FlagColoursShot or CompassShot))
         {
             return;
         }
@@ -212,6 +221,8 @@ public class CaptureSystem : ModSystem
         {
             CursorShot or CursorOpaqueShot => timer >= 75,
             GridShot or GridFullShot or BuildShot => timer >= 130,
+            FlagLeadShot or FlagColoursShot or CompassShot => timer >= 120,
+            FlagMapShot => timer >= 150,
             DustShot or DustSuppressedShot => UpdateDust(player),
             FogVanillaShot or FogShot => timer >= 110,
             _ => UpdatePvp(player),
@@ -271,14 +282,15 @@ public class CaptureSystem : ModSystem
 
         int site = index switch
         {
-            GridShot or GridFullShot or BuildShot => 2,
+            GridShot or GridFullShot or BuildShot or CompassShot => 2,
             FogVanillaShot or FogShot => 1,
             _ => 0,
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagMapShot;
         Main.hideUI = !showUi;
+        Main.mapFullscreen = false;
         Main.playerInventory = false;
         Main.HoverItem = new Item();
         Main.hoverItemName = "";
@@ -338,6 +350,12 @@ public class CaptureSystem : ModSystem
             case FogShot:
                 Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 14) * 16f);
                 break;
+            case FlagLeadShot:
+            case FlagColoursShot:
+            case FlagMapShot:
+            case CompassShot:
+                StageFlags(player, index);
+                break;
             case PvpShot:
                 // A deeper ground line puts dark dirt behind the chat notice.
                 Frame(player, 3f, 0f, 0, groundLine: 0.66f);
@@ -375,6 +393,7 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "RemoveFogRainMistOpacity", 0);
         SetConfig(config, "RemoveFogGraveyardFogOpacity", 0);
         SetConfig(config, "PackSearchEnabled", true);
+        SetConfig(config, "SurveyorEnabled", true);
     }
 
     /// <summary>Gives the player full gold armour, accessories, a filled hotbar and a believable inventory.</summary>
@@ -434,6 +453,9 @@ public class CaptureSystem : ModSystem
             player.inventory[i].stack = stacks[i];
         }
 
+        player.inventory[26].SetDefaults(ModContent.Find<ModItem>("TerrariaQoL/SurveyorCompass").Type);
+        player.inventory[27].SetDefaults(ModContent.Find<ModItem>("TerrariaQoL/SurveyorFlag").Type);
+        player.inventory[27].stack = 12;
         player.inventory[54].SetDefaults(ItemID.WoodenArrow);
         player.inventory[54].stack = 999;
         player.selectedItem = index is GridShot or GridFullShot or BuildShot ? 5 : 0;
@@ -525,6 +547,9 @@ public class CaptureSystem : ModSystem
                 SetMouse(mouseTarget.X, mouseTarget.Y);
                 Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or BuildShot;
                 break;
+            case FlagMapShot:
+                SetMouse(mouseTarget.X, mouseTarget.Y);
+                break;
             default:
                 SetMouse(4000, 4000);
                 break;
@@ -536,7 +561,13 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = 16200.0;
+        Main.time = shotIndex switch
+        {
+            FlagLeadShot or FlagMapShot => 49500.0,
+            FlagColoursShot => 51500.0,
+            CompassShot => 2500.0,
+            _ => 16200.0,
+        };
         Main.dayRate = 0.0;
         Main.bloodMoon = false;
         Main.eclipse = false;
@@ -586,6 +617,134 @@ public class CaptureSystem : ModSystem
         }
 
         return phase == 1 && timer >= 40;
+    }
+
+    private int FlagTileType => ModContent.Find<ModTile>("TerrariaQoL/SurveyorFlagTile").Type;
+
+    /// <summary>Removes every flag in a range, so each shot arranges its own.</summary>
+    private void ClearFlags(int left, int right)
+    {
+        int type = FlagTileType;
+        for (int x = left; x <= right; x++)
+        {
+            for (int y = groundY - 30; y < groundY + 4; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (tile.HasTile && tile.TileType == type)
+                {
+                    WorldGen.KillTile(x, y, noItem: true);
+                }
+            }
+        }
+    }
+
+    /// <summary>Plants a flag of the given colour on the surface at an offset, lifting the ground by raise tiles.</summary>
+    private void PlantFlag(int offsetX, int colour, int raise = 0)
+    {
+        int x = baseX + offsetX;
+        int surface = SurfaceY(x);
+        for (int dx = -1; dx <= 1 && raise > 0; dx++)
+        {
+            for (int up = 1; up <= raise; up++)
+            {
+                SetTile(x + dx, surface - up, up == raise ? TileID.Grass : TileID.Dirt);
+            }
+        }
+
+        int ground = surface - raise;
+        if (!WorldGen.PlaceObject(x, ground - 1, FlagTileType, true, 0))
+        {
+            Mod.Logger.Warn($"{Prefix} could not plant a flag at offset {offsetX}");
+            return;
+        }
+
+        int top = ground - 3;
+        for (int row = 0; row < 3; row++)
+        {
+            Main.tile[x, top + row].TileFrameX = (short)(colour * 18);
+        }
+
+        ModContent.Find<ModTileEntity>("TerrariaQoL/SurveyorFlagEntity").Place(x, top);
+        WorldGen.RangeFrame(x - 2, ground - 5, x + 2, ground + 1);
+    }
+
+    private void PlaceTorchAt(int offsetX, int raise = 0)
+    {
+        WorldGen.PlaceTile(baseX + offsetX, SurfaceY(baseX + offsetX) - raise - 1, TileID.Torches, true, true, -1, 0);
+    }
+
+    private void SetCompassTrack(Player player, int track)
+    {
+        Type type = FindModType("TerrariaQoL.Common.SurveyorPlayer");
+        ModPlayer modPlayer = player.ModPlayers.FirstOrDefault(candidate => candidate.GetType() == type);
+        type?.GetProperty("Track")?.SetValue(modPlayer, track);
+    }
+
+    /// <summary>Stages a flag scene: a camp at dusk, a stepped ridge, the map, or a compass walk at dawn.</summary>
+    private void StageFlags(Player player, int shot)
+    {
+        player.direction = 1;
+        player.selectedItem = 0;
+        if (shot == CompassShot)
+        {
+            // Past the house, with a red flag behind the player and the blue one ahead that the compass follows.
+            ClearFlags(baseX - 30, baseX + 60);
+            PlantFlag(-16, 0);
+            PlantFlag(30, 1);
+            PlantFlag(33, 3);
+            PlaceTorchAt(28);
+            SetCompassTrack(player, 1);
+            Frame(player, 2.6f, 0f, 12, absoluteFocusX: (baseX + 22) * 16f, groundLine: 0.8f);
+            return;
+        }
+
+        SetCompassTrack(player, -1);
+        ClearFlags(baseX - 6, baseX + 40);
+        if (!flagCampLeveled)
+        {
+            flagCampLeveled = true;
+            LevelPlot(baseX - 8, baseX + 44);
+        }
+
+        if (shot == FlagColoursShot)
+        {
+            PlantFlag(8, 0, 0);
+            PlantFlag(12, 1, 2);
+            PlantFlag(16, 2, 4);
+            PlantFlag(20, 3, 6);
+            PlaceTorchAt(10, 0);
+            PlaceTorchAt(14, 2);
+            PlaceTorchAt(18, 4);
+            Frame(player, 4f, 0f, 4, absoluteFocusX: (baseX + 14) * 16f, groundLine: 0.85f);
+            return;
+        }
+
+        PlantFlag(11, 0);
+        PlantFlag(15, 1);
+        PlantFlag(19, 3);
+        PlaceTorchAt(9);
+        PlaceTorchAt(17);
+        if (shot == FlagMapShot)
+        {
+            Main.hideUI = false;
+            Main.mapFullscreen = true;
+            Main.mapFullscreenScale = 8f;
+            Main.mapFullscreenPos = new Vector2(baseX + 15, groundY - 4);
+            for (int x = baseX - 120; x <= baseX + 150; x++)
+            {
+                for (int y = groundY - 60; y <= groundY + 40; y++)
+                {
+                    Main.Map.Update(x, y, 255);
+                }
+            }
+
+            Main.refreshMap = true;
+            Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
+            mouseTarget = centre + new Vector2((15.5f - 15f) * 8f, (groundY - 1.5f - (groundY - 4f)) * 8f);
+            return;
+        }
+
+        Frame(player, 3.2f, 0f, 0, absoluteFocusX: (baseX + 9) * 16f, groundLine: 0.84f);
     }
 
     private void BeginResourcePackShot()
