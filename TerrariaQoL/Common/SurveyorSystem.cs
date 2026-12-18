@@ -70,8 +70,8 @@ public class SurveyorSystem : ModSystem
         }
 
         Vector2 size = FontAssets.MouseText.Value.MeasureString(label);
-        (double labelX, double labelY) = SurveyorRules.LabelTopCentre(arrived, direction.X, direction.Y);
-        Vector2 labelTop = centre + new Vector2((float)labelX, (float)labelY);
-        Utils.DrawBorderString(spriteBatch, label, labelTop - new Vector2(size.X / 2f, 0f), Color.White);
+        (double labelX, double labelY) = SurveyorRules.LabelBottomCentre(arrived, direction.X, direction.Y);
+        Vector2 labelBottom = centre + new Vector2((float)labelX, (float)labelY);
+        Utils.DrawBorderString(spriteBatch, label, labelBottom - new Vector2(size.X / 2f, size.Y), Color.White);
     }
 }

@@ -735,7 +735,7 @@ public class CaptureSystem : ModSystem
             Main.mapReady = true;
             Main.mapFullscreen = true;
             Main.mapFullscreenScale = MapScale;
-            Main.mapFullscreenPos = new Vector2(baseX + 1, groundY - 7);
+            Main.mapFullscreenPos = new Vector2(baseX + 1, groundY + 4);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 90; y <= groundY + 60; y++)
@@ -747,7 +747,7 @@ public class CaptureSystem : ModSystem
             Main.refreshMap = true;
             Main.updateMap = true;
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((8.5f - 1f) * MapScale, (SurfaceY(baseX + 8) - 0.5f - (groundY - 7f)) * MapScale);
+            mouseTarget = centre + new Vector2((8f - 1f) * MapScale, (SurfaceY(baseX + 8) - 1.5f - (groundY + 4f)) * MapScale);
             return;
         }
 
