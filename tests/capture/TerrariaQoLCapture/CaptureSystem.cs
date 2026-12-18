@@ -726,7 +726,7 @@ public class CaptureSystem : ModSystem
         player.position.Y = floor * 16f - player.height;
         player.direction = 1;
         player.fallStart = player.fallStart2 = floor;
-        Vector2 target = new((baseX + 5) * 16f + 8f, (floor - 6) * 16f + 8f);
+        Vector2 target = new((baseX + 8) * 16f + 8f, (floor - 5) * 16f + 8f);
         mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
     }
 
@@ -767,7 +767,7 @@ public class CaptureSystem : ModSystem
             SetTile(baseX + 8, y, TileID.WoodBlock);
         }
 
-        for (int x = left; x <= baseX + 4; x++)
+        for (int x = left; x <= baseX + 2; x++)
         {
             SetTile(x, top, TileID.WoodBlock);
         }
@@ -797,7 +797,7 @@ public class CaptureSystem : ModSystem
             }
         }
 
-        // A white wash over the planks, so the walls read bright.
+        // A yellow wash over the planks.
         for (int x = left + 1; x <= baseX + 7; x++)
         {
             for (int y = top + 1; y < groundY; y++)
@@ -805,7 +805,7 @@ public class CaptureSystem : ModSystem
                 Tile wall = Main.tile[x, y];
                 if (wall.WallType == WallID.Wood)
                 {
-                    wall.WallColor = PaintID.WhitePaint;
+                    wall.WallColor = PaintID.YellowPaint;
                 }
             }
         }
