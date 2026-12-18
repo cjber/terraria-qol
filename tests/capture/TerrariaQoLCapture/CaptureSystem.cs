@@ -288,7 +288,7 @@ public class CaptureSystem : ModSystem
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagMapShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagMapShot or CompassShot;
         Main.hideUI = !showUi;
         Main.mapFullscreen = false;
         Main.playerInventory = false;
@@ -732,8 +732,8 @@ public class CaptureSystem : ModSystem
             Main.mapEnabled = true;
             Main.mapReady = true;
             Main.mapFullscreen = true;
-            Main.mapFullscreenScale = 16f;
-            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY + 1);
+            Main.mapFullscreenScale = 12f;
+            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 1);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 60; y <= groundY + 40; y++)
@@ -746,7 +746,7 @@ public class CaptureSystem : ModSystem
             Main.updateMap = true;
             Mod.Logger.Info($"{Prefix} map: ready={Main.mapReady} enabled={Main.mapEnabled} fullscreen={Main.mapFullscreen}");
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((8.5f - 12f) * 16f, (groundY - 1.5f - (groundY + 1f)) * 16f);
+            mouseTarget = centre + new Vector2((8.5f - 12f) * 12f, (groundY - 1.5f - (groundY - 1f)) * 12f);
             return;
         }
 
