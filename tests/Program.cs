@@ -404,5 +404,29 @@ Check("unknown subcommand is invalid", Parse("lock") is { Kind: PvpCommandKind.I
 Check("extra arguments are invalid", Parse("on", "now") is { Kind: PvpCommandKind.Invalid });
 Check("unlock verb is not accepted", Parse("unlock") is { Kind: PvpCommandKind.Invalid });
 
+// Surveyor's Flags and Compass.
+CheckInt("colour cycle red to blue", SurveyorRules.NextColour(0), 1);
+CheckInt("colour cycle gold back to red", SurveyorRules.NextColour(3), 0);
+CheckInt("colour cycle repairs an out of range value", SurveyorRules.NextColour(9), 0);
+CheckInt("compass cycle all to red", SurveyorRules.NextTrack(SurveyorRules.TrackAll), 0);
+CheckInt("compass cycle gold back to all", SurveyorRules.NextTrack(3), SurveyorRules.TrackAll);
+CheckInt("compass cycle blue to green", SurveyorRules.NextTrack(1), 2);
+CheckInt("compass setting normalises junk to all", SurveyorRules.NormalizeTrack(7), SurveyorRules.TrackAll);
+Check("all setting tracks every colour", SurveyorRules.Tracks(SurveyorRules.TrackAll, 2));
+Check("colour setting skips other colours", !SurveyorRules.Tracks(1, 2));
+CheckInt("one tile is two feet", SurveyorRules.Feet(1), 2);
+CheckInt("feet round to the nearest foot", SurveyorRules.Feet(10.26), 21);
+Check("compass reads here close to a flag", SurveyorRules.Arrived(3.9) && !SurveyorRules.Arrived(4));
+var flags = new List<FlagPoint> { new(100, 50, 0), new(110, 50, 1), new(90, 50, 1) };
+CheckInt("nearest flag of any colour", SurveyorRules.Nearest(flags, 104, 50, SurveyorRules.TrackAll, out double near), 0);
+CheckFloat("nearest flag distance in tiles", (float)near, 4f);
+CheckInt("nearest flag respects the colour", SurveyorRules.Nearest(flags, 104, 50, 1, out double nearBlue), 1);
+CheckFloat("nearest blue flag distance", (float)nearBlue, 6f);
+CheckInt("no flag of that colour", SurveyorRules.Nearest(flags, 0, 0, 3, out _), -1);
+CheckInt("no flags at all", SurveyorRules.Nearest(new List<FlagPoint>(), 0, 0, SurveyorRules.TrackAll, out _), -1);
+CheckInt("a tie goes to the first listed", SurveyorRules.Nearest(flags, 100, 50, SurveyorRules.TrackAll, out _), 0);
+
+
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} test(s) failed");
 return failures == 0 ? 0 : 1;

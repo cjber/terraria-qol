@@ -13,6 +13,7 @@ Configs: {
 			ParticleEffects: Particle effects
 			RemoveFog: Fog
 			PackSearch: Resource pack search
+			Surveyor: Surveyor's flags
 		}
 
 		CursorEnabled: {
@@ -139,6 +140,11 @@ Configs: {
 			Label: Search enabled packs
 			Tooltip: Applies the search to the Enabled Packs list.
 		}
+
+		SurveyorEnabled: {
+			Label: Show flags on the map and compass
+			Tooltip: Draws Surveyor's Flags on the map and the compass arrow beside your character. The flags and the compass stay in the game when this is off.
+		}
 	}
 
 	PvpLockConfig: {
@@ -208,6 +214,15 @@ Keybinds: {
 }
 
 Messages: {
+	CompassTracking: Compass follows: {0}
+	TrackAll: every flag
+	Colour0: red flags
+	Colour1: blue flags
+	Colour2: green flags
+	Colour3: gold flags
+	FlagOnMap: Surveyor's Flag ({0})
+	CompassFeet: {0} ft
+	CompassHere: Here
 	OpacityChanged: Cursor opacity set to {0} ({1}%)
 	GridHidden: Tile grid hidden
 	GridShown: Tile grid shown at {0}%
@@ -227,4 +242,30 @@ Command: {
 	Invalid: Usage: /pvp <on|off|unlocked|status>
 	Status: PvP lock is {0}.
 	SaveFailed: Could not save the PvP lock setting.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Surveyor's Flag
+		Tooltip:
+			'''
+			Plants a pennant that shows on the map.
+			Right-click a placed flag to change its colour.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Surveyor's Compass
+		Tooltip:
+			'''
+			Carry it and an arrow points to the nearest flag.
+			Use it to follow every flag or one colour.
+			'''
+	}
+}
+
+Tiles: {
+	SurveyorFlagTile: {
+		MapEntry: Surveyor's Flag
+	}
 }

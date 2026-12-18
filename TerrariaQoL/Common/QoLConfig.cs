@@ -108,4 +108,8 @@ public class QoLConfig : ModConfig
 
     [DefaultValue(true)]
     public bool PackSearchEnabledPacks { get; set; } = true;
+
+    [Header("Surveyor")]
+    [DefaultValue(SurveyorRules.DefaultEnabled)]
+    public bool SurveyorEnabled { get; set; } = SurveyorRules.DefaultEnabled;
 }
