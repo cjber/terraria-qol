@@ -676,8 +676,13 @@ public class CaptureSystem : ModSystem
     private void SetCompassTrack(Player player, int track)
     {
         Type type = FindModType("TerrariaQoL.Common.SurveyorPlayer");
-        ModPlayer modPlayer = player.ModPlayers.FirstOrDefault(candidate => candidate.GetType() == type);
-        type?.GetProperty("Track")?.SetValue(modPlayer, track);
+        foreach (ModPlayer modPlayer in player.ModPlayers)
+        {
+            if (modPlayer.GetType() == type)
+            {
+                type.GetProperty("Track")?.SetValue(modPlayer, track);
+            }
+        }
     }
 
     /// <summary>Stages a flag scene: a camp at dusk, a stepped ridge, the map, or a compass walk at dawn.</summary>
