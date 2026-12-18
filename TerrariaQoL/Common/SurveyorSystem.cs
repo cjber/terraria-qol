@@ -15,8 +15,6 @@ namespace TerrariaQoL.Common;
 /// <summary>Draws the compass arrow beside the player while a Surveyor's Compass is carried.</summary>
 public class SurveyorSystem : ModSystem
 {
-    private const float ArrowRadius = 56f;
-
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
         int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
@@ -62,16 +60,18 @@ public class SurveyorSystem : ModSystem
             ? Language.GetTextValue("Mods.TerrariaQoL.Messages.CompassHere")
             : Language.GetTextValue("Mods.TerrariaQoL.Messages.CompassFeet", SurveyorRules.Feet(tiles));
 
-        Vector2 labelAt = centre + new Vector2(0f, -ArrowRadius - 20f);
-        if (!SurveyorRules.Arrived(tiles))
+        bool arrived = SurveyorRules.Arrived(tiles);
+        Vector2 direction = arrived ? Vector2.Zero : Vector2.Normalize(flagWorld - player.Center);
+        if (!arrived)
         {
-            Vector2 direction = Vector2.Normalize(flagWorld - player.Center);
             Texture2D arrow = ModContent.Request<Texture2D>("TerrariaQoL/Assets/CompassArrow").Value;
             float rotation = direction.ToRotation() + MathHelper.PiOver2;
-            spriteBatch.Draw(arrow, centre + direction * ArrowRadius, null, Color.White, rotation, arrow.Size() / 2f, 1.5f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(arrow, centre + direction * (float)SurveyorRules.ArrowRadius, null, Color.White, rotation, arrow.Size() / 2f, 1.5f, SpriteEffects.None, 0f);
         }
 
         Vector2 size = FontAssets.MouseText.Value.MeasureString(label);
-        Utils.DrawBorderString(spriteBatch, label, labelAt - size / 2f, Color.White);
+        (double labelX, double labelY) = SurveyorRules.LabelBottomCentre(arrived, direction.X, direction.Y);
+        Vector2 labelBottom = centre + new Vector2((float)labelX, (float)labelY);
+        Utils.DrawBorderString(spriteBatch, label, labelBottom - new Vector2(size.X / 2f, size.Y), Color.White);
     }
 }

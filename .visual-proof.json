@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "57382c6901bcedd85ecab3153fc3581cdba8b470d8a86701f774c2a8161d9458",
+  "input_digest": "6446cd7bbe1445e5c5aa25b6c79bf09c4ece6e7d5fa9901166b2b81e97aa3463",
   "digest_scheme": 3,
-  "source_commit": "ec0f0d7e51665d668d36293d3b191e15c376c4fb",
+  "source_commit": "486b72398b41294ca8e04b93c906d050daa06e74",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T20:41:22Z"
+    "finished_at": "2026-12-18T21:41:47Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T20:41:33Z",
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T21:46:47Z",
     "coverage": {
       "verdict": "pass",
       "note": "Every feature has its own capture: cursor, tile grid, particles, fog, PvP lock, Resource Packs search, flags, colours, compass and map."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "9fa74c9aead9d6b360fa87074cbedecebb1f50c5f5b836dac6ef426c22ab48e6",
+      "sha256": "9a3bbfc2d7f4eb138fcbc5a7bd9c50f6018b574fce7e3699df779bd60779a8ba",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -33,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Compass arrow and distance label pointing at the blue flag."
+      "note": "Compass arrow with the distance label directly above it, pointing at the blue flag."
     },
     {
       "path": "docs/screenshots/cursor-opaque.png",
       "kind": "capture",
-      "sha256": "d4ea9a4558933b4e28678263508cddf48707b4af4a8a8f9c2f92b1b072c351f9",
+      "sha256": "6e1df84947134bbdbf6008b7a468b4ec7579fcc9ff63d955e59850bf08a9b2a6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "fc486ef4334502904b0142f14c5535f531136b6dd058a6c3381535e05ed2f92f",
+      "sha256": "b6f3b466029c14cc801c787c7d64f7783203ee7ffd635ac171792d739eecb98c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/flag-colours.png",
       "kind": "capture",
-      "sha256": "878590c5e3e1734b76fd04dc60d8e1ca950cea13e6619d02bf494a141ba84cd0",
+      "sha256": "2431f3759db0033fb772ee69cde4f77e3726ab0ed9a3a5666a9827a73f1bff72",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,12 +84,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Four flag colours on a stepped ridge, lit, with torches."
+      "note": "All four flag colours side by side in daylight."
     },
     {
       "path": "docs/screenshots/flag-map.png",
       "kind": "capture",
-      "sha256": "a8557481487dc9ad0bb10e731dda1f15d0cb8723581af09308c872076a3a3d84",
+      "sha256": "2f4225ad1878bbcd1d6edf872cdff9ad1f75acd0530588de8b466584d59a1b25",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Fullscreen map with all four flag colours as icons and a hover tooltip."
+      "note": "Fullscreen map over a hill with four flag icons filling the frame and the tooltip Red Surveyor's Flag."
     },
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "235c5e68c25b8eac1e31f9989f5e485be24e0d4c9b5739188d9b6982ec74937a",
+      "sha256": "a7c1de6e55d744bf1aa75be854b7f175aa9d9ae728934929d51e5b012ced5faa",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "eca369e0b740aed5649a512ed5a6c49e2b5c33e5f4e88dd09a48e141d965d16f",
+      "sha256": "7635869ca570de9c367e9da91016caa7a67797c5dab746fb4940e7ca5427efc3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -140,7 +140,7 @@
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "69954d8e70f653860f4b682335c6d2fff2eadad9959e6a0c2359dab24163d4cc",
+      "sha256": "550042f330b8b0c15724fd22a005fa68872c120e1e841710e1548b9ce7a28ca4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -152,12 +152,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Composed, lit scene with the feature visible."
+      "note": "Log cabin interior with torches and furniture, composed daylight scene."
     },
     {
       "path": "docs/screenshots/lead-flags.png",
       "kind": "capture",
-      "sha256": "a84d7bd5c85ae84652d3a59c3adf19aa5d9e22754afd1a26b50a8a5338043fab",
+      "sha256": "3df57066ad817697f9af1dd41c4867463b4d1b5826d1a8d9829c90f64dcb81cd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -169,12 +169,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Large lit player with three flags, torches and a mountain backdrop; reads as the mod at once."
+      "note": "Dusk scene on a grassy rise: red, blue, green and gold flags, compass arrow with distance above it, setting sun and purple sky."
     },
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "174ff282a24624550f6a0b0e61c9cd5d061674fb45fbf8f4fc93b0283b692fb2",
+      "sha256": "24a3c72bdfbace17d755c4ff2054739845ced3b571fb0591a0193cbe69aae5a5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -191,7 +191,7 @@
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "2e8595f31cad0911c1059b334827614328e6c827fa472cee8e56b61c40d22eec",
+      "sha256": "bbf07054b9f552555a4c2324a08fe60be64f4acc3e75e48a86d8404edf932cd5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "68c0ca95beed2dfaa96bf6e3e162f5571be103fd598a2ee71e17ab8dbe539089",
+      "sha256": "7d719333d02d1700a5a89bbf0db19af7eb2d5ca235bf2e87378274c836432d45",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -225,7 +225,7 @@
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "e58f56586b043415a80f82ef4d09f9c4343af341bc13c30e0600a1ade0b67e07",
+      "sha256": "cdd7afd211528e382d79c3dc22ad320a65ac521d1ac04fafde4957b518ff74b3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -242,7 +242,7 @@
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "b911d33f99ff1488dc29ce24fd874f81090aa2a7968c540dfcc58e15936b6fa4",
+      "sha256": "7be81d037e9c5cf616dbe725ad0904c24e43d95a12fee6cd28f3615879a56581",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -259,7 +259,7 @@
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "56f8e83c483766eb396dc2b4192880695569a9bd249022ee2337f64eb9713c3e",
+      "sha256": "14976760fdb7ea55b673873e2320d1c3518626e34eac51cbaa6ce4e45c94a793",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

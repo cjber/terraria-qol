@@ -423,7 +423,7 @@ public class TerrariaQoLTestSystem : ModSystem
         Check("flag map entry is localised", IsLocalised("Mods.TerrariaQoL.Tiles.SurveyorFlagTile.MapEntry"));
         Check("surveyor config label is localised", IsLocalised("Mods.TerrariaQoL.Configs.QoLConfig.SurveyorEnabled.Label"));
         Check("surveyor header is localised", IsLocalised("Mods.TerrariaQoL.Configs.QoLConfig.Headers.Surveyor"));
-        foreach (string key in new[] { "TrackAll", "Colour0", "Colour1", "Colour2", "Colour3" })
+        foreach (string key in new[] { "TrackAll", "Colour0", "Colour1", "Colour2", "Colour3", "FlagOnMap0", "FlagOnMap1", "FlagOnMap2", "FlagOnMap3" })
         {
             Check($"message {key} is localised", IsLocalised("Mods.TerrariaQoL.Messages." + key));
         }

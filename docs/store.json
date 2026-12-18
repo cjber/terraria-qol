@@ -13,8 +13,8 @@
   "gallery": [
     {
       "file": "docs/screenshots/lead-flags.png",
-      "title": "Flags at sunset",
-      "description": "A red, blue and gold surveyor's flag planted on a hillside at sunset."
+      "title": "Flags at dusk",
+      "description": "Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the compass arrow and distance beside the player."
     },
     {
       "file": "docs/screenshots/flag-colours.png",
@@ -24,12 +24,12 @@
     {
       "file": "docs/screenshots/compass.png",
       "title": "Surveyor's Compass",
-      "description": "The compass arrow pointing at the nearest blue flag with its distance beneath."
+      "description": "The compass arrow pointing at the nearest blue flag with its distance above it."
     },
     {
       "file": "docs/screenshots/flag-map.png",
       "title": "Flags on the map",
-      "description": "Three flags marked on the fullscreen map, with a tooltip over the red one."
+      "description": "Four flags marked on the fullscreen map over a hill, with the tooltip Red Surveyor's Flag over the red one."
     },
     {
       "file": "docs/screenshots/lead-build.png",

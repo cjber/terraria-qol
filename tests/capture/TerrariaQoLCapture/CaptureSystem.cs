@@ -70,6 +70,7 @@ public class CaptureSystem : ModSystem
     private const int BuildWall = WallID.PalmWood;
     private bool buildStaged;
     private const int ShotTimeout = 1200;
+    private const float MapScale = 16f;
 
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
     private readonly Point[] sites = new Point[3];
@@ -288,7 +289,7 @@ public class CaptureSystem : ModSystem
         };
         baseX = sites[site].X;
         groundY = sites[site].Y;
-        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagMapShot or CompassShot;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot or FlagLeadShot or FlagMapShot or CompassShot;
         Main.hideUI = !showUi;
         Main.mapFullscreen = false;
         Main.playerInventory = false;
@@ -563,7 +564,9 @@ public class CaptureSystem : ModSystem
         Main.dayTime = true;
         Main.time = shotIndex switch
         {
-            FlagLeadShot or FlagMapShot => 38500.0,
+            FlagMapShot => 38500.0,
+            // Late in the day, so the sun sits on the horizon and the sky turns to sunset.
+            FlagLeadShot => 45800.0,
             FlagColoursShot => 41500.0,
             CompassShot => 10000.0,
             _ => 16200.0,
@@ -722,16 +725,17 @@ public class CaptureSystem : ModSystem
         if (shot == FlagMapShot)
         {
             // Flags a long walk apart, so the map shows them as markers across the land.
-            PlantFlag(-34, 2);
-            PlantFlag(-8, 1);
-            PlantFlag(12, 0);
-            PlantFlag(40, 3);
+            RaiseHill(baseX - 24, baseX + 30, 9);
+            PlantFlag(-17, 2);
+            PlantFlag(-6, 1);
+            PlantFlag(8, 0);
+            PlantFlag(20, 3);
             Main.hideUI = false;
             Main.mapEnabled = true;
             Main.mapReady = true;
             Main.mapFullscreen = true;
-            Main.mapFullscreenScale = 7f;
-            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 1);
+            Main.mapFullscreenScale = MapScale;
+            Main.mapFullscreenPos = new Vector2(baseX + 1, groundY + 4);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 90; y <= groundY + 60; y++)
@@ -743,17 +747,46 @@ public class CaptureSystem : ModSystem
             Main.refreshMap = true;
             Main.updateMap = true;
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((12.5f - 12f) * 7f, -0.5f * 7f);
+            mouseTarget = centre + new Vector2((8f - 1f) * MapScale, (SurfaceY(baseX + 8) - 1.5f - (groundY + 4f)) * MapScale);
             return;
         }
 
+        // A grassy rise with a flag of each colour on its flank, crest and far side, lit by the setting sun.
+        RaiseHill(baseX + 9, baseX + 37, 5);
         PlantFlag(8, 0);
-        PlantFlag(12, 1);
-        PlantFlag(16, 3);
-        PlaceTorchAt(6);
-        PlaceTorchAt(10);
-        PlaceTorchAt(14);
-        Frame(player, 5.5f, 0f, 3, absoluteFocusX: (baseX + 11) * 16f, groundLine: 0.86f);
+        PlantFlag(15, 1);
+        PlantFlag(23, 2);
+        PlantFlag(31, 3);
+        PlaceTorchAt(4);
+        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.88f);
+    }
+
+    /// <summary>Lifts the ground between two columns into a smooth hill of the given height, stepped a tile at a time.</summary>
+    private void RaiseHill(int left, int right, int height)
+    {
+        for (int x = left; x <= right; x++)
+        {
+            double t = (x - left) / (double)(right - left);
+            int lift = (int)Math.Round(height * (1 - Math.Cos(2 * Math.PI * t)) / 2);
+            int surface = SurfaceY(x);
+            if (lift == 0)
+            {
+                continue;
+            }
+
+            // The old surface tiles may be sloped or half blocks, which would leave a notch in the hill.
+            for (int y = surface; y <= groundY + 2; y++)
+            {
+                SetTile(x, y, TileID.Dirt);
+            }
+
+            for (int up = 1; up <= lift; up++)
+            {
+                SetTile(x, surface - up, up == lift ? TileID.Grass : TileID.Dirt);
+            }
+        }
+
+        WorldGen.RangeFrame(left - 2, groundY - height - 4, right + 2, groundY + 2);
     }
 
     private void BeginResourcePackShot()
@@ -1080,6 +1113,8 @@ public class CaptureSystem : ModSystem
         Tile tile = Main.tile[x, y];
         tile.HasTile = true;
         tile.TileType = type;
+        tile.Slope = SlopeType.Solid;
+        tile.IsHalfBlock = false;
         tile.TileFrameX = 0;
         tile.TileFrameY = 0;
     }
