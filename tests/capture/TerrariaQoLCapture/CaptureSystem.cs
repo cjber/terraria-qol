@@ -725,6 +725,7 @@ public class CaptureSystem : ModSystem
         if (shot == FlagMapShot)
         {
             // Flags a long walk apart, so the map shows them as markers across the land.
+            RaiseHill(baseX - 24, baseX + 30, 9);
             PlantFlag(-17, 2);
             PlantFlag(-6, 1);
             PlantFlag(8, 0);
@@ -734,7 +735,7 @@ public class CaptureSystem : ModSystem
             Main.mapReady = true;
             Main.mapFullscreen = true;
             Main.mapFullscreenScale = MapScale;
-            Main.mapFullscreenPos = new Vector2(baseX + 1, groundY - 1);
+            Main.mapFullscreenPos = new Vector2(baseX + 1, groundY - 7);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 90; y <= groundY + 60; y++)
@@ -746,7 +747,7 @@ public class CaptureSystem : ModSystem
             Main.refreshMap = true;
             Main.updateMap = true;
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((8.5f - 1f) * MapScale, -0.5f * MapScale);
+            mouseTarget = centre + new Vector2((8.5f - 1f) * MapScale, (SurfaceY(baseX + 8) - 0.5f - (groundY - 7f)) * MapScale);
             return;
         }
 
@@ -757,7 +758,7 @@ public class CaptureSystem : ModSystem
         PlantFlag(23, 2);
         PlantFlag(31, 3);
         PlaceTorchAt(4);
-        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.76f);
+        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.88f);
     }
 
     /// <summary>Lifts the ground between two columns into a smooth hill of the given height, stepped a tile at a time.</summary>
@@ -768,6 +769,12 @@ public class CaptureSystem : ModSystem
             double t = (x - left) / (double)(right - left);
             int lift = (int)Math.Round(height * (1 - Math.Cos(2 * Math.PI * t)) / 2);
             int surface = SurfaceY(x);
+            if (lift == 0)
+            {
+                continue;
+            }
+
+            // The old surface tiles may be sloped or half blocks, which would leave a notch in the hill.
             for (int y = surface; y <= groundY + 2; y++)
             {
                 SetTile(x, y, TileID.Dirt);
@@ -776,11 +783,6 @@ public class CaptureSystem : ModSystem
             for (int up = 1; up <= lift; up++)
             {
                 SetTile(x, surface - up, up == lift ? TileID.Grass : TileID.Dirt);
-            }
-
-            if (lift > 0)
-            {
-                Main.tile[x, surface].TileType = TileID.Dirt;
             }
         }
 
@@ -1111,6 +1113,8 @@ public class CaptureSystem : ModSystem
         Tile tile = Main.tile[x, y];
         tile.HasTile = true;
         tile.TileType = type;
+        tile.Slope = SlopeType.Solid;
+        tile.IsHalfBlock = false;
         tile.TileFrameX = 0;
         tile.TileFrameY = 0;
     }
