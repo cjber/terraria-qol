@@ -220,7 +220,10 @@ Messages: {
 	Colour1: blue flags
 	Colour2: green flags
 	Colour3: gold flags
-	FlagOnMap: Surveyor's Flag ({0})
+	FlagOnMap0: Red Surveyor's Flag
+	FlagOnMap1: Blue Surveyor's Flag
+	FlagOnMap2: Green Surveyor's Flag
+	FlagOnMap3: Gold Surveyor's Flag
 	CompassFeet: "{0} ft"
 	CompassHere: Here
 	OpacityChanged: Cursor opacity set to {0} ({1}%)

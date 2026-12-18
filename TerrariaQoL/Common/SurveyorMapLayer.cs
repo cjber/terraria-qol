@@ -34,7 +34,7 @@ public class SurveyorMapLayer : ModMapLayer
             Vector2 position = new(flag.X + 0.5f, flag.Y + 2.5f);
             if (context.Draw(icon, position, Color.White, new SpriteFrame(1, 1), 2.5f, 3f, Alignment.Bottom).IsMouseOver)
             {
-                text = Language.GetTextValue("Mods.TerrariaQoL.Messages.FlagOnMap", SurveyorPlayer.TrackName(flag.Colour));
+                text = Language.GetTextValue("Mods.TerrariaQoL.Messages.FlagOnMap" + flag.Colour);
             }
         }
     }

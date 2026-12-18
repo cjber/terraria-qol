@@ -16,6 +16,15 @@ public static class SurveyorRules
     /// <summary>The compass reads "here" inside this many tiles of a flag.</summary>
     public const double ArrivedTiles = 4;
 
+    /// <summary>Distance from the player to the compass arrow, in world pixels.</summary>
+    public const double ArrowRadius = 56;
+
+    /// <summary>Gap between the arrow centre and the top of the label beneath it, in world pixels.</summary>
+    public const double LabelGap = 16;
+
+    /// <summary>Gap above the player centre for the label that stands alone once the arrow is hidden.</summary>
+    public const double HereLift = 76;
+
     /// <summary>The next flag colour when a flag is right-clicked: red, blue, green, gold, then red again.</summary>
     public static int NextColour(int colour)
     {
@@ -76,5 +85,17 @@ public static class SurveyorRules
 
         tiles = best < 0 ? 0 : Math.Sqrt(bestSquared);
         return best;
+    }
+
+    /// <summary>
+    /// Where the compass label is centred horizontally and where its top edge sits, relative to the player
+    /// centre in world pixels. The label rides under the arrow, so it follows the arrow wherever the flag lies;
+    /// with no arrow it sits above the player. The direction is the unit vector from player to flag.
+    /// </summary>
+    public static (double X, double Y) LabelTopCentre(bool arrived, double directionX, double directionY)
+    {
+        return arrived
+            ? (0, -HereLift)
+            : (directionX * ArrowRadius, directionY * ArrowRadius + LabelGap);
     }
 }
