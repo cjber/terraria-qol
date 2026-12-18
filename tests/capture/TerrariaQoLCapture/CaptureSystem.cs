@@ -1364,15 +1364,6 @@ public class CaptureSystem : ModSystem
 
     private void ApplyPvpLock(string mode)
     {
-        Type commandType = FindModType("TerrariaQoL.Common.PvpLockCommand");
-        Type modeType = FindModType("TerrariaQoL.Common.PvpLockMode");
-        MethodInfo apply = commandType?.GetMethod("Apply", BindingFlags.Public | BindingFlags.Static);
-        if (apply == null || modeType == null)
-        {
-            Fail($"the PvP lock command was not found (command {commandType != null}, mode {modeType != null}, apply {apply != null})");
-            return;
-        }
-
-        apply.Invoke(null, new[] { Enum.Parse(modeType, mode) });
+        SetConfig("TerrariaQoL.Common.PvpLockConfig", "Lock", EnumValue("TerrariaQoL.Common.PvpLockMode", mode));
     }
 }
