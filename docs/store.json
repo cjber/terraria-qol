@@ -13,18 +13,8 @@
   "gallery": [
     {
       "file": "docs/screenshots/lead-build.png",
-      "title": "Tile grid placement",
-      "description": "A placement grid shows exactly where each block will go."
-    },
-    {
-      "file": "docs/screenshots/fog.png",
-      "title": "Graveyard fog removed",
-      "description": "A graveyard with Remove fog on, so the view stays clear."
-    },
-    {
-      "file": "docs/screenshots/fog-vanilla.png",
-      "title": "Graveyard fog, vanilla",
-      "description": "The same graveyard with the vanilla fog, for comparison."
+      "title": "Brighter tile grid",
+      "description": "A brighter tile grid shows exactly where each block will go."
     },
     {
       "file": "docs/screenshots/cursor.png",
@@ -55,6 +45,16 @@
       "file": "docs/screenshots/particles-suppressed.png",
       "title": "Dust and gore off",
       "description": "The same kills with Suppress effects on leave a clean screen."
+    },
+    {
+      "file": "docs/screenshots/fog.png",
+      "title": "Graveyard fog removed",
+      "description": "A graveyard with Remove fog on, so the view stays clear."
+    },
+    {
+      "file": "docs/screenshots/fog-vanilla.png",
+      "title": "Graveyard fog, vanilla",
+      "description": "The same graveyard with the vanilla fog, for comparison."
     },
     {
       "file": "docs/screenshots/resource-packs.png",

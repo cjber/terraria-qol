@@ -180,7 +180,6 @@ JSON
 export LD_LIBRARY_PATH="$run_tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null
 
-
 steam_display=
 steam_xvfb_pid=
 started_steam=0
@@ -258,7 +257,6 @@ if ! ps -eo comm= | grep -qx steamwebhelper; then
     exit 1
   fi
 fi
-
 
 # Generate a fresh small world on a dedicated server so the client opens the same fixed scene.
 genlog=$scratch/gen.log

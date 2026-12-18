@@ -6,7 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![A placement grid shows exactly where each block will go.](docs/screenshots/lead-build.png)
+![A brighter tile grid shows exactly where each block will go.](docs/screenshots/lead-build.png)
 
 ## Install
 
@@ -30,7 +30,7 @@ To build inside tModLoader instead, copy the `TerrariaQoL` folder into `ModSourc
 3. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, dust, particles and gore are suppressed, fog is removed and the Resource Packs search is on.
 4. For a server PvP lock, open **Settings > Mod Configuration > Terraria Quality of Life > PvP Lock** or use the `/pvp` command.
 
-All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
+All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
 
 ## Cursor and held item
 
@@ -46,7 +46,7 @@ Show held item draws the selected hotbar item icon next to the cursor in a world
 
 Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 300% in steps of 5, with 50% as the default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
 
-Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
+Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% or your configured opacity if higher, even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
 
 ![The tile grid at the default 50% around the tile the player is about to build on.](docs/screenshots/tile-grid.png)
 

@@ -33,7 +33,7 @@ public static class GridOpacity
     public static int EffectivePercent(int configured, bool hidden, bool peek, bool bossAlive, bool hideDuringBosses)
     {
         if (peek)
-            return VanillaPercent;
+            return ClampPercent(configured) < VanillaPercent ? VanillaPercent : ClampPercent(configured);
         if (hidden)
             return MinPercent;
         if (hideDuringBosses && bossAlive)

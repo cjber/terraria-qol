@@ -62,7 +62,6 @@ public class CaptureSystem : ModSystem
     private bool buildStaged;
     private const int ShotTimeout = 1200;
 
-
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
     private readonly Point[] sites = new Point[3];
 
@@ -689,7 +688,7 @@ public class CaptureSystem : ModSystem
 
     /// <summary>
     /// A two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
-    /// player standing on the upper floor and the tile grid over the next block of the right-hand wall.
+    /// player standing on the upper floor and the tile grid over the open roof gap.
     /// </summary>
     private void StageBuild(Player player)
     {
@@ -748,7 +747,7 @@ public class CaptureSystem : ModSystem
             SetTile(left, y, TileID.WoodBlock);
         }
 
-        // The right-hand wall is built up to four tiles, the roof stops two tiles short of it.
+        // The right-hand wall at baseX + 8 is built up four tiles; the roof ends at baseX + 2, leaving the gap between.
         for (int y = floor - 4; y <= floor; y++)
         {
             SetTile(baseX + 8, y, TileID.WoodBlock);
@@ -759,7 +758,7 @@ public class CaptureSystem : ModSystem
             SetTile(x, top, TileID.WoodBlock);
         }
 
-        // Warm planked walls, finished on the left of the storey and open on the right.
+        // Palm wood walls, finished on the left of the storey and open on the right.
         for (int x = left + 1; x <= baseX + 7; x++)
         {
             for (int y = top + 1; y < floor; y++)

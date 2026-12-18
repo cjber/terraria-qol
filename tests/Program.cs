@@ -99,6 +99,7 @@ CheckInt("configured opacity clamps above the maximum", GridOpacity.EffectivePer
 CheckInt("configured opacity clamps below 0", GridOpacity.EffectivePercent(-20, false, false, false, false), 0);
 CheckInt("quick toggle hides the grid", GridOpacity.EffectivePercent(35, true, false, false, false), 0);
 CheckInt("hold to reveal draws at 100", GridOpacity.EffectivePercent(35, false, true, false, false), 100);
+CheckInt("hold to reveal keeps a brighter configured opacity", GridOpacity.EffectivePercent(200, false, true, false, false), 200);
 CheckInt("hold to reveal wins over quick toggle", GridOpacity.EffectivePercent(35, true, true, false, false), 100);
 CheckInt("hide during boss hides when a boss is alive", GridOpacity.EffectivePercent(35, false, false, true, true), 0);
 CheckInt("hide during boss leaves opacity when no boss is alive", GridOpacity.EffectivePercent(35, false, false, false, true), 35);
