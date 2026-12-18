@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using Microsoft.Xna.Framework;
@@ -13,6 +15,9 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terraria.ObjectData;
+using TerrariaQoL.Content.Items;
+using TerrariaQoL.Content.Tiles;
 using TerrariaQoL.UI;
 
 namespace TerrariaQoL.Common;
@@ -61,6 +66,7 @@ public class TerrariaQoLTestSystem : ModSystem
         CheckFogRules(Check);
         CheckSearchRules(Check);
         CheckLockChecks(Check);
+        CheckSurveyor(Check);
 
         const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         Check(
@@ -394,6 +400,73 @@ public class TerrariaQoLTestSystem : ModSystem
 
         result = PvpLockCommand.Apply(before);
         Check("command restores the lock", result == ConfigSaveResult.Success && config.Lock == before);
+    }
+
+    private void CheckSurveyor(Action<string, bool> Check)
+    {
+        int flagItem = ModContent.ItemType<SurveyorFlag>();
+        int compassItem = ModContent.ItemType<SurveyorCompass>();
+        int flagTile = ModContent.TileType<SurveyorFlagTile>();
+        Check("flag item is registered", flagItem > 0);
+        Check("compass item is registered", compassItem > 0);
+        Check("flag tile is registered", flagTile > 0);
+        Check("flag item places the flag tile", new Item(flagItem).createTile == flagTile);
+        Check("flag has a recipe", Main.recipe.Any(recipe => recipe.createItem.type == flagItem));
+        Check("compass has a recipe", Main.recipe.Any(recipe => recipe.createItem.type == compassItem));
+        Check("flag tile is three tiles tall", TileObjectData.GetTileData(flagTile, 0).Height == 3);
+        Check("flag tile has a style per colour", TileObjectData.GetTileData(flagTile, 0).StyleHorizontal);
+        Check("config has the surveyor switch", ModContent.GetInstance<QoLConfig>()?.SurveyorEnabled == SurveyorRules.DefaultEnabled);
+        Check("flag name is localised", IsLocalised("Mods.TerrariaQoL.Items.SurveyorFlag.DisplayName"));
+        Check("flag tooltip is localised", IsLocalised("Mods.TerrariaQoL.Items.SurveyorFlag.Tooltip"));
+        Check("compass name is localised", IsLocalised("Mods.TerrariaQoL.Items.SurveyorCompass.DisplayName"));
+        Check("compass tooltip is localised", IsLocalised("Mods.TerrariaQoL.Items.SurveyorCompass.Tooltip"));
+        Check("flag map entry is localised", IsLocalised("Mods.TerrariaQoL.Tiles.SurveyorFlagTile.MapEntry"));
+        Check("surveyor config label is localised", IsLocalised("Mods.TerrariaQoL.Configs.QoLConfig.SurveyorEnabled.Label"));
+        Check("surveyor header is localised", IsLocalised("Mods.TerrariaQoL.Configs.QoLConfig.Headers.Surveyor"));
+        foreach (string key in new[] { "TrackAll", "Colour0", "Colour1", "Colour2", "Colour3" })
+        {
+            Check($"message {key} is localised", IsLocalised("Mods.TerrariaQoL.Messages." + key));
+        }
+
+        Check("compass message takes a colour", Language.GetTextValue("Mods.TerrariaQoL.Messages.CompassTracking", "x").Contains('x'));
+        Check("compass feet message takes a distance", Language.GetTextValue("Mods.TerrariaQoL.Messages.CompassFeet", 42).Contains("42"));
+
+        int x = Main.spawnTileX;
+        int ground = 0;
+        for (int y = 100; y < Main.maxTilesY - 100 && ground == 0; y++)
+        {
+            Tile tile = Main.tile[x, y];
+            if (tile.HasTile && Main.tileSolid[tile.TileType])
+                ground = y;
+        }
+
+        if (ground == 0)
+        {
+            Check("found ground to place a flag on", false);
+            return;
+        }
+
+        for (int y = ground - 3; y < ground; y++)
+            WorldGen.KillTile(x, y, noItem: true);
+        WorldGen.PlaceObject(x, ground - 1, flagTile, true, 0);
+        int top = ground - 3;
+        Tile placed = Main.tile[x, top];
+        Check("flag tile places on solid ground", placed.HasTile && placed.TileType == flagTile && placed.TileFrameY == 0);
+        Check("flag fills three tiles", Main.tile[x, top + 2].HasTile && Main.tile[x, top + 2].TileFrameY == 36);
+
+        ModContent.GetInstance<SurveyorFlagEntity>().Place(x, top);
+        List<FlagPoint> flags = SurveyorFlagEntity.All();
+        Check("placing a flag registers its entity", flags.Any(flag => flag.X == x && flag.Y == top && flag.Colour == 0));
+        Check("compass finds the flag", SurveyorRules.Nearest(flags, x + 5, top, SurveyorRules.TrackAll, out double tiles) >= 0 && Math.Abs(tiles - 5) < 1e-6);
+
+        ModContent.GetInstance<SurveyorFlagTile>().RightClick(x, top + 1);
+        Check("right-click moves the whole flag to the next colour", Enumerable.Range(0, 3).All(row => Main.tile[x, top + row].TileFrameX == 18));
+        Check("entity reads the new colour", SurveyorFlagEntity.All().Any(flag => flag.X == x && flag.Colour == 1));
+        Check("compass skips a colour it does not follow", SurveyorRules.Nearest(SurveyorFlagEntity.All(), x, top, 0, out _) == -1);
+
+        WorldGen.KillTile(x, top + 1, noItem: true);
+        Check("breaking a flag removes its tile", !Main.tile[x, top].HasTile || Main.tile[x, top].TileType != flagTile);
+        Check("breaking a flag removes its entity", !SurveyorFlagEntity.All().Any(flag => flag.X == x && flag.Y == top));
     }
 
     // Language.Exists is true for a key with an empty value, so a missing translation that tModLoader filled in

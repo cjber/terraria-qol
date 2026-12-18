@@ -18,5 +18,6 @@
     <Compile Include="../TerrariaQoL/Common/SearchSyntax.cs" Link="SearchSyntax.cs" />
     <Compile Include="../TerrariaQoL/Common/TextNormalizer.cs" Link="TextNormalizer.cs" />
     <Compile Include="../TerrariaQoL/Common/PvpLockRules.cs" Link="PvpLockRules.cs" />
+    <Compile Include="../TerrariaQoL/Common/SurveyorRules.cs" Link="SurveyorRules.cs" />
   </ItemGroup>
 </Project>

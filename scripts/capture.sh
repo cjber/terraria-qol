@@ -384,6 +384,10 @@ names = [
     "fog.png",
     "pvp-lock.png",
     "lead-build.png",
+    "lead-flags.png",
+    "flag-colours.png",
+    "flag-map.png",
+    "compass.png",
     "resource-packs.png",
 ]
 # Daylight scenes must not be dark; the Resource Packs menu is a dark panel on a dark background.

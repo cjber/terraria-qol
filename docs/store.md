@@ -1,8 +1,32 @@
-# Terraria Quality of Life
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/terraria-qol) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Terraria Quality of Life collects six interface and client options into one tModLoader mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options share one config with a section per feature, and each can be turned off.
+Terraria Quality of Life adds map markers to Terraria: plant coloured flags in the world, carry a compass that points to the nearest one and see every flag on your map. It also brings together interface options for the cursor, tile grid, particles, fog, Resource Packs search and a server PvP lock.
 
-![A brighter tile grid shows exactly where each block will go.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-build.png)
+![A red, blue and gold surveyor's flag planted on a hillside at sunset.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-flags.png)
+
+## Surveyor's flags
+
+Craft Surveyor's Flags at a Work Bench from 3 Wood and 1 Silk, three flags at a time. Place one on any solid ground to mark a spot: it is a tall pole with a pennant, and it stays put in the world and for everyone on the server. Right-click a planted flag to change its colour between red, blue, green and gold, and break it to pick it up again.
+
+![Surveyor's flags in four colours stepping up a hillside at dusk.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/flag-colours.png)
+
+Four flag colours, each with its own pennant shape so they can be told apart without colour.
+
+## Surveyor's Compass
+
+Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same metal group) and 2 Lenses. Keep it anywhere in your inventory and an arrow appears beside your character, pointing at the nearest flag, with the distance in feet underneath. It reads Here when you are standing at one. Use the compass to choose what it tracks: all flags, or only red, blue, green or gold.
+
+![The compass arrow pointing at the nearest blue flag with its distance beneath.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/compass.png)
+
+The compass set to blue, pointing at the nearest blue flag and ignoring the other colours.
+
+## Flags on the map
+
+Every planted flag is drawn on the fullscreen map and the minimap in its own colour. Hover a flag icon on the fullscreen map to see its colour.
+
+![Three flags marked on the fullscreen map, with a tooltip over the red one.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/flag-map.png)
+
+The fullscreen map with each flag marked in its colour.
 
 ## Cursor and held item
 
@@ -10,15 +34,27 @@ Set the cursor to Opaque, Translucent (60%, the default), Near-transparent (25%)
 
 ![The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor.png)
 
+The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.
+
 ![The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/cursor-opaque.png)
+
+The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.
 
 ## Tile grid
 
 Set the tile grid from 0% to 300% in steps of 5, with 50% by default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla Tile Grid setting on. Fade while moving sets how strongly the grid fades while walking from 100% (vanilla) to 0% (keep the chosen opacity while moving). Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid with a chat line, and holding `\` shows it at 100% or your configured opacity if higher, even while hidden. Rebind both under Controls > Mod Keybinds, or turn Enable tile grid options off to leave the grid vanilla.
 
+![A brighter tile grid shows exactly where each block will go.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-build.png)
+
+A brighter tile grid shows exactly where each block will go.
+
 ![The tile grid at the default 50% around the tile the player is about to build on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid.png)
 
+The tile grid at the default 50% around the tile the player is about to build on.
+
 ![The same tile with the grid at 100%, the vanilla strength.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/tile-grid-full.png)
+
+The same tile with the grid at 100%, the vanilla strength.
 
 ## Particle effects
 
@@ -26,7 +62,11 @@ Suppress dust, Particle Orchestrator effects such as weapon trails and gore chun
 
 ![Killing zombies with particle suppression off fills the air with dust and gore.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/particles-visible.png)
 
+Killing zombies with particle suppression off fills the air with dust and gore.
+
 ![The same kills with Suppress effects on leave a clean screen.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/particles-suppressed.png)
+
+The same kills with Suppress effects on leave a clean screen.
 
 ## Fog
 
@@ -34,13 +74,19 @@ Remove the surface fog overlay: the rain mist and graveyard fog. Remove fog is o
 
 ![A graveyard with Remove fog on, so the view stays clear.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog.png)
 
+A graveyard with Remove fog on, so the view stays clear.
+
 ![The same graveyard with the vanilla fog, for comparison.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/fog-vanilla.png)
+
+The same graveyard with the vanilla fog, for comparison.
 
 ## Resource Packs search
 
 Adds a search field above the Available Packs and Enabled Packs lists on the Resource Packs screen. Filter both lists by pack name, author, description and file or folder name as you type; list titles show matched and total counts while a filter is active. Use `name:`, `author:`, `desc:` or `file:` for one field, quotes for a phrase and a leading `-` to exclude a word. Accents are ignored by default so `cafe` finds `Café`. Remember last search keeps your query while the game runs, and the settings choose which lists filter and whether accents match. Enabling, disabling, reordering and going back still apply to hidden packs. Turn Enable pack search off to remove the field.
 
 ![Typing forest filters both pack lists and shows the match counts.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/resource-packs.png)
+
+Typing forest filters both pack lists and shows the match counts.
 
 ## PvP lock
 
@@ -50,8 +96,16 @@ Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp un
 
 ![With PvP locked on, a notice in chat tells the player the server keeps PvP on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
 
+With PvP locked on, a notice in chat tells the player the server keeps PvP on.
+
 ## Compatibility
 
-Requires tModLoader for Terraria 1.4.4. The mod uses `side = Both` because the PvP lock is a server option: in multiplayer install it on the server and on every client. The client options change only your own screen and leave world data, drops, movement and gameplay untouched.
+Requires tModLoader for Terraria 1.4.4. The mod uses `side = Both`: the flags are world content and the PvP lock is a server option, so in multiplayer install it on the server and on every client. The interface options change only your own screen. Flags are kept in the world file; removing the mod takes the flags and the compass with it. The compass, map icons and every other option can be switched off in the mod config.
 
-Source, issues and changelog: https://github.com/cjber/terraria-qol
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/terraria-qol/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

@@ -1,6 +1,6 @@
 {
   "name": "Terraria Quality of Life",
-  "summary": "Fade the cursor, tune the tile grid, hide dust and fog, search Resource Packs and lock PvP from one Terraria mod.",
+  "summary": "Plant coloured flags, follow a compass to the nearest one and see them on the map, plus cursor, grid, particle, fog, search and PvP options.",
   "categories": [
     "Utility",
     "Interface",
@@ -11,6 +11,26 @@
     "1.4.4"
   ],
   "gallery": [
+    {
+      "file": "docs/screenshots/lead-flags.png",
+      "title": "Flags at sunset",
+      "description": "A red, blue and gold surveyor's flag planted on a hillside at sunset."
+    },
+    {
+      "file": "docs/screenshots/flag-colours.png",
+      "title": "Four flag colours",
+      "description": "Surveyor's flags in four colours stepping up a hillside at dusk."
+    },
+    {
+      "file": "docs/screenshots/compass.png",
+      "title": "Surveyor's Compass",
+      "description": "The compass arrow pointing at the nearest blue flag with its distance beneath."
+    },
+    {
+      "file": "docs/screenshots/flag-map.png",
+      "title": "Flags on the map",
+      "description": "Three flags marked on the fullscreen map, with a tooltip over the red one."
+    },
     {
       "file": "docs/screenshots/lead-build.png",
       "title": "Brighter tile grid",

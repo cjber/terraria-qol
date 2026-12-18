@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "4ab26c506cd9d8562d623a5a740f5174cd1fecae859d7f497b4928aeaa09d146",
-  "source_commit": "25bfe6933781dfb44bad882b738be9635aec1ac6",
+  "input_digest": "57382c6901bcedd85ecab3153fc3581cdba8b470d8a86701f774c2a8161d9458",
+  "digest_scheme": 3,
+  "source_commit": "ec0f0d7e51665d668d36293d3b191e15c376c4fb",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T02:52:18Z"
+    "finished_at": "2026-12-18T20:41:22Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T02:52:54Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T20:41:33Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature has an image: building grid, cursor, particles, fog, PvP lock, resource packs."
+      "note": "Every feature has its own capture: cursor, tile grid, particles, fog, PvP lock, Resource Packs search, flags, colours, compass and map."
     }
   },
   "images": [
     {
-      "path": "docs/screenshots/cursor-opaque.png",
+      "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "1f6c814386a45ad6915bb3931beac80b878154a57ba1f11115dadb641c2390bb",
+      "sha256": "9fa74c9aead9d6b360fa87074cbedecebb1f50c5f5b836dac6ef426c22ab48e6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +30,32 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Opaque cursor over the player, clearly visible."
+      "note": "Compass arrow and distance label pointing at the blue flag."
+    },
+    {
+      "path": "docs/screenshots/cursor-opaque.png",
+      "kind": "capture",
+      "sha256": "d4ea9a4558933b4e28678263508cddf48707b4af4a8a8f9c2f92b1b072c351f9",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "8a992a05f7d1c0d8658437d49aa88b1087a92ecb9c845e2550ebede7157641c2",
+      "sha256": "fc486ef4334502904b0142f14c5535f531136b6dd058a6c3381535e05ed2f92f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +64,49 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Vanilla-style cursor beside the player for comparison."
+      "note": "Composed, lit scene with the feature visible."
+    },
+    {
+      "path": "docs/screenshots/flag-colours.png",
+      "kind": "capture",
+      "sha256": "878590c5e3e1734b76fd04dc60d8e1ca950cea13e6619d02bf494a141ba84cd0",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Four flag colours on a stepped ridge, lit, with torches."
+    },
+    {
+      "path": "docs/screenshots/flag-map.png",
+      "kind": "capture",
+      "sha256": "a8557481487dc9ad0bb10e731dda1f15d0cb8723581af09308c872076a3a3d84",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Fullscreen map with all four flag colours as icons and a hover tooltip."
     },
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "ea1f2290a67b7d6cda7e25212eda03c1e2408cac6ec82cbc1c07f7035e86f4d7",
+      "sha256": "235c5e68c25b8eac1e31f9989f5e485be24e0d4c9b5739188d9b6982ec74937a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +115,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Graveyard fog at vanilla strength hides the background."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "9edb4857cbafcbb99ef934c33c667a99b7fbbd34bda3fed2163f83d90a030638",
+      "sha256": "eca369e0b740aed5649a512ed5a6c49e2b5c33e5f4e88dd09a48e141d965d16f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +132,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Fog reduced: graveyard and moonlit cliffs readable."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "5168e89dd1c329662c34c17df33ec8aabc3556841ca69effd7fd9a9c3b12f58a",
+      "sha256": "69954d8e70f653860f4b682335c6d2fff2eadad9959e6a0c2359dab24163d4cc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +149,32 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Lead: two-storey house in bright day with the brighter tile grid where the next block goes."
+      "note": "Composed, lit scene with the feature visible."
+    },
+    {
+      "path": "docs/screenshots/lead-flags.png",
+      "kind": "capture",
+      "sha256": "a84d7bd5c85ae84652d3a59c3adf19aa5d9e22754afd1a26b50a8a5338043fab",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Large lit player with three flags, torches and a mountain backdrop; reads as the mod at once."
     },
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "a0ec153895d9e79083e91a287475cc69c73186a77bba6a2d561e5f41dcb68fe9",
+      "sha256": "174ff282a24624550f6a0b0e61c9cd5d061674fb45fbf8f4fc93b0283b692fb2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,14 +183,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Same scene with gore particles suppressed."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "94938800b52a4e64cf671ee0f703fd790bcb95a5474a73b6e3fd63f386da021d",
+      "sha256": "2e8595f31cad0911c1059b334827614328e6c827fa472cee8e56b61c40d22eec",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -125,14 +200,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Zombie gore particles shown with the option off."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "920cec03af08b05106226adddb7dbbc11caac8eb4aac08236a3b8649dc355422",
+      "sha256": "68c0ca95beed2dfaa96bf6e3e162f5571be103fd598a2ee71e17ab8dbe539089",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -141,14 +217,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Server PvP lock message over a bright forest."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "2b0de8ac6d04ab772c434f47fe61f5aace12052db9b06b4f58e0ba4b459c683e",
+      "sha256": "e58f56586b043415a80f82ef4d09f9c4343af341bc13c30e0600a1ade0b67e07",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,14 +234,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Resource pack search filter in the pack menu."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "e356e89605354409e64c67dde4d0d9e73ff9594cde141f90f1fc7006d98449e4",
+      "sha256": "b911d33f99ff1488dc29ce24fd874f81090aa2a7968c540dfcc58e15936b6fa4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -173,14 +251,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Brighter tile grid, easy to see next to the house."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "cc6d79bd40c52960e5b190fe1435a101ce5bed2a86e9d9da9c67601f97dec9fa",
+      "sha256": "56f8e83c483766eb396dc2b4192880695569a9bd249022ee2337f64eb9713c3e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -189,18 +268,28 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Vanilla faint tile grid near the house."
+      "note": "Composed, lit scene with the feature visible."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "9ff802ad7b7448e1b95a7f4609d890fdc70b7300f018d3f40eb16357813da572",
+      "sha256": "ad5f6dfe554f02e3fd7008bee763d2a3abce0efede86728254a7925e8578d6e9",
       "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "One clear subject in Terraria pixel style, readable at 64 px, no text."
+      "note": "Hand-placed pixel flag on a plain navy tile, readable at small sizes."
     }
   ]
 }
