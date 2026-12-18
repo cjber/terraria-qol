@@ -13,7 +13,7 @@ public class SurveyorPlayer : ModPlayer
     /// <summary>The flag colour the compass follows, or <see cref="SurveyorRules.TrackAll"/>.</summary>
     public int Track { get; set; } = SurveyorRules.TrackAll;
 
-    /// <summary>True while a Surveyor's Compass sits anywhere in the main inventory or hotbar.</summary>
+    /// <summary>True while a Surveyor's Compass sits anywhere in the inventory, ammo and coin slots included.</summary>
     public bool HasCompass { get; private set; }
 
     public static string TrackName(int track)

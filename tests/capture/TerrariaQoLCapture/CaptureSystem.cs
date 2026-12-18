@@ -702,7 +702,6 @@ public class CaptureSystem : ModSystem
             PlantFlag(22, 3);
             PlaceTorchAt(11);
             SetCompassTrack(player, 1);
-            Mod.Logger.Info($"{Prefix} compass: entities={Terraria.DataStructures.TileEntity.ByID.Count} slot26={player.inventory[26].Name} cfg={(ModContent.Find<ModItem>("TerrariaQoL/SurveyorCompass") != null)}");
             Frame(player, 4.5f, 0f, 3, absoluteFocusX: (baseX + 10) * 16f, groundLine: 0.84f);
             return;
         }
@@ -743,9 +742,8 @@ public class CaptureSystem : ModSystem
 
             Main.refreshMap = true;
             Main.updateMap = true;
-            Mod.Logger.Info($"{Prefix} map: ready={Main.mapReady} enabled={Main.mapEnabled} fullscreen={Main.mapFullscreen}");
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((12.5f - 12f) * 7f, (groundY - 1.5f - (groundY - 1f)) * 7f);
+            mouseTarget = centre + new Vector2((12.5f - 12f) * 7f, -0.5f * 7f);
             return;
         }
 

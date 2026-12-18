@@ -402,8 +402,6 @@ public class TerrariaQoLTestSystem : ModSystem
         Check("command restores the lock", result == ConfigSaveResult.Success && config.Lock == before);
     }
 
-    // Language.Exists is true for a key with an empty value, so a missing translation that tModLoader filled in
-    // with "" would pass; compare the text instead.
     private void CheckSurveyor(Action<string, bool> Check)
     {
         int flagItem = ModContent.ItemType<SurveyorFlag>();
@@ -471,6 +469,8 @@ public class TerrariaQoLTestSystem : ModSystem
         Check("breaking a flag removes its entity", !SurveyorFlagEntity.All().Any(flag => flag.X == x && flag.Y == top));
     }
 
+    // Language.Exists is true for a key with an empty value, so a missing translation that tModLoader filled in
+    // with "" would pass; compare the text instead.
     private static bool IsLocalised(string key)
     {
         string text = Language.GetTextValue(key);

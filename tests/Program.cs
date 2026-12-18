@@ -424,7 +424,7 @@ CheckInt("nearest flag respects the colour", SurveyorRules.Nearest(flags, 104, 5
 CheckFloat("nearest blue flag distance", (float)nearBlue, 6f);
 CheckInt("no flag of that colour", SurveyorRules.Nearest(flags, 0, 0, 3, out _), -1);
 CheckInt("no flags at all", SurveyorRules.Nearest(new List<FlagPoint>(), 0, 0, SurveyorRules.TrackAll, out _), -1);
-CheckInt("a tie goes to the first listed", SurveyorRules.Nearest(flags, 100, 50, SurveyorRules.TrackAll, out _), 0);
+CheckInt("a tie goes to the first listed", SurveyorRules.Nearest(flags, 100, 50, 1, out _), 1);
 
 
 
