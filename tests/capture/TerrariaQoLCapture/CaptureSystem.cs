@@ -702,6 +702,7 @@ public class CaptureSystem : ModSystem
             PlantFlag(22, 3);
             PlaceTorchAt(11);
             SetCompassTrack(player, 1);
+            Mod.Logger.Info($"{Prefix} compass: entities={Terraria.DataStructures.TileEntity.ByID.Count} slot26={player.inventory[26].Name} cfg={(ModContent.Find<ModItem>("TerrariaQoL/SurveyorCompass") != null)}");
             Frame(player, 4.5f, 0f, 3, absoluteFocusX: (baseX + 10) * 16f, groundLine: 0.84f);
             return;
         }
