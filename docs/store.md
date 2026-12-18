@@ -2,7 +2,7 @@
 
 Terraria Quality of Life adds map markers to Terraria: plant coloured flags in the world, carry a compass that points to the nearest one and see every flag on your map. It also brings together interface options for the cursor, tile grid, particles, fog, Resource Packs search and a server PvP lock.
 
-![A red, blue and gold surveyor's flag planted on a hillside at sunset.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-flags.png)
+![Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the compass arrow and distance beside the player.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-flags.png)
 
 ## Surveyor's flags
 
@@ -14,9 +14,9 @@ Four flag colours, each with its own pennant shape so they can be told apart wit
 
 ## Surveyor's Compass
 
-Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same metal group) and 2 Lenses. Keep it anywhere in your inventory and an arrow appears beside your character, pointing at the nearest flag, with the distance in feet underneath. It reads Here when you are standing at one. Use the compass to choose what it tracks: all flags, or only red, blue, green or gold.
+Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same metal group) and 2 Lenses. Keep it anywhere in your inventory and an arrow appears beside your character, pointing at the nearest flag, with the distance in feet above it. It reads Here when you are standing at one. Use the compass to choose what it tracks: all flags, or only red, blue, green or gold.
 
-![The compass arrow pointing at the nearest blue flag with its distance beneath.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/compass.png)
+![The compass arrow pointing at the nearest blue flag with its distance above it.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/compass.png)
 
 The compass set to blue, pointing at the nearest blue flag and ignoring the other colours.
 
@@ -24,7 +24,7 @@ The compass set to blue, pointing at the nearest blue flag and ignoring the othe
 
 Every planted flag is drawn on the fullscreen map and the minimap in its own colour. Hover a flag icon on the fullscreen map to see its colour.
 
-![Three flags marked on the fullscreen map, with a tooltip over the red one.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/flag-map.png)
+![Four flags marked on the fullscreen map over a hill, with the tooltip Red Surveyor's Flag over the red one.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/flag-map.png)
 
 The fullscreen map with each flag marked in its colour.
 

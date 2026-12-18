@@ -6,9 +6,9 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that adds map ma
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![A red, blue and gold surveyor's flag planted on a hillside at sunset.](docs/screenshots/lead-flags.png)
+![Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the compass arrow and distance beside the player.](docs/screenshots/lead-flags.png)
 
-A red, blue and gold surveyor's flag planted on a hillside at sunset.
+Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the compass arrow and distance beside the player.
 
 ## Install
 
@@ -46,11 +46,11 @@ Four flag colours, each with its own pennant shape so they can be told apart wit
 
 ## Surveyor's Compass
 
-Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same metal group) and 2 Lenses. Keep it anywhere in your inventory and an arrow appears beside your character, pointing at the nearest flag, with the distance in feet underneath. It reads Here when you are standing at one. Use the compass to choose what it tracks: all flags, or only red, blue, green or gold.
+Craft the compass at an Anvil from 6 iron or lead bars (any tier of the same metal group) and 2 Lenses. Keep it anywhere in your inventory and an arrow appears beside your character, pointing at the nearest flag, with the distance in feet above it. It reads Here when you are standing at one. Use the compass to choose what it tracks: all flags, or only red, blue, green or gold.
 
-![The compass arrow pointing at the nearest blue flag with its distance beneath.](docs/screenshots/compass.png)
+![The compass arrow pointing at the nearest blue flag with its distance above it.](docs/screenshots/compass.png)
 
-The compass arrow pointing at the nearest blue flag with its distance beneath.
+The compass arrow pointing at the nearest blue flag with its distance above it.
 
 The compass set to blue, pointing at the nearest blue flag and ignoring the other colours.
 
@@ -58,9 +58,9 @@ The compass set to blue, pointing at the nearest blue flag and ignoring the othe
 
 Every planted flag is drawn on the fullscreen map and the minimap in its own colour. Hover a flag icon on the fullscreen map to see its colour.
 
-![Three flags marked on the fullscreen map, with a tooltip over the red one.](docs/screenshots/flag-map.png)
+![Four flags marked on the fullscreen map over a hill, with the tooltip Red Surveyor's Flag over the red one.](docs/screenshots/flag-map.png)
 
-Three flags marked on the fullscreen map, with a tooltip over the red one.
+Four flags marked on the fullscreen map over a hill, with the tooltip Red Surveyor's Flag over the red one.
 
 The fullscreen map with each flag marked in its colour.
 
