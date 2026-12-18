@@ -39,11 +39,12 @@ public class CaptureSystem : ModSystem
     private const int FogShot = 7;
     private const int PvpShot = 8;
     private const int BuildShot = 9;
-    private const int ResourcePackShot = 10;
-    private const int FlagLeadShot = 11;
-    private const int FlagColoursShot = 12;
-    private const int FlagMapShot = 13;
-    private const int CompassShot = 14;
+    private const int FlagLeadShot = 10;
+    private const int FlagColoursShot = 11;
+    private const int FlagMapShot = 12;
+    private const int CompassShot = 13;
+    // Last: the shot leaves the world for the Resource Packs menu.
+    private const int ResourcePackShot = 14;
 
     private static readonly string[] ShotFiles =
     {
@@ -57,11 +58,11 @@ public class CaptureSystem : ModSystem
         "fog.png",
         "pvp-lock.png",
         "lead-build.png",
-        "resource-packs.png",
         "lead-flags.png",
         "flag-colours.png",
         "flag-map.png",
         "compass.png",
+        "resource-packs.png",
     };
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
