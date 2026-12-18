@@ -165,7 +165,7 @@ public class CaptureSystem : ModSystem
         // These shots show only the cursor, the tile grid or the chat notice: no hotbar, item name, life bar or tooltips.
         layers.RemoveAll(layer => layer.Name.StartsWith("Vanilla:", StringComparison.Ordinal)
             && !layer.Name.Contains("Cursor") && !layer.Name.Contains("Tile Grid") && !layer.Name.Contains("Player Chat")
-            && !layer.Name.Contains("Interface Logic") && !layer.Name.Contains("Hide UI"));
+            && !layer.Name.Contains("Interface Logic") && !layer.Name.Contains("Hide UI") && !layer.Name.Contains("Mouse Text"));
     }
 
     public override void ModifyScreenPosition()
@@ -732,7 +732,7 @@ public class CaptureSystem : ModSystem
             Main.mapReady = true;
             Main.mapFullscreen = true;
             Main.mapFullscreenScale = 16f;
-            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 4);
+            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY + 1);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 60; y <= groundY + 40; y++)
@@ -745,7 +745,7 @@ public class CaptureSystem : ModSystem
             Main.updateMap = true;
             Mod.Logger.Info($"{Prefix} map: ready={Main.mapReady} enabled={Main.mapEnabled} fullscreen={Main.mapFullscreen}");
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((8.5f - 12f) * 16f, (groundY - 1.5f - (groundY - 4f)) * 16f);
+            mouseTarget = centre + new Vector2((8.5f - 12f) * 16f, (groundY - 1.5f - (groundY + 1f)) * 16f);
             return;
         }
 
