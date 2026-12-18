@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Changed
 
 - Redrew the mod icon as the surveyor's flag.
@@ -12,6 +14,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Flags on the fullscreen map now paint in their own colour behind the icon, instead of every flag showing a red block.
 - The compass distance now sits just above its arrow at every zoom and interface scale, instead of floating away from it.
 - The map tooltip over a flag reads as the flag's name, such as Red Surveyor's Flag.
 - The faded cursor and held item icon now turn see-through instead of getting brighter.

@@ -11,6 +11,23 @@ public static class SurveyorRules
 {
     public const int ColourCount = 4;
     public const int TrackAll = -1;
+    public const int CellWidth = 18;
+
+    /// <summary>The pennant colour of each flag style as red, green, blue, used for its map entry.</summary>
+    public static readonly (byte R, byte G, byte B)[] MapColours =
+    {
+        (200, 48, 48),
+        (52, 96, 208),
+        (48, 160, 72),
+        (232, 176, 32),
+    };
+
+    /// <summary>The flag colour a tile frame column shows, which is also its map entry index.</summary>
+    public static int ColourOfFrame(int frameX)
+    {
+        return Math.Clamp(frameX / CellWidth, 0, ColourCount - 1);
+    }
+
     public const bool DefaultEnabled = true;
 
     /// <summary>The compass reads "here" inside this many tiles of a flag.</summary>
