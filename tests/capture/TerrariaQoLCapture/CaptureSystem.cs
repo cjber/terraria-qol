@@ -725,7 +725,7 @@ public class CaptureSystem : ModSystem
             // Flags a long walk apart, so the map shows them as markers across the land.
             PlantFlag(-34, 2);
             PlantFlag(-8, 1);
-            PlantFlag(14, 0);
+            PlantFlag(12, 0);
             PlantFlag(40, 3);
             Main.hideUI = false;
             Main.mapEnabled = true;
@@ -745,7 +745,7 @@ public class CaptureSystem : ModSystem
             Main.updateMap = true;
             Mod.Logger.Info($"{Prefix} map: ready={Main.mapReady} enabled={Main.mapEnabled} fullscreen={Main.mapFullscreen}");
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((14.5f - 12f) * 7f, (groundY - 1.5f - (groundY - 1f)) * 7f);
+            mouseTarget = centre + new Vector2((12.5f - 12f) * 7f, (groundY - 1.5f - (groundY - 1f)) * 7f);
             return;
         }
 
