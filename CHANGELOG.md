@@ -7,7 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Redrew the mod icon as a single Terraria-style cursor.
+- Redrew the mod icon as the surveyor's flag.
 - Grid opacity now goes up to 300%, so the tile grid can be drawn brighter than vanilla over sky and light walls. Fade while moving stays at 0% to 100%, and holding `\` shows the grid at least at 100%.
 
 ### Fixed
@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Surveyor's Flags: a placeable pole and pennant in red, blue, green or gold, crafted at a Work Bench from 3 Wood and 1 Silk. Right-click a planted flag to change its colour. Flags are saved in the world and shared in multiplayer.
+- Surveyor's Compass: crafted at an Anvil from 6 iron or lead bars and 2 Lenses. Carried in the inventory, it draws an arrow and a distance in feet to the nearest flag; using it picks which colour to track.
+- Flag icons on the fullscreen map and minimap in each flag's colour, with the colour named on hover.
+- A Surveyor section in the config with a switch for the compass and map icons.
 - Bundled the cursor, tile grid, particle effects, fog, Resource Packs search and PvP lock features into one mod with a client config section per feature and a server-side PvP lock config.
 
 ## [1.0.0] - 2026-12-17

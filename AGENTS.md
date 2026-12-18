@@ -1,6 +1,6 @@
 # Terraria Quality of Life
 
-tModLoader (Terraria) mod that bundles six interface and client options into one mod: cursor opacity with held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server-side PvP lock. Mod sources live in `TerrariaQoL/`; pure rules in `TerrariaQoL/Common/` have no Terraria types so `tests/` runs without tModLoader.
+tModLoader (Terraria) mod that adds surveyor's flags, a compass and map markers and bundles interface and client options into one mod: cursor opacity with held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server-side PvP lock. Mod sources live in `TerrariaQoL/`; pure rules in `TerrariaQoL/Common/` have no Terraria types so `tests/` runs without tModLoader.
 
 ## Commands
 
