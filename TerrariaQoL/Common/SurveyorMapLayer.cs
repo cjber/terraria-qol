@@ -32,7 +32,7 @@ public class SurveyorMapLayer : ModMapLayer
         {
             Texture2D icon = ModContent.Request<Texture2D>(IconPaths[flag.Colour]).Value;
             Vector2 position = new(flag.X + 0.5f, flag.Y + 2.5f);
-            if (context.Draw(icon, position, Color.White, new SpriteFrame(1, 1), 1f, 3.5f, Alignment.Bottom).IsMouseOver)
+            if (context.Draw(icon, position, Color.White, new SpriteFrame(1, 1), 2.5f, 3f, Alignment.Bottom).IsMouseOver)
             {
                 text = Language.GetTextValue("Mods.TerrariaQoL.Messages.FlagOnMap", SurveyorPlayer.TrackName(flag.Colour));
             }

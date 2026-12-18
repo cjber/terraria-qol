@@ -691,7 +691,7 @@ public class CaptureSystem : ModSystem
         player.direction = 1;
         player.selectedItem = 0;
         SetCompassTrack(player, -1);
-        ClearFlags(baseX - 6, baseX + 40);
+        ClearFlags(baseX - 40, baseX + 46);
         LevelPlot(baseX - 8, baseX + 44);
 
         if (shot == CompassShot)
@@ -735,7 +735,7 @@ public class CaptureSystem : ModSystem
             Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 1);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
-                for (int y = groundY - 60; y <= groundY + 40; y++)
+                for (int y = groundY - 90; y <= groundY + 60; y++)
                 {
                     Main.Map.Update(x, y, 255);
                 }
