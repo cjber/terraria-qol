@@ -12,11 +12,6 @@ void Check(string name, bool passed, string detail = "")
     failures++;
 }
 
-void CheckByte(string name, byte actual, byte expected)
-{
-    Check(name, actual == expected, $"expected {expected}, got {actual}");
-}
-
 void CheckInt(string name, int actual, int expected)
 {
     Check(name, actual == expected, $"expected {expected}, got {actual}");
@@ -28,15 +23,6 @@ void CheckFloat(string name, float actual, float expected)
 }
 
 // Cursor opacity and held item rules.
-CheckByte("opaque keeps full alpha", CursorOpacityRules.ScaleAlpha(255, CursorOpacity.Opaque), 255);
-CheckByte("translucent scales 255 to 153", CursorOpacityRules.ScaleAlpha(255, CursorOpacity.Translucent), 153);
-CheckByte("near-transparent scales 255 to 64", CursorOpacityRules.ScaleAlpha(255, CursorOpacity.NearTransparent), 64);
-CheckByte("zero alpha stays zero", CursorOpacityRules.ScaleAlpha(0, CursorOpacity.NearTransparent), 0);
-CheckByte("translucent rounds half up", CursorOpacityRules.ScaleAlpha(5, CursorOpacity.Translucent), 3);
-CheckByte("near-transparent rounds to nearest", CursorOpacityRules.ScaleAlpha(10, CursorOpacity.NearTransparent), 3);
-CheckByte("opaque preserves a dim color", CursorOpacityRules.ScaleAlpha(37, CursorOpacity.Opaque), 37);
-CheckByte("unknown mode falls back to opaque", CursorOpacityRules.ScaleAlpha(200, (CursorOpacity)99), 200);
-
 Check("opaque is 100 percent", CursorOpacityRules.AlphaPercent(CursorOpacity.Opaque) == 100);
 Check("translucent is 60 percent", CursorOpacityRules.AlphaPercent(CursorOpacity.Translucent) == 60);
 Check("near-transparent is 25 percent", CursorOpacityRules.AlphaPercent(CursorOpacity.NearTransparent) == 25);
@@ -46,21 +32,10 @@ CheckInt("custom opacity uses its percentage", CursorOpacityRules.AlphaPercent(C
 CheckInt("custom opacity clamps below 5 percent", CursorOpacityRules.AlphaPercent(CursorOpacity.Custom, 0), 5);
 CheckInt("custom opacity clamps above 100 percent", CursorOpacityRules.AlphaPercent(CursorOpacity.Custom, 200), 100);
 Check("default custom opacity is 40 percent", CursorOpacityRules.DefaultCustomPercent == 40);
-CheckByte("custom opacity scales full alpha", CursorOpacityRules.ScaleAlpha(255, CursorOpacity.Custom, 40), 102);
-CheckByte("custom 100 percent keeps full alpha", CursorOpacityRules.ScaleAlpha(255, CursorOpacity.Custom, 100), 255);
 
-Check("opaque in UI keeps full alpha", CursorOpacityRules.ScaleCursorAlpha(255, CursorOpacity.NearTransparent, 40, true, true) == 255);
-Check("UI open and opaque option off keeps chosen alpha",
-    CursorOpacityRules.ScaleCursorAlpha(255, CursorOpacity.NearTransparent, 40, false, true) == 64);
-Check("world cursor ignores opaque in UI option",
-    CursorOpacityRules.ScaleCursorAlpha(255, CursorOpacity.NearTransparent, 40, true, false) == 64);
 CheckInt("opaque in UI uses 100 percent", CursorOpacityRules.EffectivePercent(CursorOpacity.Custom, 30, true, true), 100);
 CheckInt("custom opacity outside UI", CursorOpacityRules.EffectivePercent(CursorOpacity.Custom, 30, true, false), 30);
 
-Check("cursor feature off keeps vanilla alpha",
-    CursorOpacityRules.ScaleCursorAlpha(false, 255, CursorOpacity.NearTransparent, 40, true, false) == 255);
-Check("cursor feature on fades alpha",
-    CursorOpacityRules.ScaleCursorAlpha(true, 255, CursorOpacity.NearTransparent, 40, true, false) == 64);
 Check("cursor feature defaults on", CursorOpacityRules.DefaultEnabled);
 
 Check("UI closed with no flags", !CursorOpacityRules.IsUiOpen(false, false, false, false, false, false));
@@ -90,10 +65,11 @@ Check("held item scale defaults to 1", CursorOpacityRules.DefaultHeldItemScale =
 Check("held item scale clamps low", CursorOpacityRules.ClampHeldItemScale(0.1f) == 0.5f);
 Check("held item scale clamps high", CursorOpacityRules.ClampHeldItemScale(2f) == 1.5f);
 Check("held item scale accepts a middle value", CursorOpacityRules.ClampHeldItemScale(1.25f) == 1.25f);
-CheckByte("held item opacity is 100 percent by default", CursorOpacityRules.HeldItemAlpha(100), 255);
-CheckByte("held item opacity scales alpha", CursorOpacityRules.HeldItemAlpha(50), 128);
-CheckByte("held item opacity clamps low", CursorOpacityRules.HeldItemAlpha(1), 51);
-CheckByte("held item opacity clamps high", CursorOpacityRules.HeldItemAlpha(200), 255);
+CheckInt("UI open and opaque option off keeps the chosen percentage", CursorOpacityRules.EffectivePercent(CursorOpacity.NearTransparent, 40, false, true), 25);
+CheckInt("unknown mode falls back to opaque", CursorOpacityRules.AlphaPercent((CursorOpacity)99), 100);
+CheckInt("held item opacity keeps a middle value", CursorOpacityRules.ClampHeldItemPercent(50), 50);
+CheckInt("held item opacity clamps low", CursorOpacityRules.ClampHeldItemPercent(1), 20);
+CheckInt("held item opacity clamps high", CursorOpacityRules.ClampHeldItemPercent(200), 100);
 
 Check("opacity cycle goes opaque to translucent", CursorOpacityRules.NextOpacity(CursorOpacity.Opaque) == CursorOpacity.Translucent);
 Check("opacity cycle goes translucent to near-transparent", CursorOpacityRules.NextOpacity(CursorOpacity.Translucent) == CursorOpacity.NearTransparent);
@@ -109,18 +85,21 @@ CheckFloat("0% hides the grid", GridOpacity.Scale(VanillaPeak, 0), 0f);
 CheckFloat("default is half strength", GridOpacity.Scale(1f, GridOpacity.DefaultPercent), 0.5f);
 CheckFloat("fading alpha scales too", GridOpacity.Scale(0.2f, 25), 0.05f);
 CheckFloat("zero alpha stays zero", GridOpacity.Scale(0f, 80), 0f);
-CheckFloat("percent above 100 clamps", GridOpacity.Scale(VanillaPeak, 250), VanillaPeak);
+CheckFloat("percent above 100 brightens", GridOpacity.Scale(VanillaPeak, 200), 1.4f);
+CheckFloat("percent above the maximum clamps", GridOpacity.Scale(VanillaPeak, 900), VanillaPeak * 3f);
 CheckFloat("negative percent clamps", GridOpacity.Scale(VanillaPeak, -40), 0f);
 
 CheckInt("clamp keeps 0", GridOpacity.ClampPercent(-10), 0);
-CheckInt("clamp keeps 100", GridOpacity.ClampPercent(140), 100);
+CheckInt("clamp keeps a brighter value", GridOpacity.ClampPercent(140), 140);
+CheckInt("clamp stops at the maximum", GridOpacity.ClampPercent(900), 300);
 CheckInt("clamp keeps in-range value", GridOpacity.ClampPercent(35), 35);
 
 CheckInt("configured opacity draws as set", GridOpacity.EffectivePercent(35, false, false, false, false), 35);
-CheckInt("configured opacity clamps above 100", GridOpacity.EffectivePercent(150, false, false, false, false), 100);
+CheckInt("configured opacity clamps above the maximum", GridOpacity.EffectivePercent(450, false, false, false, false), 300);
 CheckInt("configured opacity clamps below 0", GridOpacity.EffectivePercent(-20, false, false, false, false), 0);
 CheckInt("quick toggle hides the grid", GridOpacity.EffectivePercent(35, true, false, false, false), 0);
 CheckInt("hold to reveal draws at 100", GridOpacity.EffectivePercent(35, false, true, false, false), 100);
+CheckInt("hold to reveal keeps a brighter configured opacity", GridOpacity.EffectivePercent(200, false, true, false, false), 200);
 CheckInt("hold to reveal wins over quick toggle", GridOpacity.EffectivePercent(35, true, true, false, false), 100);
 CheckInt("hide during boss hides when a boss is alive", GridOpacity.EffectivePercent(35, false, false, true, true), 0);
 CheckInt("hide during boss leaves opacity when no boss is alive", GridOpacity.EffectivePercent(35, false, false, false, true), 35);

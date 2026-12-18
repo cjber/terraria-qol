@@ -10,9 +10,9 @@ using Terraria.UI;
 namespace TerrariaQoL.Common;
 
 /// <summary>
-/// Scales the alpha of the mouse cursor draws in Main.DrawCursor, Main.DrawThickCursor and the
+/// Fades the mouse cursor draws in Main.DrawCursor, Main.DrawThickCursor and the
 /// cursor override branch of Main.DrawInterface_36_Cursor, and draws the selected hotbar item icon
-/// next to the cursor in its own interface layer. tModLoader has no hook for the alpha of the
+/// next to the cursor in its own interface layer. tModLoader has no hook for the colours of the
 /// vanilla cursor draws, so the three methods that build the cursor colours are IL-patched.
 /// </summary>
 public class CursorOpacitySystem : ModSystem
@@ -40,14 +40,16 @@ public class CursorOpacitySystem : ModSystem
         QoLConfig config = ModContent.GetInstance<QoLConfig>();
         if (config == null || !config.CursorEnabled)
             return color;
-        byte alpha = CursorOpacityRules.ScaleCursorAlpha(
-            color.A,
+        int percent = CursorOpacityRules.EffectivePercent(
             config.CursorOpacityMode,
             config.CursorCustomOpacityPercent,
             config.CursorKeepOpaqueInUi,
             IsUiOpen(Main.LocalPlayer != null && Main.LocalPlayer.mouseInterface));
-        return new Color(color.R, color.G, color.B, alpha);
+        return Fade(color, percent);
     }
+
+    // The cursor is drawn with premultiplied alpha, so every channel fades together: alpha alone would brighten it.
+    private static Color Fade(Color color, int percent) => color * (percent / 100f);
 
     private static bool IsUiOpen(bool mouseInterface)
         => CursorOpacityRules.IsUiOpen(
@@ -122,7 +124,6 @@ public class CursorOpacitySystem : ModSystem
             return true;
 
         float scale = CursorOpacityRules.ClampHeldItemScale(config.CursorHeldItemScale);
-        byte alpha = CursorOpacityRules.HeldItemAlpha(config.CursorHeldItemOpacityPercent);
         Vector2 center = Main.MouseScreen
             + new Vector2(CursorOpacityRules.HeldItemOffset)
             + Item.GetDrawHitbox(item.type, null).Size() * scale * 0.5f;
@@ -133,7 +134,7 @@ public class CursorOpacitySystem : ModSystem
             center,
             scale,
             9999f,
-            new Color(255, 255, 255, alpha));
+            Fade(Color.White, CursorOpacityRules.ClampHeldItemPercent(config.CursorHeldItemOpacityPercent)));
         return true;
     }
 }

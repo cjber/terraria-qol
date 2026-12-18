@@ -46,27 +46,8 @@ public static class CursorOpacityRules
         _ => OpaquePercent,
     };
 
-    /// <summary>Scales a color channel alpha byte by a percentage, rounding to nearest.</summary>
-    public static byte ScaleAlphaPercent(byte alpha, int percent)
-    {
-        int clamped = Math.Clamp(percent, 0, OpaquePercent);
-        if (clamped >= OpaquePercent)
-            return alpha;
-        return (byte)((alpha * clamped + 50) / 100);
-    }
-
-    public static byte ScaleAlpha(byte alpha, CursorOpacity opacity, int customPercent = DefaultCustomPercent)
-        => ScaleAlphaPercent(alpha, AlphaPercent(opacity, customPercent));
-
     public static int EffectivePercent(CursorOpacity opacity, int customPercent, bool keepOpaqueInUi, bool uiOpen)
         => keepOpaqueInUi && uiOpen ? OpaquePercent : AlphaPercent(opacity, customPercent);
-
-    public static byte ScaleCursorAlpha(byte alpha, CursorOpacity opacity, int customPercent, bool keepOpaqueInUi, bool uiOpen)
-        => ScaleAlphaPercent(alpha, EffectivePercent(opacity, customPercent, keepOpaqueInUi, uiOpen));
-
-    /// <summary>Scales the cursor alpha only when the cursor feature is enabled; otherwise leaves it vanilla.</summary>
-    public static byte ScaleCursorAlpha(bool enabled, byte alpha, CursorOpacity opacity, int customPercent, bool keepOpaqueInUi, bool uiOpen)
-        => enabled ? ScaleCursorAlpha(alpha, opacity, customPercent, keepOpaqueInUi, uiOpen) : alpha;
 
     public static bool IsUiOpen(
         bool gameMenu,
@@ -86,10 +67,8 @@ public static class CursorOpacityRules
     public static float ClampHeldItemScale(float scale)
         => Math.Clamp(scale, MinHeldItemScale, MaxHeldItemScale);
 
-    public static byte HeldItemAlpha(int opacityPercent)
-        => ScaleAlphaPercent(
-            byte.MaxValue,
-            Math.Clamp(opacityPercent, MinHeldItemOpacityPercent, MaxHeldItemOpacityPercent));
+    public static int ClampHeldItemPercent(int percent)
+        => Math.Clamp(percent, MinHeldItemOpacityPercent, MaxHeldItemOpacityPercent);
 
     public static CursorOpacity NextOpacity(CursorOpacity opacity) => opacity switch
     {

@@ -11,9 +11,8 @@ if [[ ! -f $tml/tModLoader.dll || ! -f $tml/tMLMod.targets ]]; then
   echo "tModLoader not found at $tml (set TML_DIR to your tModLoader install)" >&2
   exit 1
 fi
-if [[ ! -f dist/terraria-qol.tmod ]]; then
-  echo "dist/terraria-qol.tmod not found: run scripts/gate.sh first" >&2
-  exit 1
+if [[ ! -f dist/terraria-qol.tmod || -n $(find TerrariaQoL -type f -newer dist/terraria-qol.tmod -not -path '*/obj/*' -not -path '*/bin/*' -print -quit) ]]; then
+  bash scripts/gate.sh
 fi
 
 save=$PWD/.tml-save/capture
@@ -181,14 +180,51 @@ JSON
 export LD_LIBRARY_PATH="$run_tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null
 
-
-# tModLoader's client needs a running Steam client. Start a temporary headless one on its own
-# Xvfb display when none is running, and stop only the processes started here.
 steam_display=
 steam_xvfb_pid=
 started_steam=0
-steam_pids_before=$scratch/steam-pids-before.txt
-ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }' > "$steam_pids_before"
+gen_pid=
+client_pid=
+cleanup() {
+  set +e
+  trap - EXIT
+  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
+    printf 'exit\n' >&3 2>/dev/null
+    sleep 1
+    kill "$gen_pid" 2>/dev/null
+    wait "$gen_pid" 2>/dev/null
+  fi
+  exec 3>&- 2>/dev/null || true
+  rm -f "$scratch/gen.stdin"
+  if [[ -n ${client_pid:-} ]]; then
+    kill -- -"$client_pid" 2>/dev/null
+    kill "$client_pid" 2>/dev/null
+    wait "$client_pid" 2>/dev/null
+  fi
+  if (( started_steam )); then
+    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
+    sleep 4
+    # Only the Steam on this script's own display: one opened elsewhere meanwhile stays up.
+    mapfile -t ours < <(for pid in $(ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }'); do
+      tr '\0' '\n' < "/proc/$pid/environ" 2>/dev/null | grep -qx "DISPLAY=:$steam_display" && echo "$pid"
+    done)
+    if (( ${#ours[@]} )); then
+      kill "${ours[@]}" 2>/dev/null
+      sleep 2
+      kill -9 "${ours[@]}" 2>/dev/null
+    fi
+    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
+      kill "$steam_xvfb_pid" 2>/dev/null || true
+      wait "$steam_xvfb_pid" 2>/dev/null || true
+    fi
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# tModLoader's client needs a running Steam client. Start a temporary headless one on its own
+# Xvfb display when none is running, and stop only the processes started here.
 if ! ps -eo comm= | grep -qx steamwebhelper; then
   started_steam=1
   for n in $(seq 120 199); do
@@ -221,47 +257,6 @@ if ! ps -eo comm= | grep -qx steamwebhelper; then
     exit 1
   fi
 fi
-
-gen_pid=
-client_pid=
-cleanup() {
-  set +e
-  trap - EXIT INT TERM
-  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
-    printf 'exit\n' >&3 2>/dev/null
-    sleep 1
-    kill "$gen_pid" 2>/dev/null
-    wait "$gen_pid" 2>/dev/null
-  fi
-  exec 3>&- 2>/dev/null || true
-  rm -f "$scratch/gen.stdin"
-  if [[ -n ${client_pid:-} ]]; then
-    kill -- -"$client_pid" 2>/dev/null
-    kill "$client_pid" 2>/dev/null
-    wait "$client_pid" 2>/dev/null
-  fi
-  if (( started_steam )); then
-    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
-    sleep 4
-    mapfile -t ours < <(ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }')
-    for pid in "${ours[@]}"; do
-      if ! grep -qx "$pid" "$steam_pids_before" 2>/dev/null; then
-        kill "$pid" 2>/dev/null || true
-      fi
-    done
-    sleep 2
-    for pid in "${ours[@]}"; do
-      if ! grep -qx "$pid" "$steam_pids_before" 2>/dev/null; then
-        kill -9 "$pid" 2>/dev/null || true
-      fi
-    done
-    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
-      kill "$steam_xvfb_pid" 2>/dev/null || true
-      wait "$steam_xvfb_pid" 2>/dev/null || true
-    fi
-  fi
-}
-trap cleanup EXIT INT TERM
 
 # Generate a fresh small world on a dedicated server so the client opens the same fixed scene.
 genlog=$scratch/gen.log
@@ -304,7 +299,7 @@ run_client() {
   local logfile=$1
   local log=$save/"$(basename "$logfile")"
   export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml" CAPTURE_WORLD="$world"
-  setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -332,6 +327,10 @@ run_client() {
       break
     fi
     if grep -q 'Please ensure Steam is logged in and running\|Fatal Error\|An error occurred while loading' "$log" 2>/dev/null; then
+      break
+    fi
+    if grep -q 'Video Diver: offscreen\|Invalid MIT-MAGIC-COOKIE\|Failed to create graphics device' "$log" 2>/dev/null; then
+      echo "the client got no 1600x900 X display (offscreen or display error)" >&2
       break
     fi
     if ! kill -0 "$client_pid" 2>/dev/null; then
@@ -376,13 +375,19 @@ out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [
     "cursor.png",
+    "cursor-opaque.png",
     "tile-grid.png",
+    "tile-grid-full.png",
     "particles-visible.png",
     "particles-suppressed.png",
+    "fog-vanilla.png",
     "fog.png",
     "pvp-lock.png",
+    "lead-build.png",
     "resource-packs.png",
 ]
+# Daylight scenes must not be dark; the Resource Packs menu is a dark panel on a dark background.
+max_dark = {"resource-packs.png": 0.5}
 failed = False
 for name in names:
     path = out / name
@@ -398,14 +403,40 @@ for name in names:
     pixels = list(im.resize((160, 90)).getdata())
     dark = sum(1 for r, g, b in pixels if (r + g + b) / 3.0 < 20) / len(pixels)
     print(f"{name}: {w}x{h} mean={mean:.1f} std={std:.1f} dark={dark:.2f}")
+    quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
+    for q in quadrants:
+        qp = list(q.resize((80, 45)).getdata())
+        if sum(1 for r, g, b in qp if r + g + b < 15) / len(qp) > 0.6 and name != "resource-packs.png":
+            print("  rejected: a quadrant is mostly pure black", file=sys.stderr)
+            failed = True
+            break
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
         failed = True
     if mean < 20.0 or std < 8.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
         failed = True
-    if dark > 0.5:
-        print(f"  rejected: more than half dark pixels ({dark:.2f})", file=sys.stderr)
+    limit = max_dark.get(name, 0.15)
+    if dark > limit:
+        print(f"  rejected: too many dark pixels ({dark:.2f} over {limit})", file=sys.stderr)
+        failed = True
+import numpy as np
+pairs = [
+    ("cursor.png", "cursor-opaque.png", 30),
+    ("tile-grid.png", "tile-grid-full.png", 400),
+    ("particles-visible.png", "particles-suppressed.png", 3000),
+    ("fog-vanilla.png", "fog.png", 50000),
+]
+for first, second, minimum in pairs:
+    a = np.asarray(Image.open(out / first).convert("RGB"), dtype=int)
+    b = np.asarray(Image.open(out / second).convert("RGB"), dtype=int)
+    changed = int((np.abs(a - b).sum(axis=2) > 40).sum())
+    if first == "tile-grid.png":
+        # The grid sits in the sky above the house; only the grid differs between these frames there.
+        changed = int((np.abs(a[:330] - b[:330]).sum(axis=2) > 40).sum())
+    print(f"{first} vs {second}: {changed} changed pixels")
+    if changed < minimum:
+        print(f"  rejected: the pair looks the same ({changed} < {minimum})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)

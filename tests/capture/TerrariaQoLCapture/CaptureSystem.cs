@@ -6,12 +6,9 @@ using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent;
-using Terraria.GameContent.Drawing;
 using Terraria.GameContent.UI.Elements;
-using Terraria.GameContent.UI.States;
 using Terraria.GameInput;
+using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.ModLoader;
@@ -22,27 +19,51 @@ using VanillaSearchBar = Terraria.GameContent.UI.Elements.UISearchBar;
 namespace TerrariaQoLCapture;
 
 /// <summary>
-/// Test-only client screenshot helper for scripts/capture.sh. Stages fixed scenes in a fresh
-/// world, drives the real game UI and mod hooks, and saves the real game backbuffer as PNGs.
-/// It only runs when TERRARIA_QOL_CAPTURE=1 is set and is never part of the release mod.
+/// Test-only client screenshot helper for scripts/capture.sh. Stages fixed scenes on natural
+/// wooded grassland in a fresh world, drives the real game UI and mod hooks, and saves the real
+/// game backbuffer as PNGs. It only runs when TERRARIA_QOL_CAPTURE=1 is set and is never part of
+/// the release mod.
 /// </summary>
 public class CaptureSystem : ModSystem
 {
     private const string Prefix = "TERRARIA_QOL_CAPTURE";
     private const string CapturePlayerName = "Capture";
 
+    private const int CursorShot = 0;
+    private const int CursorOpaqueShot = 1;
+    private const int GridShot = 2;
+    private const int GridFullShot = 3;
+    private const int DustShot = 4;
+    private const int DustSuppressedShot = 5;
+    private const int FogVanillaShot = 6;
+    private const int FogShot = 7;
+    private const int PvpShot = 8;
+    private const int BuildShot = 9;
+    private const int ResourcePackShot = 10;
+
     private static readonly string[] ShotFiles =
     {
         "cursor.png",
+        "cursor-opaque.png",
         "tile-grid.png",
+        "tile-grid-full.png",
         "particles-visible.png",
         "particles-suppressed.png",
+        "fog-vanilla.png",
         "fog.png",
         "pvp-lock.png",
+        "lead-build.png",
         "resource-packs.png",
     };
 
-    private const int ResourcePackShot = 6;
+    // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
+    private const float GroundLine = 0.86f;
+    private const int BuildWall = WallID.PalmWood;
+    private bool buildStaged;
+    private const int ShotTimeout = 1200;
+
+    // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
+    private readonly Point[] sites = new Point[3];
 
     private bool active;
     private string captureDir = "";
@@ -55,8 +76,12 @@ public class CaptureSystem : ModSystem
     private string pendingFile = "";
     private int baseX;
     private int groundY;
+    private bool houseBuilt;
+    private bool graveyardBuilt;
     private Vector2 cameraFocus;
-    private int burstFrames;
+    private float zoom = 2f;
+    private Vector2 mouseTarget;
+    private bool timedOut;
 
     public override void Load()
     {
@@ -108,22 +133,53 @@ public class CaptureSystem : ModSystem
         phase = 0;
         timer = 0;
         waitingForSave = false;
-        burstFrames = 0;
+        houseBuilt = false;
+        graveyardBuilt = false;
+        if (!FindSites())
+        {
+            Fail("no wooded grassland near spawn");
+            return;
+        }
+
+        Mod.Logger.Info($"{Prefix} sites {string.Join(" ", sites.Select(site => $"({site.X},{site.Y})"))}");
     }
 
-    public override void ModifyScreenPosition()
+    private bool Staging => active && !done && !Main.dedServ && !Main.gameMenu && shotIndex >= 0 && shotIndex != ResourcePackShot;
+
+    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (!active || done || Main.dedServ || Main.gameMenu)
+        if (!Staging || shotIndex is not (CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot))
         {
             return;
         }
 
-        Main.screenPosition = cameraFocus - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
+        // These shots show only the cursor, the tile grid or the chat notice: no hotbar, item name, life bar or tooltips.
+        layers.RemoveAll(layer => layer.Name.StartsWith("Vanilla:", StringComparison.Ordinal)
+            && !layer.Name.Contains("Cursor") && !layer.Name.Contains("Tile Grid") && !layer.Name.Contains("Player Chat")
+            && !layer.Name.Contains("Interface Logic") && !layer.Name.Contains("Hide UI"));
+    }
+
+    public override void ModifyScreenPosition()
+    {
+        // The game zooms about the screen centre, so the unzoomed view is centred on the focus.
+        if (Staging)
+        {
+            Main.screenPosition = (cameraFocus - new Vector2(Main.screenWidth, Main.screenHeight) / 2f).Floor();
+        }
+    }
+
+    public override void ModifyTransformMatrix(ref SpriteViewMatrix transform)
+    {
+        // Main.GameZoomTarget is clamped to 2x; the transform zoom is not.
+        if (Staging)
+        {
+            transform.Zoom = new Vector2(zoom);
+        }
     }
 
     public override void PostUpdateEverything()
     {
-        if (!active || Main.dedServ || done || Main.gameMenu)
+        if (!active || Main.dedServ || done || Main.gameMenu || waitingForSave)
         {
             return;
         }
@@ -136,38 +192,42 @@ public class CaptureSystem : ModSystem
 
         if (shotIndex < 0)
         {
-            if (savedCount >= ShotFiles.Length)
+            if (savedCount < ShotFiles.Length)
             {
-                return;
+                StartShot(savedCount);
             }
 
-            StartShot(savedCount);
             return;
         }
 
-        ApplyAmbientState();
-        ClearClutter();
-        timer++;
-        switch (shotIndex)
+        if (shotIndex == ResourcePackShot)
         {
-            case 0:
-                UpdateCursorShot();
-                break;
-            case 1:
-                UpdateTileGridShot();
-                break;
-            case 2:
-                UpdateParticleShot(suppressed: false);
-                break;
-            case 3:
-                UpdateParticleShot(suppressed: true);
-                break;
-            case 4:
-                UpdateFogShot();
-                break;
-            default:
-                UpdatePvpShot();
-                break;
+            return;
+        }
+
+        Ambient(player);
+        KeepScene(player);
+        timer++;
+        bool ready = shotIndex switch
+        {
+            CursorShot or CursorOpaqueShot => timer >= 75,
+            GridShot or GridFullShot or BuildShot => timer >= 130,
+            DustShot or DustSuppressedShot => UpdateDust(player),
+            FogVanillaShot or FogShot => timer >= 110,
+            _ => UpdatePvp(player),
+        };
+        if (ready)
+        {
+            waitingForSave = true;
+            pendingFile = ShotFiles[shotIndex];
+        }
+        else if (timer > ShotTimeout)
+        {
+            // Save the frame anyway so every image can be judged, and fail the run once all shots are taken.
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never finished");
+            timedOut = true;
+            waitingForSave = true;
+            pendingFile = ShotFiles[shotIndex];
         }
     }
 
@@ -189,16 +249,349 @@ public class CaptureSystem : ModSystem
         Player player = new();
         player.name = CapturePlayerName;
         player.difficulty = 0;
-        player.statLifeMax = 100;
-        player.statLife = 100;
-        player.statManaMax = 20;
-        player.statMana = 20;
+        player.statLifeMax = 400;
+        player.statLife = 400;
+        player.statManaMax = 200;
+        player.statMana = 200;
         PlayerFileData.CreateAndSave(player);
         Mod.Logger.Info($"{Prefix} created capture player");
     }
 
+    private void StartShot(int index)
+    {
+        shotIndex = index;
+        phase = 0;
+        timer = 0;
+        waitingForSave = false;
+        if (index == ResourcePackShot)
+        {
+            BeginResourcePackShot();
+            return;
+        }
+
+        int site = index switch
+        {
+            GridShot or GridFullShot or BuildShot => 2,
+            FogVanillaShot or FogShot => 1,
+            _ => 0,
+        };
+        baseX = sites[site].X;
+        groundY = sites[site].Y;
+        bool showUi = index is CursorShot or CursorOpaqueShot or GridShot or GridFullShot or BuildShot or PvpShot;
+        Main.hideUI = !showUi;
+        Main.playerInventory = false;
+        Main.HoverItem = new Item();
+        Main.hoverItemName = "";
+        Main.mouseText = false;
+        Main.chatMonitor.Clear();
+        Main.MouseShowBuildingGrid = index is GridShot or GridFullShot or BuildShot;
+        Main.SmartCursorWanted_Mouse = false;
+        Main.GameZoomTarget = 1f;
+        SetUiScale(index switch
+        {
+            CursorShot or CursorOpaqueShot => 4f,
+            PvpShot => 2.5f,
+            BuildShot => 3f,
+            _ => 1f,
+        });
+        SetMouse(4000, 4000);
+
+        Player player = Main.LocalPlayer;
+        ClearEntities();
+        Outfit(player, index);
+        SetConfigsForShot(index);
+
+        if (index is GridShot or BuildShot && !houseBuilt)
+        {
+            BuildHouse();
+            houseBuilt = true;
+        }
+        else if (index is FogVanillaShot && !graveyardBuilt)
+        {
+            BuildGraveyard();
+            graveyardBuilt = true;
+        }
+
+        switch (index)
+        {
+            case CursorShot:
+            case CursorOpaqueShot:
+                // The arrow lies over the player, so the pair shows what the fade reveals.
+                Frame(player, 6f, 0f, 0);
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (player.Center + new Vector2(-4f, -18f) - cameraFocus) * zoom;
+                break;
+            case GridShot:
+            case GridFullShot:
+                player.direction = -1;
+                Frame(player, 3.4f, 0f, 11, absoluteFocusX: baseX * 16f + 24f);
+                Vector2 target = new((baseX + 6) * 16f + 8f, (groundY - 10) * 16f + 8f);
+                mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
+                break;
+            case BuildShot:
+                StageBuild(player);
+                break;
+            case DustShot:
+            case DustSuppressedShot:
+                Frame(player, 3f, 6f * 16f, 0);
+                break;
+            case FogVanillaShot:
+            case FogShot:
+                Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 14) * 16f);
+                break;
+            case PvpShot:
+                // A deeper ground line puts dark dirt behind the chat notice.
+                Frame(player, 3f, 0f, 0, groundLine: 0.66f);
+                break;
+            default:
+                Frame(player, 2f, 0f, 0);
+                break;
+        }
+
+        Lighting.Clear();
+        Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
+    }
+
+    private void SetConfigsForShot(int index)
+    {
+        const string config = "TerrariaQoL.Common.QoLConfig";
+        SetConfig(config, "CursorEnabled", true);
+        SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "NearTransparent"));
+        SetConfig(config, "CursorCustomOpacityPercent", 40);
+        SetConfig(config, "CursorShowHeldItem", index is not BuildShot);
+        SetConfig(config, "CursorKeepOpaqueInUi", true);
+        SetConfig(config, "CursorHeldItemScale", 1f);
+        SetConfig(config, "CursorHeldItemOpacityPercent", 100);
+        SetConfig(config, "TileGridEnabled", true);
+        SetConfig(config, "TileGridOpacityPercent", index is GridFullShot ? 100 : index is BuildShot ? 300 : 50);
+        SetConfig(config, "TileGridMovementFadePercent", 100);
+        SetConfig(config, "TileGridHideDuringBosses", false);
+        SetConfig(config, "ParticleEffectsEnabled", index == DustSuppressedShot);
+        SetConfig(config, "ParticleEffectsDisableDust", true);
+        SetConfig(config, "ParticleEffectsDisableParticles", true);
+        SetConfig(config, "ParticleEffectsDisableGore", true);
+        SetConfig(config, "ParticleEffectsOnlyDuringBossFights", false);
+        SetConfig(config, "ParticleEffectsIncludeEvents", false);
+        SetConfig(config, "RemoveFogEnabled", index != FogVanillaShot);
+        SetConfig(config, "RemoveFogRainMistOpacity", 0);
+        SetConfig(config, "RemoveFogGraveyardFogOpacity", 0);
+        SetConfig(config, "PackSearchEnabled", true);
+    }
+
+    /// <summary>Gives the player full gold armour, accessories, a filled hotbar and a believable inventory.</summary>
+    private static void Outfit(Player player, int index)
+    {
+        for (int i = 0; i < player.inventory.Length; i++)
+        {
+            player.inventory[i].SetDefaults(ItemID.None);
+        }
+
+        for (int i = 0; i < player.armor.Length; i++)
+        {
+            player.armor[i].SetDefaults(ItemID.None);
+        }
+
+        for (int i = 0; i < player.dye.Length; i++)
+        {
+            player.dye[i].SetDefaults(ItemID.None);
+        }
+
+        for (int i = 0; i < player.miscEquips.Length; i++)
+        {
+            player.miscEquips[i].SetDefaults(ItemID.None);
+            player.miscDyes[i].SetDefaults(ItemID.None);
+        }
+
+        for (int i = 0; i < Player.MaxBuffs; i++)
+        {
+            player.buffType[i] = 0;
+            player.buffTime[i] = 0;
+        }
+
+        player.statLifeMax = 400;
+        player.statLife = 400;
+        player.statManaMax = 200;
+        player.statMana = 200;
+        player.armor[0].SetDefaults(ItemID.GoldHelmet);
+        player.armor[1].SetDefaults(ItemID.GoldChainmail);
+        player.armor[2].SetDefaults(ItemID.GoldGreaves);
+        player.armor[3].SetDefaults(ItemID.HermesBoots);
+        player.armor[4].SetDefaults(ItemID.CloudinaBottle);
+        player.armor[5].SetDefaults(ItemID.BandofRegeneration);
+        player.armor[6].SetDefaults(ItemID.LuckyHorseshoe);
+
+        int[] items =
+        {
+            ItemID.GoldBroadsword, ItemID.GoldBow, ItemID.GoldPickaxe, ItemID.GoldAxe, ItemID.GoldHammer,
+            ItemID.Wood, ItemID.Torch, ItemID.StoneBlock, ItemID.GreaterHealingPotion, ItemID.MagicMirror,
+            ItemID.Rope, ItemID.IronBar, ItemID.GoldBar, ItemID.Acorn, ItemID.Gel, ItemID.Daybloom,
+            ItemID.Lens, ItemID.Cobweb, ItemID.Chest, ItemID.WorkBench, ItemID.Furnace, ItemID.IronAnvil,
+            ItemID.Bottle, ItemID.Mushroom, ItemID.DirtBlock, ItemID.Wood,
+        };
+        int[] stacks = { 1, 1, 1, 1, 1, 999, 99, 999, 15, 1, 100, 20, 12, 30, 40, 5, 3, 20, 2, 1, 1, 1, 10, 12, 999, 400 };
+        for (int i = 0; i < items.Length; i++)
+        {
+            player.inventory[i].SetDefaults(items[i]);
+            player.inventory[i].stack = stacks[i];
+        }
+
+        player.inventory[54].SetDefaults(ItemID.WoodenArrow);
+        player.inventory[54].stack = 999;
+        player.selectedItem = index is GridShot or GridFullShot or BuildShot ? 5 : 0;
+        player.direction = 1;
+        player.itemAnimation = 0;
+        player.itemTime = 0;
+    }
+
+    /// <summary>Stands the player on the site and frames the shot so the ground sits low in the picture.</summary>
+    private void Frame(Player player, float shotZoom, float focusOffsetX, int playerTileOffset, float absoluteFocusX = float.NaN, float groundLine = GroundLine)
+    {
+        zoom = shotZoom;
+        player.position = new Vector2((baseX + playerTileOffset) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
+        player.velocity = Vector2.Zero;
+        player.fallStart = player.fallStart2 = (int)(player.position.Y / 16f);
+        float focusX = float.IsNaN(absoluteFocusX) ? player.Center.X + focusOffsetX : absoluteFocusX;
+        cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / zoom);
+    }
+
+    /// <summary>Sets the interface scale past the cap that Main.UIScale derives from the window size.</summary>
+    private static void SetUiScale(float scale)
+    {
+        Main.UIScale = scale;
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        typeof(Main).GetField("_uiScaleUsed", flags).SetValue(null, scale);
+        typeof(Main).GetField("_uiScaleMatrix", flags).SetValue(null, Matrix.CreateScale(scale, scale, 1f));
+    }
+
+    private void SetMouse(float x, float y)
+    {
+        Main.mouseX = (int)x;
+        Main.mouseY = (int)y;
+        PlayerInput.MouseX = (int)x;
+        PlayerInput.MouseY = (int)y;
+    }
+
+    /// <summary>Per-frame upkeep: daylight, a still player, no wandering monsters or drops, and the cursor where the shot wants it.</summary>
+    private void KeepScene(Player player)
+    {
+        // Still wind keeps the clouds put, so the paired shots differ only by their subject.
+        Main.windSpeedCurrent = 0f;
+        Main.windSpeedTarget = 0f;
+        // One steady cursor colour, so the two cursor shots differ only in opacity.
+        Main.cursorColorDirection = 0;
+        Main.cursorAlpha = 1f;
+        player.velocity = Vector2.Zero;
+        player.statLife = player.statLifeMax2;
+        player.statMana = player.statManaMax2;
+        player.immune = true;
+        player.immuneNoBlink = true;
+        player.immuneTime = 2;
+        for (int i = 0; i < Player.MaxBuffs; i++)
+        {
+            player.buffType[i] = 0;
+            player.buffTime[i] = 0;
+        }
+
+        InGameNotificationsTracker.Clear();
+        foreach (NPC npc in Main.npc)
+        {
+            if (npc.active)
+            {
+                npc.active = false;
+            }
+        }
+
+        foreach (Item item in Main.item)
+        {
+            item.active = false;
+        }
+
+        foreach (Projectile projectile in Main.projectile)
+        {
+            projectile.active = false;
+        }
+
+        foreach (PopupText text in Main.popupText)
+        {
+            text.active = false;
+        }
+
+        switch (shotIndex)
+        {
+            case CursorShot:
+            case CursorOpaqueShot:
+            case GridShot:
+            case GridFullShot:
+            case BuildShot:
+                SetMouse(mouseTarget.X, mouseTarget.Y);
+                Main.MouseShowBuildingGrid = shotIndex is GridShot or GridFullShot or BuildShot;
+                break;
+            default:
+                SetMouse(4000, 4000);
+                break;
+        }
+
+        Main.SmartCursorWanted_Mouse = false;
+    }
+
+    private void Ambient(Player player)
+    {
+        Main.dayTime = true;
+        Main.time = 16200.0;
+        Main.dayRate = 0.0;
+        Main.bloodMoon = false;
+        Main.eclipse = false;
+        Main.pumpkinMoon = false;
+        Main.snowMoon = false;
+        Main.slimeRain = false;
+        Main.invasionType = 0;
+        Main.raining = false;
+        Main.maxRaining = 0f;
+        Main.cloudAlpha = 0f;
+        Main.GraveyardVisualIntensity = shotIndex is FogVanillaShot or FogShot ? 0.9f : 0f;
+        Main.GameZoomTarget = 1f;
+        Main.SmartCursorWanted_Mouse = false;
+    }
+
+    /// <summary>Kills three zombies beside the player so the hit dust and gore are real game effects.</summary>
+    private bool UpdateDust(Player player)
+    {
+        if (timer == 170)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                float x = player.Center.X + (7 + i * 2.2f) * 16f;
+                int index = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("capture"), (int)x, groundY * 16, NPCID.Zombie);
+                NPC zombie = Main.npc[index];
+                zombie.position = new Vector2(x - zombie.width / 2f, groundY * 16f - zombie.height);
+                zombie.timeLeft = 10000;
+                zombie.velocity = Vector2.Zero;
+                zombie.StrikeInstantKill();
+            }
+        }
+
+        return timer >= 187;
+    }
+
+    /// <summary>Applies the lock and waits for its notice to show in chat.</summary>
+    private bool UpdatePvp(Player player)
+    {
+        if (phase == 0 && timer >= 25)
+        {
+            ApplyPvpLock("AlwaysOn");
+            Main.chatMonitor.Clear();
+            player.hostile = false;
+            phase = 1;
+            timer = 0;
+            return false;
+        }
+
+        return phase == 1 && timer >= 40;
+    }
+
     private void BeginResourcePackShot()
     {
+        Main.hideUI = false;
+        Main.UIScale = 1f;
         Main.playerInventory = false;
         Main.HoverItem = new Item();
         Main.hoverItemName = "";
@@ -265,308 +658,424 @@ public class CaptureSystem : ModSystem
         return null;
     }
 
-    private void StartShot(int index)
+    private static void ClearEntities()
     {
-        shotIndex = index;
-        phase = 0;
-        timer = 0;
-        waitingForSave = false;
-        burstFrames = 0;
-        if (index == ResourcePackShot)
+        foreach (NPC npc in Main.npc)
         {
-            BeginResourcePackShot();
-            return;
-        }
-        Main.playerInventory = false;
-        Main.HoverItem = new Item();
-        Main.hoverItemName = "";
-        Main.mouseText = false;
-        Main.chatMonitor.Clear();
-        Main.MouseShowBuildingGrid = false;
-        Main.SmartCursorWanted_Mouse = false;
-        Main.mouseX = 5;
-        Main.mouseY = Main.screenHeight - 5;
-        PlayerInput.MouseX = Main.mouseX;
-        PlayerInput.MouseY = Main.mouseY;
-        Player player = Main.LocalPlayer;
-        ClearPlayer(player);
-        SetDefaultsForShot(index, player);
-        if (baseX == 0)
-        {
-            StageWorld(player);
+            npc.active = false;
         }
 
-        ApplyAmbientState();
-        MovePlayerForShot(index, player);
-        Lighting.Clear();
-        Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
+        foreach (Item item in Main.item)
+        {
+            item.active = false;
+        }
+
+        foreach (Projectile projectile in Main.projectile)
+        {
+            projectile.active = false;
+        }
+
+        foreach (Gore gore in Main.gore)
+        {
+            gore.active = false;
+        }
+
+        foreach (Dust dust in Main.dust)
+        {
+            dust.active = false;
+        }
     }
 
-    private void SetDefaultsForShot(int index, Player player)
+    /// <summary>
+    /// A two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
+    /// player standing on the upper floor and the tile grid over the open roof gap.
+    /// </summary>
+    private void StageBuild(Player player)
     {
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorEnabled", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", "Translucent"));
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorCustomOpacityPercent", 40);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorShowHeldItem", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorKeepOpaqueInUi", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorHeldItemScale", 1f);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "CursorHeldItemOpacityPercent", 100);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "TileGridEnabled", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "TileGridOpacityPercent", 50);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "TileGridMovementFadePercent", 100);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "TileGridHideDuringBosses", false);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsEnabled", index != 2);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsDisableDust", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsDisableParticles", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsDisableGore", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsOnlyDuringBossFights", false);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "ParticleEffectsIncludeEvents", false);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "RemoveFogEnabled", true);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "RemoveFogRainMistOpacity", 0);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "RemoveFogGraveyardFogOpacity", 0);
-        SetConfig("TerrariaQoL.Common.QoLConfig", "PackSearchEnabled", true);
+        if (!buildStaged)
+        {
+            buildStaged = true;
+            for (int x = baseX - 50; x <= baseX + 50; x += 6)
+            {
+                for (int y = groundY - 24; y <= groundY + 12; y += 6)
+                {
+                    WorldGen.Convert(x, y, BiomeConversionID.Hallow, 4);
+                }
+            }
 
-        player.statLifeMax = 400;
-        player.statLife = 400;
-        player.statManaMax = 200;
-        player.statMana = 200;
-        player.armor[0].SetDefaults(ItemID.HallowedHelmet);
-        player.armor[1].SetDefaults(ItemID.HallowedPlateMail);
-        player.armor[2].SetDefaults(ItemID.HallowedGreaves);
-        player.inventory[0].SetDefaults(ItemID.GoldBroadsword);
-        player.inventory[1].SetDefaults(ItemID.Torch);
-        player.inventory[1].stack = 99;
-        player.inventory[2].SetDefaults(ItemID.Wood);
-        player.inventory[2].stack = 999;
-        player.inventory[3].SetDefaults(ItemID.GoldPickaxe);
-        player.inventory[4].SetDefaults(ItemID.GreaterHealingPotion);
-        player.inventory[4].stack = 15;
-        player.inventory[5].SetDefaults(ItemID.TruffleWorm);
-        player.inventory[6].SetDefaults(ItemID.MagicMirror);
-        player.selectedItem = index == 1 ? 2 : 0;
-    }
+            BuildUpperStorey();
+            SolidifyGround();
+        }
 
-    private void MovePlayerForShot(int index, Player player)
-    {
-        int tileX = baseX + (index == 4 ? 10 : index == 5 ? -2 : index >= 2 && index <= 3 ? 2 : 0);
-        player.position = new Vector2(tileX * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
-        player.velocity = Vector2.Zero;
-        player.fallStart = (int)(player.position.Y / 16f);
-        player.fallStart2 = player.fallStart;
+        int floor = groundY - 8;
+        Frame(player, 2.7f, 0f, 6, absoluteFocusX: (baseX + 4) * 16f, groundLine: 0.83f);
+        player.position.Y = floor * 16f - player.height;
         player.direction = 1;
-        player.selectedItem = index == 1 ? 2 : 0;
-        player.itemAnimation = 0;
-        player.itemTime = 0;
-
-        if (index == 4)
-        {
-            cameraFocus = new Vector2((baseX + 8.5f) * 16f, (groundY - 6f) * 16f);
-        }
-        else if (index == 5)
-        {
-            cameraFocus = new Vector2((baseX + 1f) * 16f, (groundY - 7f) * 16f);
-        }
-        else
-        {
-            cameraFocus = new Vector2((baseX + 2f) * 16f, (groundY - 6.5f) * 16f);
-        }
+        player.fallStart = player.fallStart2 = floor;
+        Vector2 target = new((baseX + 5) * 16f + 8f, (floor - 6) * 16f + 8f);
+        mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
     }
 
-    private void SetMouse(int x, int y)
+    /// <summary>Squares off every ground tile under the build, so no sloped tile leaves a dark pocket in the dirt.</summary>
+    private void SolidifyGround()
     {
-        Main.mouseX = x;
-        Main.mouseY = y;
-        PlayerInput.MouseX = x;
-        PlayerInput.MouseY = y;
-    }
-
-    private void UpdateCursorShot()
-    {
-        KeepPlayerStill();
-        SetMouse(1020, 400);
-        if (phase == 0 && timer >= 75)
+        for (int x = baseX - 16; x <= baseX + 16; x++)
         {
-            phase = 1;
-            RequestSave(ShotFiles[shotIndex]);
-        }
-    }
-
-    private void UpdateTileGridShot()
-    {
-        KeepPlayerStill();
-        Main.MouseShowBuildingGrid = true;
-        Main.SmartCursorWanted_Mouse = false;
-        SetMouse(900, 470);
-        if (phase == 0 && timer >= 130)
-        {
-            phase = 1;
-            RequestSave(ShotFiles[shotIndex]);
-        }
-    }
-
-    private void UpdateParticleShot(bool suppressed)
-    {
-        KeepPlayerStill();
-        SetMouse(1200, 610);
-        if (phase == 0 && timer >= 35)
-        {
-            phase = 1;
-            timer = 0;
-            burstFrames = 0;
-            return;
-        }
-
-        if (phase == 1)
-        {
-            if (burstFrames < 8)
+            for (int y = groundY; y <= groundY + 8; y++)
             {
-                SpawnBurst();
-                burstFrames++;
-                return;
-            }
-
-            phase = 2;
-            timer = 0;
-            return;
-        }
-
-        if (phase == 2 && timer >= 30)
-        {
-            phase = 3;
-            RequestSave(suppressed ? "particles-suppressed.png" : "particles-visible.png");
-        }
-    }
-
-    private void SpawnBurst()
-    {
-        Vector2 center = new((baseX + 7f) * 16f, (groundY - 2.2f) * 16f);
-        for (int i = 0; i < 16; i++)
-        {
-            Vector2 offset = Main.rand.NextVector2Circular(52f, 36f);
-            Vector2 velocity = Main.rand.NextVector2Circular(3.4f, 2.6f);
-            int dustType = i % 3 == 0 ? DustID.Smoke : DustID.Torch;
-            Dust.NewDustPerfect(center + offset, dustType, velocity, 0, Color.White, i % 3 == 0 ? 1.1f : 1.35f);
-        }
-
-        for (int i = 0; i < 5; i++)
-        {
-            Vector2 offset = Main.rand.NextVector2Circular(34f, 26f);
-            Vector2 velocity = new(Main.rand.NextFloat(-2.2f, 2.2f), Main.rand.NextFloat(-3.4f, -0.8f));
-            Gore.NewGore(null, center + offset, velocity, 1, 1f);
-        }
-
-        ParticleOrchestrator.SpawnParticlesDirect(
-            ParticleOrchestraType.TerraBlade,
-            new ParticleOrchestraSettings { PositionInWorld = center + Main.rand.NextVector2Circular(28f, 20f) });
-    }
-
-    private void UpdateFogShot()
-    {
-        KeepPlayerStill();
-        Main.raining = true;
-        Main.maxRaining = 1f;
-        Main.cloudAlpha = 0.35f;
-        Main.GraveyardVisualIntensity = 0.25f;
-        SetMouse(1595, 895);
-        if (phase == 0 && timer >= 110)
-        {
-            phase = 1;
-            RequestSave(ShotFiles[shotIndex]);
-        }
-    }
-
-    private void UpdatePvpShot()
-    {
-        KeepPlayerStill();
-        if (phase == 0 && timer >= 25)
-        {
-            ApplyPvpLock("AlwaysOn");
-            Main.chatMonitor.Clear();
-            Main.LocalPlayer.hostile = false;
-            phase = 1;
-            timer = 0;
-            return;
-        }
-
-        if (phase == 1 && timer >= 12)
-        {
-            Main.playerInventory = true;
-            SetMouse(60, 60);
-            phase = 2;
-            timer = 0;
-            return;
-        }
-
-        if (phase == 2 && timer >= 35)
-        {
-            phase = 3;
-            RequestSave(ShotFiles[shotIndex]);
-        }
-    }
-
-    private void KeepPlayerStill()
-    {
-        Player player = Main.LocalPlayer;
-        player.velocity = Vector2.Zero;
-        player.itemAnimation = Math.Max(player.itemAnimation, 0);
-    }
-
-    private void ApplyAmbientState()
-    {
-        Main.dayTime = true;
-        Main.time = 16200.0;
-        Main.dayRate = 0.0;
-        Main.bloodMoon = false;
-        Main.eclipse = false;
-        Main.pumpkinMoon = false;
-        Main.snowMoon = false;
-        Main.slimeRain = false;
-        Main.invasionType = 0;
-        Main.raining = false;
-        Main.maxRaining = 0f;
-        Main.cloudAlpha = 0f;
-        Main.GraveyardVisualIntensity = 0f;
-        Main.GameZoomTarget = 1.5f;
-        Main.SmartCursorWanted_Mouse = false;
-        if (Main.LocalPlayer != null)
-        {
-            Main.LocalPlayer.statLife = Main.LocalPlayer.statLifeMax;
-            Main.LocalPlayer.statMana = Main.LocalPlayer.statManaMax;
-            Main.LocalPlayer.velocity = Vector2.Zero;
-        }
-    }
-
-    private static void ClearClutter()
-    {
-        InGameNotificationsTracker.Clear();
-        for (int i = 0; i < Main.npc.Length; i++)
-        {
-            if (Main.npc[i].active)
-            {
-                Main.npc[i].active = false;
+                Tile tile = Main.tile[x, y];
+                tile.Slope = SlopeType.Solid;
+                tile.IsHalfBlock = false;
             }
         }
 
-        for (int i = 0; i < Main.item.Length; i++)
+        WorldGen.RangeFrame(baseX - 18, groundY, baseX + 18, groundY + 10);
+    }
+
+    private void BuildUpperStorey()
+    {
+        int left = baseX - 9;
+        int floor = groundY - 8;
+        int top = floor - 6;
+        for (int x = baseX + 4; x <= baseX + 8; x++)
         {
-            if (Main.item[i].active)
+            SetTile(x, floor, TileID.WoodBlock);
+        }
+
+        for (int y = top; y <= floor; y++)
+        {
+            SetTile(left, y, TileID.WoodBlock);
+        }
+
+        // The right-hand wall at baseX + 8 is built up four tiles; the roof ends at baseX + 2, leaving the gap between.
+        for (int y = floor - 4; y <= floor; y++)
+        {
+            SetTile(baseX + 8, y, TileID.WoodBlock);
+        }
+
+        for (int x = left; x <= baseX + 2; x++)
+        {
+            SetTile(x, top, TileID.WoodBlock);
+        }
+
+        // Palm wood walls, finished on the left of the storey and open on the right.
+        for (int x = left + 1; x <= baseX + 7; x++)
+        {
+            for (int y = top + 1; y < floor; y++)
             {
-                Main.item[i].active = false;
+                if (x > baseX + 2 && y < floor - 5)
+                {
+                    continue;
+                }
+
+                Main.tile[x, y].WallType = BuildWall;
             }
         }
 
-        for (int i = 0; i < Main.projectile.Length; i++)
+        for (int x = left + 1; x < baseX + 8; x++)
         {
-            if (Main.projectile[i].active)
+            for (int y = floor + 1; y < groundY; y++)
             {
-                Main.projectile[i].active = false;
+                if (Main.tile[x, y].WallType != 0)
+                {
+                    Main.tile[x, y].WallType = BuildWall;
+                }
             }
         }
 
-        for (int i = 0; i < Main.popupText.Length; i++)
+        WorldGen.RangeFrame(left - 2, top - 2, baseX + 10, groundY + 2);
+        PlaceAt(TileID.Chandeliers, 0, -4, top + 1);
+        PlaceAt(TileID.Torches, 0, -8, floor - 3);
+        PlaceAt(TileID.Torches, 0, 1, floor - 3);
+        PlaceAt(TileID.Bookcases, 0, -7, floor - 1);
+        PlaceAt(TileID.Tables, 1, -3, floor - 1);
+        PlaceAt(TileID.Chairs, 0, -5, floor - 1);
+    }
+
+    /// <summary>Clears everything above ground level and fills or trims each column so the plot is flat at groundY.</summary>
+    private void LevelPlot(int left, int right)
+    {
+        for (int x = left; x <= right; x++)
         {
-            Main.popupText[i].active = false;
+            for (int y = groundY - 45; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                tile.ClearEverything();
+            }
+
+            int surface = SurfaceY(x);
+            for (int y = Math.Min(surface, groundY); y < Math.Max(surface, groundY) + 1; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (y >= groundY)
+                {
+                    tile.HasTile = true;
+                    tile.TileType = y == groundY ? TileID.Grass : TileID.Dirt;
+                }
+            }
         }
+
+        WorldGen.RangeFrame(left - 2, groundY - 46, right + 2, groundY + 4);
+    }
+
+    private void BuildGraveyard()
+    {
+        LevelPlot(baseX - 1, baseX + 25);
+        int placed = 0;
+        for (int offset = 7; offset <= 26 && placed < 6; offset++)
+        {
+            if (WorldGen.PlaceObject(baseX + offset, groundY - 1, TileID.Tombstones, true, placed % 5 + 1))
+            {
+                WorldGen.RangeFrame(baseX + offset - 3, groundY - 4, baseX + offset + 3, groundY + 1);
+                placed++;
+                offset += 2;
+            }
+        }
+
+        if (placed < 4)
+        {
+            Fail($"placed only {placed} tombstones");
+        }
+    }
+
+    /// <summary>
+    /// Levels a flat plot, fells nothing else, and builds a plank house that is still missing part of its roof,
+    /// with a wall, furniture and light, so the tile grid is seen while building.
+    /// </summary>
+    private void BuildHouse()
+    {
+        const int reach = 14;
+        LevelPlot(baseX - reach, baseX + reach);
+
+        int houseLeft = baseX - 9;
+        int houseRight = baseX + 8;
+        int roof = groundY - 8;
+        for (int x = houseLeft; x <= houseRight; x++)
+        {
+            SetTile(x, groundY, TileID.WoodBlock);
+            if (x <= baseX + 3)
+            {
+                SetTile(x, roof, TileID.WoodBlock);
+            }
+        }
+
+        for (int y = roof; y < groundY; y++)
+        {
+            SetTile(houseLeft, y, TileID.WoodBlock);
+            if (y >= groundY - 3 || y <= roof + 1)
+            {
+                continue;
+            }
+
+            SetTile(houseRight, y, TileID.WoodBlock);
+        }
+
+        for (int x = houseLeft + 1; x < houseRight; x++)
+        {
+            for (int y = roof; y < groundY; y++)
+            {
+                if (y == roof && x > baseX + 3)
+                {
+                    continue;
+                }
+
+                Main.tile[x, y].WallType = WallID.Planked;
+            }
+        }
+
+        WorldGen.RangeFrame(houseLeft - 2, roof - 2, houseRight + 2, groundY + 2);
+        PlaceAt(TileID.Tables, 1, -3);
+        PlaceAt(TileID.Chairs, 0, -5);
+        PlaceAt(TileID.Bookcases, 0, -7);
+        PlaceAt(TileID.Containers, 0, 1);
+        PlaceAt(TileID.WorkBenches, 0, 4);
+        PlaceAt(TileID.Torches, 0, -8, groundY - 5);
+        PlaceAt(TileID.Torches, 0, -1, groundY - 5);
+        PlaceAt(TileID.Torches, 0, 6, groundY - 5);
+        PlaceAt(TileID.Chandeliers, 0, -4, roof + 1);
+    }
+
+    private void PlaceAt(int type, int style, int offsetX, int y = int.MinValue)
+    {
+        int placeY = y == int.MinValue ? groundY - 1 : y;
+        bool placed = type == TileID.Torches
+            ? WorldGen.PlaceTile(baseX + offsetX, placeY, type, true, true, -1, style)
+            : WorldGen.PlaceObject(baseX + offsetX, placeY, type, true, style);
+        if (!placed)
+        {
+            Mod.Logger.Warn($"{Prefix} could not place tile {type} at offset {offsetX}");
+        }
+    }
+
+    private static void SetTile(int x, int y, ushort type)
+    {
+        Tile tile = Main.tile[x, y];
+        tile.HasTile = true;
+        tile.TileType = type;
+        tile.TileFrameX = 0;
+        tile.TileFrameY = 0;
+    }
+
+    private static int SurfaceY(int x)
+    {
+        for (int y = Main.spawnTileY - 80; y < Main.spawnTileY + 80; y++)
+        {
+            Tile tile = Main.tile[x, y];
+            if (tile.HasTile && Main.tileSolid[tile.TileType] && tile.TileType != TileID.Trees)
+            {
+                return y;
+            }
+        }
+
+        return Main.spawnTileY;
+    }
+
+    /// <summary>Picks three well separated stretches of flat, wooded grassland near spawn: two natural ones and one for the house.</summary>
+    private bool FindSites()
+    {
+        const int reach = 26;
+        const int core = 14;
+        const int separation = 90;
+        int left = Math.Max(200, Main.spawnTileX - 1400);
+        int right = Math.Min(Main.maxTilesX - 200, Main.spawnTileX + 1400);
+        int[] surface = new int[right - left + 1];
+        for (int x = left; x <= right; x++)
+        {
+            surface[x - left] = GrassSurface(x);
+        }
+
+        int[] scores = new int[surface.Length];
+        for (int x = left + reach; x <= right - reach; x++)
+        {
+            scores[x - left] = int.MinValue;
+            int trees = 0;
+            int coreLow = int.MaxValue, coreHigh = 0, low = int.MaxValue, high = 0;
+            bool grass = true;
+            for (int dx = -reach; dx <= reach && grass; dx++)
+            {
+                int y = surface[x + dx - left];
+                grass = y > 0;
+                low = Math.Min(low, y);
+                high = Math.Max(high, y);
+                if (Math.Abs(dx) <= core)
+                {
+                    coreLow = Math.Min(coreLow, y);
+                    coreHigh = Math.Max(coreHigh, y);
+                }
+
+                if (grass && Main.tile[x + dx, y - 1].HasTile && Main.tile[x + dx, y - 1].TileType == TileID.Trees)
+                {
+                    trees++;
+                }
+            }
+
+            if (grass)
+            {
+                scores[x - left] = trees * 2 - (coreHigh - coreLow) * 6 - (high - low);
+            }
+        }
+
+        int[] picked = new int[3];
+        for (int site = 0; site < 2; site++)
+        {
+            int best = int.MinValue;
+            int bestX = -1;
+            for (int x = left + reach; x <= right - reach; x++)
+            {
+                if (scores[x - left] <= best || picked.Take(site).Any(other => Math.Abs(other - x) < separation))
+                {
+                    continue;
+                }
+
+                best = scores[x - left];
+                bestX = x;
+            }
+
+            if (bestX < 0)
+            {
+                return false;
+            }
+
+            picked[site] = bestX;
+        }
+
+        // The house plot wants an open, flat core, so count tree tiles in the whole core rectangle.
+        int bestHouse = int.MinValue;
+        int houseX = -1;
+        for (int x = left + reach; x <= right - reach; x++)
+        {
+            if (scores[x - left] == int.MinValue || picked.Take(2).Any(other => Math.Abs(other - x) < separation))
+            {
+                continue;
+            }
+
+            int inCore = 0;
+            int outer = 0;
+            int low = int.MaxValue, high = 0;
+            for (int dx = -reach; dx <= reach; dx++)
+            {
+                int y = surface[x + dx - left];
+                if (Math.Abs(dx) <= core)
+                {
+                    low = Math.Min(low, y);
+                    high = Math.Max(high, y);
+                    for (int t = y - 40; t < y; t++)
+                    {
+                        if (Main.tile[x + dx, t].HasTile && Main.tile[x + dx, t].TileType == TileID.Trees)
+                        {
+                            inCore++;
+                        }
+                    }
+                }
+                else if (Main.tile[x + dx, y - 1].HasTile && Main.tile[x + dx, y - 1].TileType == TileID.Trees)
+                {
+                    outer++;
+                }
+            }
+
+            int score = outer * 2 - inCore * 3 - (high - low) * 8;
+            if (score > bestHouse)
+            {
+                bestHouse = score;
+                houseX = x;
+            }
+        }
+
+        if (houseX < 0)
+        {
+            return false;
+        }
+
+        picked[2] = houseX;
+        for (int i = 0; i < 3; i++)
+        {
+            sites[i] = new Point(picked[i], surface[picked[i] - left]);
+        }
+
+        // The house plot is levelled to its median ground height.
+        int[] heights = Enumerable.Range(-core, core * 2 + 1).Select(dx => surface[houseX + dx - left]).OrderBy(y => y).ToArray();
+        sites[2] = new Point(houseX, heights[heights.Length / 2]);
+        return true;
+    }
+
+    /// <summary>The y of open-air grass in a column, or 0 when the surface there is anything else.</summary>
+    private static int GrassSurface(int x)
+    {
+        for (int y = Main.spawnTileY - 60; y < Main.spawnTileY + 60; y++)
+        {
+            Tile tile = Main.tile[x, y];
+            if (tile.LiquidAmount > 0 || tile.WallType != WallID.None)
+            {
+                return 0;
+            }
+
+            if (tile.HasTile && Main.tileSolid[tile.TileType])
+            {
+                return tile.TileType == TileID.Grass ? y : 0;
+            }
+        }
+
+        return 0;
     }
 
     private void RequestSave(string file)
@@ -612,6 +1121,12 @@ public class CaptureSystem : ModSystem
         timer = 0;
         if (savedCount >= ShotFiles.Length)
         {
+            if (timedOut)
+            {
+                Fail("a shot never finished, see UNCLEAR lines");
+                return;
+            }
+
             done = true;
             Mod.Logger.Info($"{Prefix} DONE");
             Main.instance.Exit();
@@ -636,223 +1151,6 @@ public class CaptureSystem : ModSystem
         Mod.Logger.Error($"{Prefix} FAIL {message}");
         done = true;
         Main.instance.Exit();
-    }
-
-    private void ClearPlayer(Player player)
-    {
-        for (int i = 0; i < player.inventory.Length; i++)
-        {
-            player.inventory[i].SetDefaults(ItemID.None);
-        }
-
-        for (int i = 0; i < player.armor.Length; i++)
-        {
-            player.armor[i].SetDefaults(ItemID.None);
-        }
-
-        for (int i = 0; i < player.dye.Length; i++)
-        {
-            player.dye[i].SetDefaults(ItemID.None);
-        }
-
-        for (int i = 0; i < player.miscEquips.Length; i++)
-        {
-            player.miscEquips[i].SetDefaults(ItemID.None);
-            player.miscDyes[i].SetDefaults(ItemID.None);
-        }
-
-        player.selectedItem = 0;
-        player.itemAnimation = 0;
-        player.itemTime = 0;
-        player.velocity = Vector2.Zero;
-    }
-
-    private void StageWorld(Player player)
-    {
-        baseX = Main.spawnTileX;
-        groundY = FindGroundY(baseX);
-        BuildClearing();
-        BuildHouse();
-        BuildCamp();
-        BuildGraveyard();
-        player.position = new Vector2(baseX * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
-        Lighting.Clear();
-        Mod.Logger.Info($"{Prefix} staged world baseX={baseX} groundY={groundY}");
-    }
-
-    private int FindGroundY(int x)
-    {
-        int start = Math.Clamp(Main.spawnTileY - 8, 40, Main.maxTilesY - 80);
-        for (int y = start; y < Main.maxTilesY - 40; y++)
-        {
-            Tile tile = Main.tile[x, y];
-            if (!tile.HasTile)
-            {
-                continue;
-            }
-
-            if (tile.TileType == TileID.Grass
-                || tile.TileType == TileID.Dirt
-                || tile.TileType == TileID.Stone
-                || tile.TileType == TileID.Sand
-                || tile.TileType == TileID.SnowBlock)
-            {
-                return y;
-            }
-        }
-
-        return Math.Clamp(Main.spawnTileY, 60, Main.maxTilesY - 60);
-    }
-
-    private void BuildClearing()
-    {
-        int left = baseX - 22;
-        int right = baseX + 25;
-        int top = Math.Max(5, groundY - 34);
-        int bottom = Math.Min(Main.maxTilesY - 10, groundY + 16);
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = top; y <= bottom; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                tile.HasTile = false;
-                tile.WallType = WallID.None;
-                tile.LiquidAmount = 0;
-                tile.HasActuator = false;
-                tile.IsActuated = false;
-                tile.RedWire = false;
-                tile.GreenWire = false;
-                tile.BlueWire = false;
-                tile.YellowWire = false;
-                tile.TileFrameX = 0;
-                tile.TileFrameY = 0;
-            }
-        }
-
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = groundY; y <= bottom; y++)
-            {
-                int type = TileID.Dirt;
-                if (y == groundY)
-                {
-                    type = TileID.Grass;
-                }
-                else if (y > groundY + 5)
-                {
-                    type = TileID.Stone;
-                }
-
-                SetTile(x, y, (ushort)type);
-            }
-        }
-    }
-
-    private void BuildHouse()
-    {
-        int left = baseX - 18;
-        int right = baseX - 7;
-        int floor = groundY - 1;
-        int top = groundY - 8;
-        for (int x = left; x <= right; x++)
-        {
-            SetTile(x, top, TileID.WoodBlock);
-            SetTile(x, floor, TileID.WoodBlock);
-        }
-
-        for (int y = top; y <= floor; y++)
-        {
-            SetTile(left, y, TileID.WoodBlock);
-            SetTile(right, y, TileID.WoodBlock);
-        }
-
-        for (int x = left + 1; x < right; x++)
-        {
-            for (int y = top + 1; y < floor; y++)
-            {
-                SetWall(x, y, WallID.Wood);
-            }
-        }
-
-        // Doorway on the east wall so the player can walk out towards the camp.
-        for (int y = floor - 2; y <= floor - 1; y++)
-        {
-            Tile door = Main.tile[right, y];
-            door.HasTile = false;
-            door.WallType = WallID.Wood;
-        }
-
-        WorldGen.PlaceObject(left + 4, groundY - 1, TileID.Tables, true, 0);
-        WorldGen.PlaceObject(left + 3, groundY - 1, TileID.Chairs, true, 0);
-        WorldGen.PlaceObject(left + 1, groundY - 1, TileID.Containers, true, 0);
-        WorldGen.PlaceTile(left + 7, groundY - 4, TileID.Torches, true);
-        WorldGen.PlaceTile(right - 2, groundY - 4, TileID.Torches, true);
-        FrameArea(left - 2, top - 2, right + 2, groundY + 2);
-    }
-
-    private void BuildCamp()
-    {
-        WorldGen.PlaceObject(baseX + 5, groundY - 1, TileID.Campfire, true, 0);
-        WorldGen.PlaceTile(baseX + 1, groundY - 1, TileID.WoodBlock, true);
-        WorldGen.PlaceTile(baseX + 1, groundY - 2, TileID.WoodBlock, true);
-        WorldGen.PlaceTile(baseX + 1, groundY - 3, TileID.Torches, true);
-        WorldGen.PlaceTile(baseX + 10, groundY - 1, TileID.WoodBlock, true);
-        WorldGen.PlaceTile(baseX + 10, groundY - 2, TileID.WoodBlock, true);
-        WorldGen.PlaceTile(baseX + 10, groundY - 3, TileID.Torches, true);
-        WorldGen.PlaceObject(baseX - 2, groundY - 1, TileID.WorkBenches, true, 0);
-        WorldGen.PlaceObject(baseX + 14, groundY - 1, TileID.Containers, true, 1);
-        WorldGen.PlaceObject(baseX + 15, groundY - 1, TileID.Chairs, true, 0);
-        FrameArea(baseX - 6, groundY - 10, baseX + 18, groundY + 2);
-    }
-
-    private void BuildGraveyard()
-    {
-        for (int i = 0; i < 7; i++)
-        {
-            int x = baseX + 16 + i * 2;
-            if (x > baseX + 24)
-            {
-                break;
-            }
-
-            WorldGen.PlaceObject(x, groundY - 1, TileID.Tombstones, true, i % 5 + 1);
-        }
-
-        FrameArea(baseX + 15, groundY - 4, baseX + 25, groundY + 1);
-    }
-
-    private static void SetTile(int x, int y, ushort type)
-    {
-        Tile tile = Main.tile[x, y];
-        tile.HasTile = true;
-        tile.TileType = type;
-        tile.TileFrameX = 0;
-        tile.TileFrameY = 0;
-        tile.HasActuator = false;
-        tile.IsActuated = false;
-        tile.LiquidAmount = 0;
-    }
-
-    private static void SetWall(int x, int y, ushort type)
-    {
-        Tile tile = Main.tile[x, y];
-        tile.WallType = type;
-        tile.WallFrameX = 0;
-        tile.WallFrameY = 0;
-    }
-
-    private static void FrameArea(int left, int top, int right, int bottom)
-    {
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = top; y <= bottom; y++)
-            {
-                if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY)
-                {
-                    WorldGen.SquareTileFrame(x, y, resetFrame: true);
-                }
-            }
-        }
     }
 
     private static Type FindModType(string fullName)
@@ -881,15 +1179,17 @@ public class CaptureSystem : ModSystem
         return getInstance?.MakeGenericMethod(type).Invoke(null, null);
     }
 
-    private static void SetConfig(string typeName, string propertyName, object value)
+    private void SetConfig(string typeName, string propertyName, object value)
     {
         object config = GetConfig(typeName);
-        if (config == null)
+        PropertyInfo property = config?.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance);
+        if (property == null)
         {
+            Fail($"config {typeName}.{propertyName} was not found");
             return;
         }
 
-        config.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance)?.SetValue(config, value);
+        property.SetValue(config, value);
     }
 
     private static object EnumValue(string enumTypeName, string member)
@@ -898,13 +1198,14 @@ public class CaptureSystem : ModSystem
         return type == null ? member : Enum.Parse(type, member);
     }
 
-    private static void ApplyPvpLock(string mode)
+    private void ApplyPvpLock(string mode)
     {
         Type commandType = FindModType("TerrariaQoL.Common.PvpLockCommand");
         Type modeType = FindModType("TerrariaQoL.Common.PvpLockMode");
         MethodInfo apply = commandType?.GetMethod("Apply", BindingFlags.Public | BindingFlags.Static);
         if (apply == null || modeType == null)
         {
+            Fail("the PvP lock command was not found");
             return;
         }
 

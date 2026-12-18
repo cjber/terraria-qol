@@ -4,7 +4,9 @@ namespace TerrariaQoL.Common;
 public static class GridOpacity
 {
     public const int MinPercent = 0;
-    public const int MaxPercent = 100;
+    public const int VanillaPercent = 100;
+    /// <summary>Above 100 the grid is drawn brighter than vanilla, which is faint on sky and bright walls.</summary>
+    public const int MaxPercent = 300;
     public const int DefaultPercent = 50;
     public const int DefaultMovementFadePercent = 100;
     public const bool DefaultHideDuringBosses = false;
@@ -14,7 +16,10 @@ public static class GridOpacity
     public static int ClampPercent(int percent)
         => percent < MinPercent ? MinPercent : percent > MaxPercent ? MaxPercent : percent;
 
-    /// <summary>Scales the vanilla grid alpha by a percentage; 100 keeps the vanilla look and 0 hides the grid.</summary>
+    public static int ClampFadePercent(int percent)
+        => percent < MinPercent ? MinPercent : percent > VanillaPercent ? VanillaPercent : percent;
+
+    /// <summary>Scales the vanilla grid alpha by a percentage; 100 keeps the vanilla look, 0 hides the grid and more than 100 brightens it.</summary>
     public static float Scale(float vanillaAlpha, int percent)
     {
         int clamped = ClampPercent(percent);
@@ -28,7 +33,7 @@ public static class GridOpacity
     public static int EffectivePercent(int configured, bool hidden, bool peek, bool bossAlive, bool hideDuringBosses)
     {
         if (peek)
-            return MaxPercent;
+            return ClampPercent(configured) < VanillaPercent ? VanillaPercent : ClampPercent(configured);
         if (hidden)
             return MinPercent;
         if (hideDuringBosses && bossAlive)
@@ -38,7 +43,7 @@ public static class GridOpacity
 
     /// <summary>Picks the grid opacity, or vanilla 100 when the feature is switched off.</summary>
     public static int EffectivePercent(bool enabled, int configured, bool hidden, bool peek, bool bossAlive, bool hideDuringBosses)
-        => enabled ? EffectivePercent(configured, hidden, peek, bossAlive, hideDuringBosses) : MaxPercent;
+        => enabled ? EffectivePercent(configured, hidden, peek, bossAlive, hideDuringBosses) : VanillaPercent;
 
     /// <summary>
     /// Raises the movement-faded target alpha toward the vanilla peak. At 100 the fade is unchanged;
@@ -46,7 +51,7 @@ public static class GridOpacity
     /// </summary>
     public static float MovementFadeTarget(float vanillaTarget, int fadePercent)
     {
-        int clamped = ClampPercent(fadePercent);
+        int clamped = ClampFadePercent(fadePercent);
         return vanillaTarget + (VanillaPeakAlpha - vanillaTarget) * (1f - clamped / 100f);
     }
 

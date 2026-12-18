@@ -6,9 +6,7 @@ Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that collects si
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
 
-![The default translucent cursor with the held Gold Broadsword icon in a forest camp](docs/screenshots/cursor.png)
-
-The default Translucent cursor with the held Gold Broadsword icon beside it in a forest camp.
+![A brighter tile grid shows exactly where each block will go.](docs/screenshots/lead-build.png)
 
 ## Install
 
@@ -32,7 +30,7 @@ To build inside tModLoader instead, copy the `TerrariaQoL` folder into `ModSourc
 3. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, dust, particles and gore are suppressed, fog is removed and the Resource Packs search is on.
 4. For a server PvP lock, open **Settings > Mod Configuration > Terraria Quality of Life > PvP Lock** or use the `/pvp` command.
 
-All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
+All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
 
 ## Cursor and held item
 
@@ -40,15 +38,19 @@ The Cursor section sets how opaque the mouse cursor is: Opaque is the vanilla cu
 
 Show held item draws the selected hotbar item icon next to the cursor in a world; Held item size sets it from 50% to 150% and Held item opacity from 20% to 100%. The icon hides in menus and while other UI is open. `]` cycles through the four opacity modes and prints the new value in chat. Turn Enable cursor options off to leave the cursor and held item icon completely vanilla.
 
+![The cursor set to Near-transparent fades to 25%, so the scene shows through it, with the held Gold Broadsword icon beside it.](docs/screenshots/cursor.png)
+
+![The same view with the cursor set to Opaque: the vanilla cursor hides what is under it.](docs/screenshots/cursor-opaque.png)
+
 ## Tile grid
 
-Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 100% in steps of 5, with 50% as the default; 100% matches vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
+Turn the vanilla tile grid on in Settings > Interface > Tile Grid, then use the Tile grid section. Grid opacity sets how visible it is from 0% to 300% in steps of 5, with 50% as the default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla option on. Fade while moving controls how strongly the grid fades while you walk, from 100% (the vanilla fade) down to 0% (keep your chosen opacity while moving).
 
-Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
+Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid and tells you in chat; holding `\` shows it at 100% or your configured opacity if higher, even while hidden. Both keys can be rebound. Turn Enable tile grid options off to leave the grid vanilla.
 
-![The tile grid at the default 50% opacity while placing wood blocks in the camp](docs/screenshots/tile-grid.png)
+![The tile grid at the default 50% around the tile the player is about to build on.](docs/screenshots/tile-grid.png)
 
-The tile grid at the default 50% opacity while placing wood blocks in the camp.
+![The same tile with the grid at 100%, the vanilla strength.](docs/screenshots/tile-grid-full.png)
 
 ## Particle effects
 
@@ -56,13 +58,9 @@ The Particle effects section suppresses Terraria dust, Particle Orchestrator eff
 
 The mod hooks the game's dust, gore and particle calls on the client while suppression is active, clears active effects and still runs the vanilla dust update so its counters reset. Turn Suppress effects off to restore vanilla effects immediately.
 
-![With suppression off, a burst of dust, gore and sparkles renders around the camp](docs/screenshots/particles-visible.png)
+![Killing zombies with particle suppression off fills the air with dust and gore.](docs/screenshots/particles-visible.png)
 
-With suppression off, a burst of dust, gore and sparks renders normally.
-
-![With suppression on, the same burst leaves no dust, gore or particles](docs/screenshots/particles-suppressed.png)
-
-With suppression on, the same burst leaves no dust, gore or particles.
+![The same kills with Suppress effects on leave a clean screen.](docs/screenshots/particles-suppressed.png)
 
 ## Fog
 
@@ -70,9 +68,9 @@ The Fog section removes the surface fog overlay: the rain mist and the graveyard
 
 Only the fog overlay is affected. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
-![Rain over the graveyard edge of the camp with rain mist and graveyard fog removed](docs/screenshots/fog.png)
+![A graveyard with Remove fog on, so the view stays clear.](docs/screenshots/fog.png)
 
-Rain over the graveyard edge of the camp with both fog layers removed.
+![The same graveyard with the vanilla fog, for comparison.](docs/screenshots/fog-vanilla.png)
 
 ## Resource Packs search
 
@@ -80,9 +78,7 @@ The Resource pack search section adds a text field above the Available Packs and
 
 Several words must all match, in any field. Use `name:`, `author:`, `desc:` or `file:` to search one field, put a phrase in quotes such as `"forest lighting"`, and start a word with `-` to exclude it. Accents are ignored by default so `cafe` finds `Café` and `strasse` finds `Straße`. Remember last search keeps your query while the game runs; Ignore accents, Search available packs and Search enabled packs control the matching. Enabling, disabling, reordering and going back still apply to every pack, including packs hidden by the filter. Turn Enable pack search off to remove the field and leave the screen as vanilla.
 
-![The Resource Packs screen filtered by the word forest, with one pack in each list](docs/screenshots/resource-packs.png)
-
-Typing `forest` filters both lists and shows the number of matches out of the total, with the clear button at the right of the field.
+![Typing forest filters both pack lists and shows the match counts.](docs/screenshots/resource-packs.png)
 
 ## PvP lock
 
@@ -90,9 +86,7 @@ The PvP Lock settings page is server-side. Set PvP Lock to Unlocked (the default
 
 On a dedicated server or in multiplayer, the host or the server console can change the lock without restarting: `/pvp` or `/pvp status` shows the current lock, `/pvp on` locks PvP on, `/pvp off` locks it off, `/pvp unlocked` lets players choose, and `/pvp help` shows the usage. Only the host or server console may change it. Changing the lock applies to every player on the same tick. On a dedicated server you can also edit `tModLoader/ModConfigs/TerrariaQoL_PvpLockConfig.json` and restart.
 
-![The chat notice that PvP is locked on while the inventory is open](docs/screenshots/pvp-lock.png)
-
-The chat notice when the player tries to toggle PvP while the server holds it locked on.
+![With PvP locked on, a notice in chat tells the player the server keeps PvP on.](docs/screenshots/pvp-lock.png)
 
 ## Compatibility
 

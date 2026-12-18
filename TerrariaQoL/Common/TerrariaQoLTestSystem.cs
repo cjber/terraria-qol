@@ -289,7 +289,7 @@ public class TerrariaQoLTestSystem : ModSystem
         Check("preset opacity rule works", CursorOpacityRules.AlphaPercent(CursorOpacity.Translucent, 40) == 60);
         Check("custom opacity rule works", CursorOpacityRules.AlphaPercent(CursorOpacity.Custom, 40) == 40);
         Check("UI keeps the cursor opaque", CursorOpacityRules.EffectivePercent(CursorOpacity.NearTransparent, 40, true, true) == 100);
-        Check("held item alpha rule works", CursorOpacityRules.HeldItemAlpha(50) == 128);
+        Check("held item opacity rule works", CursorOpacityRules.ClampHeldItemPercent(1) == 20);
     }
 
     private void CheckGridRules(Action<string, bool> Check)
