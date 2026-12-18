@@ -566,7 +566,7 @@ public class CaptureSystem : ModSystem
         {
             FlagMapShot => 38500.0,
             // Late in the day, so the sun sits on the horizon and the sky turns to sunset.
-            FlagLeadShot => 50800.0,
+            FlagLeadShot => 46800.0,
             FlagColoursShot => 41500.0,
             CompassShot => 10000.0,
             _ => 16200.0,
@@ -751,14 +751,13 @@ public class CaptureSystem : ModSystem
         }
 
         // A grassy rise with a flag of each colour on its flank, crest and far side, lit by the setting sun.
-        RaiseHill(baseX + 8, baseX + 30, 11);
-        PlantFlag(7, 0);
-        PlantFlag(13, 1);
-        PlantFlag(19, 2);
-        PlantFlag(26, 3);
+        RaiseHill(baseX + 9, baseX + 37, 7);
+        PlantFlag(8, 0);
+        PlantFlag(15, 1);
+        PlantFlag(23, 2);
+        PlantFlag(31, 3);
         PlaceTorchAt(4);
-        SetCompassTrack(player, -1);
-        Frame(player, 3.4f, 0f, 2, absoluteFocusX: (baseX + 15) * 16f, groundLine: 0.8f);
+        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.8f);
     }
 
     /// <summary>Lifts the ground between two columns into a smooth hill of the given height, stepped a tile at a time.</summary>
