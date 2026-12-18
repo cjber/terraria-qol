@@ -221,7 +221,7 @@ Messages: {
 	Colour2: green flags
 	Colour3: gold flags
 	FlagOnMap: Surveyor's Flag ({0})
-	CompassFeet: {0} ft
+	CompassFeet: "{0} ft"
 	CompassHere: Here
 	OpacityChanged: Cursor opacity set to {0} ({1}%)
 	GridHidden: Tile grid hidden
@@ -264,8 +264,4 @@ Items: {
 	}
 }
 
-Tiles: {
-	SurveyorFlagTile: {
-		MapEntry: Surveyor's Flag
-	}
-}
+Tiles.SurveyorFlagTile.MapEntry: Surveyor's Flag
