@@ -566,7 +566,7 @@ public class CaptureSystem : ModSystem
         {
             FlagMapShot => 38500.0,
             // Late in the day, so the sun sits on the horizon and the sky turns to sunset.
-            FlagLeadShot => 46800.0,
+            FlagLeadShot => 45800.0,
             FlagColoursShot => 41500.0,
             CompassShot => 10000.0,
             _ => 16200.0,
@@ -751,13 +751,13 @@ public class CaptureSystem : ModSystem
         }
 
         // A grassy rise with a flag of each colour on its flank, crest and far side, lit by the setting sun.
-        RaiseHill(baseX + 9, baseX + 37, 7);
+        RaiseHill(baseX + 9, baseX + 37, 5);
         PlantFlag(8, 0);
         PlantFlag(15, 1);
         PlantFlag(23, 2);
         PlantFlag(31, 3);
         PlaceTorchAt(4);
-        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.8f);
+        Frame(player, 3f, 0f, 2, absoluteFocusX: (baseX + 17) * 16f, groundLine: 0.76f);
     }
 
     /// <summary>Lifts the ground between two columns into a smooth hill of the given height, stepped a tile at a time.</summary>
@@ -768,6 +768,11 @@ public class CaptureSystem : ModSystem
             double t = (x - left) / (double)(right - left);
             int lift = (int)Math.Round(height * (1 - Math.Cos(2 * Math.PI * t)) / 2);
             int surface = SurfaceY(x);
+            for (int y = surface; y <= groundY + 2; y++)
+            {
+                SetTile(x, y, TileID.Dirt);
+            }
+
             for (int up = 1; up <= lift; up++)
             {
                 SetTile(x, surface - up, up == lift ? TileID.Grass : TileID.Dirt);
