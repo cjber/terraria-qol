@@ -1369,7 +1369,7 @@ public class CaptureSystem : ModSystem
         MethodInfo apply = commandType?.GetMethod("Apply", BindingFlags.Public | BindingFlags.Static);
         if (apply == null || modeType == null)
         {
-            Fail("the PvP lock command was not found");
+            Fail($"the PvP lock command was not found (command {commandType != null}, mode {modeType != null}, apply {apply != null})");
             return;
         }
 
