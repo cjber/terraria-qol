@@ -61,6 +61,7 @@ public class CaptureSystem : ModSystem
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     private const float GroundLine = 0.86f;
+    private const int LeadWall = WallID.PalmWood;
     private bool leadBuilt;
     private const int ShotTimeout = 1200;
 
@@ -722,11 +723,11 @@ public class CaptureSystem : ModSystem
         }
 
         int floor = groundY - 8;
-        Frame(player, 3f, 0f, 6, absoluteFocusX: (baseX + 3) * 16f, groundLine: 0.83f);
+        Frame(player, 2.4f, 0f, 6, absoluteFocusX: (baseX + 3) * 16f, groundLine: 0.83f);
         player.position.Y = floor * 16f - player.height;
         player.direction = 1;
         player.fallStart = player.fallStart2 = floor;
-        Vector2 target = new((baseX + 8) * 16f + 8f, (floor - 5) * 16f + 8f);
+        Vector2 target = new((baseX + 5) * 16f + 8f, (floor - 6) * 16f + 8f);
         mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
     }
 
@@ -782,7 +783,7 @@ public class CaptureSystem : ModSystem
                     continue;
                 }
 
-                Main.tile[x, y].WallType = WallID.Wood;
+                Main.tile[x, y].WallType = LeadWall;
             }
         }
 
@@ -792,20 +793,7 @@ public class CaptureSystem : ModSystem
             {
                 if (Main.tile[x, y].WallType != 0)
                 {
-                    Main.tile[x, y].WallType = WallID.Wood;
-                }
-            }
-        }
-
-        // A yellow wash over the planks.
-        for (int x = left + 1; x <= baseX + 7; x++)
-        {
-            for (int y = top + 1; y < groundY; y++)
-            {
-                Tile wall = Main.tile[x, y];
-                if (wall.WallType == WallID.Wood)
-                {
-                    wall.WallColor = PaintID.YellowPaint;
+                    Main.tile[x, y].WallType = LeadWall;
                 }
             }
         }
