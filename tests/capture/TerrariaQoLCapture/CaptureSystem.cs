@@ -370,7 +370,7 @@ public class CaptureSystem : ModSystem
         SetConfig(config, "CursorEnabled", true);
         SetConfig(config, "CursorOpacityMode", EnumValue("TerrariaQoL.Common.CursorOpacity", index == CursorOpaqueShot ? "Opaque" : "NearTransparent"));
         SetConfig(config, "CursorCustomOpacityPercent", 40);
-        SetConfig(config, "CursorShowHeldItem", true);
+        SetConfig(config, "CursorShowHeldItem", index is not (LeadBuildShot or LeadDuskShot));
         SetConfig(config, "CursorKeepOpaqueInUi", true);
         SetConfig(config, "CursorHeldItemScale", 1f);
         SetConfig(config, "CursorHeldItemOpacityPercent", 100);
@@ -726,7 +726,7 @@ public class CaptureSystem : ModSystem
         player.position.Y = floor * 16f - player.height;
         player.direction = 1;
         player.fallStart = player.fallStart2 = floor;
-        Vector2 target = new((baseX + 8) * 16f + 8f, (floor - 4) * 16f + 8f);
+        Vector2 target = new((baseX + 5) * 16f + 8f, (floor - 6) * 16f + 8f);
         mouseTarget = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) + (target - cameraFocus) * zoom;
     }
 
@@ -762,14 +762,14 @@ public class CaptureSystem : ModSystem
         }
 
         // The right-hand wall is built up to four tiles, the roof stops two tiles short of it.
-        for (int y = floor - 3; y <= floor; y++)
+        for (int y = floor - 4; y <= floor; y++)
         {
             SetTile(baseX + 8, y, TileID.WoodBlock);
         }
 
-        for (int x = left; x <= baseX + 2; x++)
+        for (int x = left; x <= baseX + 4; x++)
         {
-            SetTile(x, top, TileID.RedBrick);
+            SetTile(x, top, TileID.WoodBlock);
         }
 
         // Warm planked walls, finished on the left of the storey and open on the right.
@@ -777,7 +777,7 @@ public class CaptureSystem : ModSystem
         {
             for (int y = top + 1; y < floor; y++)
             {
-                if (x > baseX + 2 && y < floor - 3)
+                if (x > baseX + 2 && y < floor - 5)
                 {
                     continue;
                 }
@@ -797,15 +797,15 @@ public class CaptureSystem : ModSystem
             }
         }
 
-        // Painted trim: one colour per block.
-        for (int x = left; x <= baseX + 8; x++)
+        // A white wash over the planks, so the walls read bright.
+        for (int x = left + 1; x <= baseX + 7; x++)
         {
-            for (int y = top; y <= groundY; y++)
+            for (int y = top + 1; y < groundY; y++)
             {
-                Tile tile = Main.tile[x, y];
-                if (tile.HasTile && tile.TileType is TileID.WoodBlock or TileID.RedBrick)
+                Tile wall = Main.tile[x, y];
+                if (wall.WallType == WallID.Wood)
                 {
-                    tile.TileColor = (byte)(1 + (x * 3 + y) % 9);
+                    wall.WallColor = PaintID.WhitePaint;
                 }
             }
         }
