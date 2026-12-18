@@ -408,6 +408,13 @@ Check("unlock verb is not accepted", Parse("unlock") is { Kind: PvpCommandKind.I
 CheckInt("colour cycle red to blue", SurveyorRules.NextColour(0), 1);
 CheckInt("colour cycle gold back to red", SurveyorRules.NextColour(3), 0);
 CheckInt("colour cycle repairs an out of range value", SurveyorRules.NextColour(9), 0);
+CheckInt("one map colour per flag colour", SurveyorRules.MapColours.Length, SurveyorRules.ColourCount);
+CheckInt("first frame column is red", SurveyorRules.ColourOfFrame(0), 0);
+CheckInt("blue frame column picks the blue map entry", SurveyorRules.ColourOfFrame(18), 1);
+CheckInt("gold frame column picks the gold map entry", SurveyorRules.ColourOfFrame(54), 3);
+CheckInt("frame past the last colour stays gold", SurveyorRules.ColourOfFrame(180), 3);
+Check("blue map entry is blue", SurveyorRules.MapColours[1].B > SurveyorRules.MapColours[1].R);
+Check("map colours are all different", SurveyorRules.MapColours.Distinct().Count() == SurveyorRules.ColourCount);
 CheckInt("compass cycle all to red", SurveyorRules.NextTrack(SurveyorRules.TrackAll), 0);
 CheckInt("compass cycle gold back to all", SurveyorRules.NextTrack(3), SurveyorRules.TrackAll);
 CheckInt("compass cycle blue to green", SurveyorRules.NextTrack(1), 2);

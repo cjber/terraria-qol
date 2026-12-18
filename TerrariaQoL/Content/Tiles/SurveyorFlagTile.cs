@@ -16,12 +16,11 @@ namespace TerrariaQoL.Content.Tiles;
 /// <summary>A pole and pennant three tiles tall. The frame column is the colour; right-click cycles it.</summary>
 public class SurveyorFlagTile : ModTile
 {
-    private const int CellWidth = 18;
     private const int FlagHeight = 3;
 
     public static int ColourOf(Tile tile)
     {
-        return System.Math.Clamp(tile.TileFrameX / CellWidth, 0, SurveyorRules.ColourCount - 1);
+        return SurveyorRules.ColourOfFrame(tile.TileFrameX);
     }
 
     public override void SetStaticDefaults()
@@ -38,7 +37,11 @@ public class SurveyorFlagTile : ModTile
         TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance<SurveyorFlagEntity>().Generic_HookPostPlaceMyPlayer;
         TileObjectData.addTile(Type);
 
-        AddMapEntry(new Color(190, 60, 50), CreateMapEntryName());
+        foreach (var (r, g, b) in SurveyorRules.MapColours)
+        {
+            AddMapEntry(new Color(r, g, b), CreateMapEntryName());
+        }
+
         RegisterItemDrop(ModContent.ItemType<SurveyorFlag>());
         DustType = DustID.WoodFurniture;
         HitSound = SoundID.Dig;
@@ -47,6 +50,11 @@ public class SurveyorFlagTile : ModTile
     public override void KillMultiTile(int i, int j, int frameX, int frameY)
     {
         ModContent.GetInstance<SurveyorFlagEntity>().Kill(i, j);
+    }
+
+    public override ushort GetMapOption(int i, int j)
+    {
+        return (ushort)ColourOf(Main.tile[i, j]);
     }
 
     public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
@@ -66,7 +74,7 @@ public class SurveyorFlagTile : ModTile
     {
         Tile tile = Main.tile[i, j];
         int top = j - tile.TileFrameY / 18;
-        short frameX = (short)(SurveyorRules.NextColour(ColourOf(tile)) * CellWidth);
+        short frameX = (short)(SurveyorRules.NextColour(ColourOf(tile)) * SurveyorRules.CellWidth);
         for (int y = 0; y < FlagHeight; y++)
         {
             Main.tile[i, top + y].TileFrameX = frameX;

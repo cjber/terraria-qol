@@ -1,5 +1,5 @@
 author = cjber
-version = 1.0.0
+version = 1.1.0
 displayName = Terraria Quality of Life
 homepage = https://github.com/cjber/terraria-qol
 side = Both

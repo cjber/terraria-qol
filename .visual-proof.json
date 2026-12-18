@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "6446cd7bbe1445e5c5aa25b6c79bf09c4ece6e7d5fa9901166b2b81e97aa3463",
+  "input_digest": "a6eedd94e54cd16e692d80cab34a20e334be8bfa8e19319422250dab0515ef88",
   "digest_scheme": 3,
-  "source_commit": "486b72398b41294ca8e04b93c906d050daa06e74",
+  "source_commit": "546759417ac2fccbf63cecc83b96d69356b4817a",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T21:41:47Z"
+    "finished_at": "2026-12-18T23:06:03Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T21:46:47Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T23:06:03Z",
     "coverage": {
       "verdict": "pass",
       "note": "Every feature has its own capture: cursor, tile grid, particles, fog, PvP lock, Resource Packs search, flags, colours, compass and map."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "9a3bbfc2d7f4eb138fcbc5a7bd9c50f6018b574fce7e3699df779bd60779a8ba",
+      "sha256": "1f156d1a4f33e9a4a31308535c4080f9649140617973e86a2abab4a1e08edfaa",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/cursor-opaque.png",
       "kind": "capture",
-      "sha256": "6e1df84947134bbdbf6008b7a468b4ec7579fcc9ff63d955e59850bf08a9b2a6",
+      "sha256": "0b6e3f280a984835fa87643e1c0648ae6c4c1d97af78e4597fe1f754e685f4da",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "b6f3b466029c14cc801c787c7d64f7783203ee7ffd635ac171792d739eecb98c",
+      "sha256": "c6313880f7da3125b84346b953c50e4f13fd5b177cf615337a6d62864567ae82",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/flag-colours.png",
       "kind": "capture",
-      "sha256": "2431f3759db0033fb772ee69cde4f77e3726ab0ed9a3a5666a9827a73f1bff72",
+      "sha256": "f3457b03fa6fd21699929bf378d5cc9bf638256d6e1bbe631f2ba0867c8f1bf0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/flag-map.png",
       "kind": "capture",
-      "sha256": "2f4225ad1878bbcd1d6edf872cdff9ad1f75acd0530588de8b466584d59a1b25",
+      "sha256": "7415abc1b5ad33f0448f012a24fd0e445cf960f3d2fe38420bb76fedee384789",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Fullscreen map over a hill with four flag icons filling the frame and the tooltip Red Surveyor's Flag."
+      "note": "Fullscreen map over a hill with four flag icons, each on a block in its own pennant colour (red, blue, green, gold), and the tooltip Red Surveyor's Flag."
     },
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "a7c1de6e55d744bf1aa75be854b7f175aa9d9ae728934929d51e5b012ced5faa",
+      "sha256": "f6eaa19937eb49f2a33ba5977b32903ac726152dcf57c969dd890afbaf684736",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "7635869ca570de9c367e9da91016caa7a67797c5dab746fb4940e7ca5427efc3",
+      "sha256": "41171643e5440edda13458006fcf5a2e7990d80133f65e013637ef46b9e7e6a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -140,7 +140,7 @@
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "550042f330b8b0c15724fd22a005fa68872c120e1e841710e1548b9ce7a28ca4",
+      "sha256": "9c8c21f90a94504bd12ee66acd374d8312cd6396c0447fd52d84510d026d9602",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,7 +157,7 @@
     {
       "path": "docs/screenshots/lead-flags.png",
       "kind": "capture",
-      "sha256": "3df57066ad817697f9af1dd41c4867463b4d1b5826d1a8d9829c90f64dcb81cd",
+      "sha256": "f9a68a31549d8a1818cecca62a71917b3f021459501beac1ced67bcc6fac97fb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -174,7 +174,7 @@
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "24a3c72bdfbace17d755c4ff2054739845ced3b571fb0591a0193cbe69aae5a5",
+      "sha256": "ff1679691d48d2730c6237062d629a5080aab2c1e8653143842ef2129184f07e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -191,7 +191,7 @@
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "bbf07054b9f552555a4c2324a08fe60be64f4acc3e75e48a86d8404edf932cd5",
+      "sha256": "c80dad8bd69a390d225e4a61f23320350a60725c34b53f4a0a19b4dcabee38ef",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "7d719333d02d1700a5a89bbf0db19af7eb2d5ca235bf2e87378274c836432d45",
+      "sha256": "3ddafc94028ae1ceea3ee6426b86f6ca3741937e6d142999f1702e538bb88486",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -225,7 +225,7 @@
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "cdd7afd211528e382d79c3dc22ad320a65ac521d1ac04fafde4957b518ff74b3",
+      "sha256": "1ea22d5d7eac1fe4982a180c82364a48bc6adb18d16dee1d411768221b1ba9a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -242,7 +242,7 @@
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "7be81d037e9c5cf616dbe725ad0904c24e43d95a12fee6cd28f3615879a56581",
+      "sha256": "8db408dec3eaa11908bdbade7b2ba6838dcb523bc43f5a94c58b3fc00a6bf5d8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -259,7 +259,7 @@
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "14976760fdb7ea55b673873e2320d1c3518626e34eac51cbaa6ce4e45c94a793",
+      "sha256": "21fa679b6e31dc9765dd3d5c45c7094ef2100ec32af7e5eac0902e41b7ad7026",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
