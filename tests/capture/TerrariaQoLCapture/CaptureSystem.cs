@@ -283,7 +283,7 @@ public class CaptureSystem : ModSystem
 
         int site = index switch
         {
-            GridShot or GridFullShot or BuildShot or CompassShot => 2,
+            GridShot or GridFullShot or BuildShot => 2,
             FogVanillaShot or FogShot => 1,
             _ => 0,
         };
@@ -564,9 +564,9 @@ public class CaptureSystem : ModSystem
         Main.dayTime = true;
         Main.time = shotIndex switch
         {
-            FlagLeadShot or FlagMapShot => 49500.0,
-            FlagColoursShot => 51500.0,
-            CompassShot => 2500.0,
+            FlagLeadShot or FlagMapShot => 38500.0,
+            FlagColoursShot => 41500.0,
+            CompassShot => 10000.0,
             _ => 16200.0,
         };
         Main.dayRate = 0.0;
@@ -691,25 +691,24 @@ public class CaptureSystem : ModSystem
     {
         player.direction = 1;
         player.selectedItem = 0;
-        if (shot == CompassShot)
-        {
-            // Past the house, with a red flag behind the player and the blue one ahead that the compass follows.
-            ClearFlags(baseX - 30, baseX + 60);
-            PlantFlag(-16, 0);
-            PlantFlag(30, 1);
-            PlantFlag(33, 3);
-            PlaceTorchAt(28);
-            SetCompassTrack(player, 1);
-            Frame(player, 2.6f, 0f, 12, absoluteFocusX: (baseX + 22) * 16f, groundLine: 0.8f);
-            return;
-        }
-
         SetCompassTrack(player, -1);
         ClearFlags(baseX - 6, baseX + 40);
         if (!flagCampLeveled)
         {
             flagCampLeveled = true;
             LevelPlot(baseX - 8, baseX + 44);
+        }
+
+        if (shot == CompassShot)
+        {
+            // The blue flag ahead is the one the compass follows; red and gold are ignored while it tracks blue.
+            PlantFlag(13, 1);
+            PlantFlag(19, 0);
+            PlantFlag(22, 3);
+            PlaceTorchAt(11);
+            SetCompassTrack(player, 1);
+            Frame(player, 4.5f, 0f, 3, absoluteFocusX: (baseX + 10) * 16f, groundLine: 0.84f);
+            return;
         }
 
         if (shot == FlagColoursShot)
@@ -725,17 +724,18 @@ public class CaptureSystem : ModSystem
             return;
         }
 
-        PlantFlag(11, 0);
-        PlantFlag(15, 1);
-        PlantFlag(19, 3);
-        PlaceTorchAt(9);
-        PlaceTorchAt(17);
+        PlantFlag(8, 0);
+        PlantFlag(12, 1);
+        PlantFlag(16, 3);
+        PlaceTorchAt(6);
+        PlaceTorchAt(10);
+        PlaceTorchAt(14);
         if (shot == FlagMapShot)
         {
             Main.hideUI = false;
             Main.mapFullscreen = true;
-            Main.mapFullscreenScale = 8f;
-            Main.mapFullscreenPos = new Vector2(baseX + 15, groundY - 4);
+            Main.mapFullscreenScale = 16f;
+            Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 4);
             for (int x = baseX - 120; x <= baseX + 150; x++)
             {
                 for (int y = groundY - 60; y <= groundY + 40; y++)
@@ -745,12 +745,14 @@ public class CaptureSystem : ModSystem
             }
 
             Main.refreshMap = true;
+            Main.updateMap = true;
+            Mod.Logger.Info($"{Prefix} map: ready={Main.mapReady} enabled={Main.mapEnabled} fullscreen={Main.mapFullscreen}");
             Vector2 centre = new(Main.screenWidth / 2f, Main.screenHeight / 2f);
-            mouseTarget = centre + new Vector2((15.5f - 15f) * 8f, (groundY - 1.5f - (groundY - 4f)) * 8f);
+            mouseTarget = centre + new Vector2((8.5f - 12f) * 16f, (groundY - 1.5f - (groundY - 4f)) * 16f);
             return;
         }
 
-        Frame(player, 3.2f, 0f, 0, absoluteFocusX: (baseX + 9) * 16f, groundLine: 0.84f);
+        Frame(player, 5.5f, 0f, 3, absoluteFocusX: (baseX + 11) * 16f, groundLine: 0.86f);
     }
 
     private void BeginResourcePackShot()
