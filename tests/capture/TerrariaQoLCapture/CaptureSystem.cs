@@ -69,7 +69,6 @@ public class CaptureSystem : ModSystem
     private const float GroundLine = 0.86f;
     private const int BuildWall = WallID.PalmWood;
     private bool buildStaged;
-    private bool flagCampLeveled;
     private const int ShotTimeout = 1200;
 
     // Scene sites: 0 holds the cursor, particle and PvP shots, 1 the graveyard, 2 the house.
@@ -693,11 +692,7 @@ public class CaptureSystem : ModSystem
         player.selectedItem = 0;
         SetCompassTrack(player, -1);
         ClearFlags(baseX - 6, baseX + 40);
-        if (!flagCampLeveled)
-        {
-            flagCampLeveled = true;
-            LevelPlot(baseX - 8, baseX + 44);
-        }
+        LevelPlot(baseX - 8, baseX + 44);
 
         if (shot == CompassShot)
         {
@@ -733,6 +728,8 @@ public class CaptureSystem : ModSystem
         if (shot == FlagMapShot)
         {
             Main.hideUI = false;
+            Main.mapEnabled = true;
+            Main.mapReady = true;
             Main.mapFullscreen = true;
             Main.mapFullscreenScale = 16f;
             Main.mapFullscreenPos = new Vector2(baseX + 12, groundY - 4);
