@@ -1,4 +1,4 @@
-# Terraria Quality of Life
+# Surveyor QoL
 
 tModLoader (Terraria) mod that adds surveyor's flags, a compass and map markers and bundles interface and client options into one mod: cursor opacity with held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server-side PvP lock. Mod sources live in `TerrariaQoL/`; pure rules in `TerrariaQoL/Common/` have no Terraria types so `tests/` runs without tModLoader.
 
@@ -14,7 +14,7 @@ tModLoader (Terraria) mod that adds surveyor's flags, a compass and map markers 
 
 ## Conventions
 
-- Keep the mod folder, assembly name, root namespace and `Mod` class named `TerrariaQoL`; the display name is Terraria Quality of Life.
+- Keep the mod folder, assembly name, root namespace and `Mod` class named `TerrariaQoL`; the display name is Surveyor QoL.
 - Keep Terraria-free rules in `TerrariaQoL/Common/` and test them in `tests/Program.cs`.
 - Client settings live in `QoLConfig` with a `[Header]` per feature and an enable switch per feature; the server PvP lock lives in `PvpLockConfig`. Every new localization key needs a check in `TerrariaQoLTestSystem`.
 - Default keybinds: Cycle cursor opacity `]`, Toggle tile grid `[`, Hold for full tile grid `\` (moved from `]` so it does not clash with the cursor cycle key), Toggle particle suppression `F7`, Toggle fog removal `F8`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Terraria Quality of Life icon from the mod's own flag sprite and export loader and store sizes."""
+"""Build the Surveyor QoL icon from the mod's own flag sprite and export loader and store sizes."""
 from pathlib import Path
 from PIL import Image
 
