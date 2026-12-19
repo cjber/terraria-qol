@@ -1,6 +1,6 @@
 [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/terraria-qol) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Terraria Quality of Life adds map markers to Terraria: plant coloured flags in the world, carry a compass that points to the nearest one and see every flag on your map. It also brings together interface options for the cursor, tile grid, particles, fog, Resource Packs search and a server PvP lock.
+Surveyor QoL adds map markers to Terraria: plant coloured flags in the world, carry a compass that points to the nearest one and see every flag on your map. It also brings together interface options for the cursor, tile grid, particles, fog, Resource Packs search and a server PvP lock.
 
 ![Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the compass arrow and distance beside the player.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-flags.png)
 

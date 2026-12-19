@@ -30,7 +30,7 @@ public class CursorOpacitySystem : ModSystem
         if (cursorIndex < 0)
             return;
         layers.Insert(cursorIndex + 1, new LegacyGameInterfaceLayer(
-            "Terraria Quality of Life: Held Item",
+            "Surveyor QoL: Held Item",
             DrawHeldItemIcon,
             InterfaceScaleType.UI));
     }

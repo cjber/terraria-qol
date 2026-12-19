@@ -109,4 +109,4 @@ if new_log | grep -Eq '/(ERROR|FATAL)\]'; then
   new_log | grep -En '/(ERROR|FATAL)\]' >&2 | head -20 || true
   exit 1
 fi
-echo "smoke passed: the server loaded Terraria Quality of Life and all checks passed"
+echo "smoke passed: the server loaded Surveyor QoL and all checks passed"

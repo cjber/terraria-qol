@@ -67,5 +67,5 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/terraria-qol.tmod \
-            --title "Terraria Quality of Life v$VERSION" \
+            --title "Surveyor QoL v$VERSION" \
             --notes-file "$RUNNER_TEMP/release-notes.md"

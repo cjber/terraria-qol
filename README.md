@@ -1,7 +1,7 @@
-<p align="center"><img src="media/icon-400.png" width="96" height="96" alt="Terraria Quality of Life icon"></p>
-<h1 align="center">Terraria Quality of Life</h1>
+<p align="center"><img src="media/icon-400.png" width="96" height="96" alt="Surveyor QoL icon"></p>
+<h1 align="center">Surveyor QoL</h1>
 
-Terraria Quality of Life is a tModLoader mod for Terraria 1.4.4 that adds map markers: surveyor's flags you plant in the world, a compass that points to the nearest one and flag icons on the map. It also collects interface and client options into one mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options live in one config with a section per feature, and each can be switched off.
+Surveyor QoL is a tModLoader mod for Terraria 1.4.4 that adds map markers: surveyor's flags you plant in the world, a compass that points to the nearest one and flag icons on the map. It also collects interface and client options into one mod: a fading cursor with a held item icon, tile grid opacity, particle effect suppression, fog removal, Resource Packs search and a server PvP lock. The client options live in one config with a section per feature, and each can be switched off.
 
 [![CI](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-qol/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-qol)](https://github.com/cjber/terraria-qol/releases)
@@ -14,7 +14,7 @@ Red, blue, green and gold surveyor's flags on a grassy rise at dusk, with the co
 
 Requires tModLoader for Terraria 1.4.4 (built against tModLoader 2026.10.3.1).
 
-From a release: download `terraria-qol.tmod` from [Releases](https://github.com/cjber/terraria-qol/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Quality of Life** under Workshop > Manage Mods.
+From a release: download `terraria-qol.tmod` from [Releases](https://github.com/cjber/terraria-qol/releases), copy it into your tModLoader `Mods` folder and enable **Surveyor QoL** under Workshop > Manage Mods.
 
 From source (needs the .NET 8 SDK):
 
@@ -27,10 +27,10 @@ To build inside tModLoader instead, copy the `TerrariaQoL` folder into `ModSourc
 
 ## Quickstart
 
-1. Enable **Terraria Quality of Life** and enter a world.
-2. Open **Settings > Mod Configuration > Terraria Quality of Life > Settings** for the client options. The page is divided into Surveyor, Cursor, Tile grid, Particle effects, Fog and Resource pack search, each with its own switch.
+1. Enable **Surveyor QoL** and enter a world.
+2. Open **Settings > Mod Configuration > Surveyor QoL > Settings** for the client options. The page is divided into Surveyor, Cursor, Tile grid, Particle effects, Fog and Resource pack search, each with its own switch.
 3. The Surveyor's flags, compass and map icons are on. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, dust, particles and gore are suppressed, fog is removed and the Resource Packs search is on.
-4. For a server PvP lock, open **Settings > Mod Configuration > Terraria Quality of Life > PvP Lock** or use the `/pvp` command.
+4. For a server PvP lock, open **Settings > Mod Configuration > Surveyor QoL > PvP Lock** or use the `/pvp` command.
 
 All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
 
