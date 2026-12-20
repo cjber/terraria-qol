@@ -150,7 +150,12 @@ for folder, info in packs.items():
     make_icon(info["colors"]).save(pack / "icon.png")
 PY
 
-cat > "$save/config.json" <<'JSON'
+tml_version=$(sed -n 's/^tml_version=//p' scripts/tml-version.txt)
+if [[ -z $tml_version ]]; then
+  echo "tml_version is missing from scripts/tml-version.txt" >&2
+  exit 1
+fi
+cat > "$save/config.json" <<JSON
 {
   "Language": "en-US",
   "Fullscreen": false,
@@ -168,7 +173,7 @@ cat > "$save/config.json" <<'JSON'
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
   "BetaUpgradeWelcomed144": true,
-  "LastLaunchedTModLoaderVersion": "2026.10.3.1",
+  "LastLaunchedTModLoaderVersion": "$tml_version",
   "ResourcePacks": [
     {"FileName": "GlowingMushroom", "Enabled": true, "SortingOrder": 0},
     {"FileName": "ForestHDRedrawn", "Enabled": true, "SortingOrder": 1},
