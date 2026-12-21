@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Changed
 
 - Renamed the mod to Surveyor QoL in the mod list, config pages and store text. The internal mod name, files and config names are unchanged, so existing worlds and configs keep working.
