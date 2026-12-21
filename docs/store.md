@@ -44,8 +44,6 @@ The same view with the cursor set to Opaque: the vanilla cursor hides what is un
 
 Set the tile grid from 0% to 300% in steps of 5, with 50% by default; 100% matches vanilla, values above 100% draw it brighter than vanilla and 0% hides the grid while leaving the vanilla Tile Grid setting on. Fade while moving sets how strongly the grid fades while walking from 100% (vanilla) to 0% (keep the chosen opacity while moving). Hide during boss fights turns the grid off while a boss is alive and is off by default. `[` hides and restores the grid with a chat line, and holding `\` shows it at 100% or your configured opacity if higher, even while hidden. Turn Enable tile grid options off to leave the grid vanilla.
 
-Open Settings > Controls and scroll down to Surveyor QoL. If a shortcut is unbound or still uses F7 or F8, click Reset to Default on that row or assign a key of your choice.
-
 ![A brighter tile grid shows exactly where each block will go.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/lead-build.png)
 
 A brighter tile grid shows exactly where each block will go.
@@ -61,6 +59,8 @@ The same tile with the grid at 100%, the vanilla strength.
 ## Particle effects
 
 Suppress dust, Particle Orchestrator effects such as weapon trails and gore chunks on your own screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore can each be turned off separately. Only during boss fights limits suppression to fights, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. Press `,` to toggle suppression with a chat line, or turn Suppress effects off to restore vanilla effects.
+
+Open Settings > Controls and scroll down to Surveyor QoL. If a shortcut is unbound or still uses F7 or F8, click Reset to Default on that row or assign a key of your choice.
 
 ![Killing zombies with particle suppression off fills the air with dust and gore.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/particles-visible.png)
 
