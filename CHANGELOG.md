@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Renamed the mod to Surveyor QoL in the mod list, config pages and store text. The internal mod name, files and config names are unchanged, so existing worlds and configs keep working.
+- Changed the default particle suppression keybind to `,` and the fog removal keybind to `.`, replacing `F7` and `F8`. Profiles already saved keep their shortcuts, so assign them in Settings > Controls if needed.
 
 ## [1.1.0] - 2026-12-18
 

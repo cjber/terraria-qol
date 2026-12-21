@@ -32,7 +32,7 @@ To build inside tModLoader instead, copy the `TerrariaQoL` folder into `ModSourc
 3. The Surveyor's flags, compass and map icons are on. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, dust, particles and gore are suppressed, fog is removed and the Resource Packs search is on.
 4. For a server PvP lock, open **Settings > Mod Configuration > Surveyor QoL > PvP Lock** or use the `/pvp` command.
 
-All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `F7` to toggle particle suppression and `F8` to toggle fog removal. Rebind them under Controls > Mod Keybinds.
+All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `,` to toggle particle suppression and `.` to toggle fog removal. Open Settings > Controls and scroll down to Surveyor QoL. If a shortcut is unbound or still uses F7 or F8, click Reset to Default on that row or assign a key of your choice.
 
 ## Surveyor's flags
 
@@ -98,7 +98,7 @@ The same tile with the grid at 100%, the vanilla strength.
 
 ## Particle effects
 
-The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `F7` toggles suppression and shows a chat line.
+The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `,` toggles suppression and shows a chat line.
 
 The mod hooks the game's dust, gore and particle calls on the client while suppression is active, clears active effects and still runs the vanilla dust update so its counters reset. Turn Suppress effects off to restore vanilla effects immediately.
 
@@ -112,7 +112,7 @@ The same kills with Suppress effects on leave a clean screen.
 
 ## Fog
 
-The Fog section removes the surface fog overlay: the rain mist and the graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Raise Rain mist opacity or Graveyard fog opacity from 0% to 100% to keep part of a layer, where 100% is the vanilla look. `F8` toggles fog removal from the world and prints a short chat line. The sliders still scale each layer when it is on, and turning Remove fog off restores vanilla fog including changes from other mods.
+The Fog section removes the surface fog overlay: the rain mist and the graveyard fog. Remove fog is on by default with both sliders at 0%, so the overlay is gone as soon as the mod is enabled. Raise Rain mist opacity or Graveyard fog opacity from 0% to 100% to keep part of a layer, where 100% is the vanilla look. `.` toggles fog removal from the world and prints a short chat line. The sliders still scale each layer when it is on, and turning Remove fog off restores vanilla fog including changes from other mods.
 
 Only the fog overlay is affected. Clouds, rain particles, lighting, weather and the rest of the background keep working.
 
