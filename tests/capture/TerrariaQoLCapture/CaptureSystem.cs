@@ -964,11 +964,6 @@ public class CaptureSystem : ModSystem
         {
             for (int y = top + 1; y < floor; y++)
             {
-                if (x > baseX + 2 && y < floor - 5)
-                {
-                    continue;
-                }
-
                 Main.tile[x, y].WallType = BuildWall;
             }
         }
@@ -986,7 +981,7 @@ public class CaptureSystem : ModSystem
 
         WorldGen.RangeFrame(left - 2, top - 2, baseX + 10, groundY + 2);
         PlaceAt(TileID.Chandeliers, 0, -4, top + 1);
-        PlaceAt(TileID.Torches, 0, -8, floor - 3);
+        PlaceAt(TileID.Torches, 0, -8, floor - 5);
         PlaceAt(TileID.Torches, 0, 1, floor - 3);
         PlaceAt(TileID.Bookcases, 0, -7, floor - 1);
         PlaceAt(TileID.Tables, 1, -3, floor - 1);
@@ -1045,7 +1040,8 @@ public class CaptureSystem : ModSystem
     /// </summary>
     private void BuildHouse()
     {
-        const int reach = 14;
+        // The wider two-storey view is centred four tiles to the right of this plot.
+        const int reach = 26;
         LevelPlot(baseX - reach, baseX + reach);
 
         int houseLeft = baseX - 9;
