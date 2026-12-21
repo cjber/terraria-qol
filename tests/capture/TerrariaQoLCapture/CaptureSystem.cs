@@ -33,12 +33,12 @@ public class CaptureSystem : ModSystem
     private const int CursorOpaqueShot = 1;
     private const int GridShot = 2;
     private const int GridFullShot = 3;
-    private const int DustShot = 4;
-    private const int DustSuppressedShot = 5;
-    private const int FogVanillaShot = 6;
-    private const int FogShot = 7;
-    private const int PvpShot = 8;
-    private const int BuildShot = 9;
+    private const int BuildShot = 4;
+    private const int DustShot = 5;
+    private const int DustSuppressedShot = 6;
+    private const int FogVanillaShot = 7;
+    private const int FogShot = 8;
+    private const int PvpShot = 9;
     private const int FlagLeadShot = 10;
     private const int FlagColoursShot = 11;
     private const int FlagMapShot = 12;
@@ -52,12 +52,12 @@ public class CaptureSystem : ModSystem
         "cursor-opaque.png",
         "tile-grid.png",
         "tile-grid-full.png",
+        "lead-build.png",
         "particles-visible.png",
         "particles-suppressed.png",
         "fog-vanilla.png",
         "fog.png",
         "pvp-lock.png",
-        "lead-build.png",
         "lead-flags.png",
         "flag-colours.png",
         "flag-map.png",
@@ -69,7 +69,6 @@ public class CaptureSystem : ModSystem
     private const float GroundLine = 0.86f;
     private const int PlotRadius = 26;
     private const int BuildWall = WallID.PalmWood;
-    private bool buildStaged;
     private const int ShotTimeout = 1200;
     private const float MapScale = 16f;
 
@@ -87,7 +86,6 @@ public class CaptureSystem : ModSystem
     private string pendingFile = "";
     private int baseX;
     private int groundY;
-    private bool houseBuilt;
     private bool graveyardBuilt;
     private Vector2 cameraFocus;
     private float zoom = 2f;
@@ -144,7 +142,6 @@ public class CaptureSystem : ModSystem
         phase = 0;
         timer = 0;
         waitingForSave = false;
-        houseBuilt = false;
         graveyardBuilt = false;
         if (!FindSites())
         {
@@ -315,10 +312,9 @@ public class CaptureSystem : ModSystem
         Outfit(player, index);
         SetConfigsForShot(index);
 
-        if (index is GridShot or BuildShot && !houseBuilt)
+        if (index is GridShot)
         {
             BuildHouse();
-            houseBuilt = true;
         }
         else if (index is FogVanillaShot && !graveyardBuilt)
         {
@@ -889,28 +885,16 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>
-    /// A two-storey house in a Hallow meadow, finished on the left and half built on the right, with the
+    /// A two-storey house in the same meadow, finished on the left and half built on the right, with the
     /// player standing on the upper floor and the tile grid over the open roof gap.
     /// </summary>
     private void StageBuild(Player player)
     {
-        if (!buildStaged)
-        {
-            buildStaged = true;
-            for (int x = baseX - 50; x <= baseX + 50; x += 6)
-            {
-                for (int y = groundY - 24; y <= groundY + 12; y += 6)
-                {
-                    WorldGen.Convert(x, y, BiomeConversionID.Hallow, 4);
-                }
-            }
-
-            BuildUpperStorey();
-            SolidifyGround();
-        }
+        BuildUpperStorey();
+        SolidifyGround();
 
         int floor = groundY - 8;
-        Frame(player, 2.7f, 0f, 6, absoluteFocusX: (baseX + 4) * 16f, groundLine: 0.83f);
+        Frame(player, 2.9f, 0f, 6, absoluteFocusX: baseX * 16f, groundLine: 0.84f);
         player.position.Y = floor * 16f - player.height;
         player.direction = 1;
         player.fallStart = player.fallStart2 = floor;
@@ -973,7 +957,7 @@ public class CaptureSystem : ModSystem
         {
             for (int y = floor + 1; y < groundY; y++)
             {
-                if (Main.tile[x, y].WallType != 0)
+                if (Main.tile[x, y].WallType != WallID.None)
                 {
                     Main.tile[x, y].WallType = BuildWall;
                 }
@@ -1041,7 +1025,7 @@ public class CaptureSystem : ModSystem
     /// </summary>
     private void BuildHouse()
     {
-        // The wider two-storey view is centred four tiles to the right of this plot.
+        // Clear the wider two-storey view before framing either floor.
         LevelPlot(baseX - PlotRadius, baseX + PlotRadius);
 
         int houseLeft = baseX - 9;
