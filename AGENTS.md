@@ -17,7 +17,7 @@ tModLoader (Terraria) mod that adds surveyor's flags, a compass and map markers 
 - Keep the mod folder, assembly name, root namespace and `Mod` class named `TerrariaQoL`; the display name is Surveyor QoL.
 - Keep Terraria-free rules in `TerrariaQoL/Common/` and test them in `tests/Program.cs`.
 - Client settings live in `QoLConfig` with a `[Header]` per feature and an enable switch per feature; the server PvP lock lives in `PvpLockConfig`. Every new localization key needs a check in `TerrariaQoLTestSystem`.
-- Default keybinds: Cycle cursor opacity `]`, Toggle tile grid `[`, Hold for full tile grid `\` (moved from `]` so it does not clash with the cursor cycle key), Toggle particle suppression `F7`, Toggle fog removal `F8`.
+- Default keybinds: Cycle cursor opacity `]`, Toggle tile grid `[`, Hold for full tile grid `\` (moved from `]` so it does not clash with the cursor cycle key), Toggle particle suppression `,`, Toggle fog removal `.`.
 - Localization lives in `TerrariaQoL/Localization/en-US_Mods.TerrariaQoL.hjson`, starting at `Configs:`, `Keybinds:`, `Messages:` and `Command:` because the file name supplies `Mods.TerrariaQoL`.
 - `tests/capture/TerrariaQoLCapture/` is a test-only capture helper loaded by `scripts/capture.sh`; it must stay out of the release package.
 - `side = Both` is required by the server-side `PvpLockConfig`; the mod build writes to the repo-local `.tml-save/`, never to your own tModLoader data.

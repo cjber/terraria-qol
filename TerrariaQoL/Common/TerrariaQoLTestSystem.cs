@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Drawing;
@@ -286,8 +287,15 @@ public class TerrariaQoLTestSystem : ModSystem
         Check("cursor cycle keybind is registered", TerrariaQoL.CycleCursorOpacityKeybind != null);
         Check("tile grid toggle keybind is registered", TerrariaQoL.ToggleTileGridKeybind != null);
         Check("tile grid peek keybind is registered", TerrariaQoL.PeekTileGridKeybind != null);
-        Check("particle suppression keybind is registered", TerrariaQoL.ToggleParticleSuppressionKeybind != null);
-        Check("fog removal keybind is registered", TerrariaQoL.ToggleFogRemovalKeybind != null);
+        PropertyInfo defaultBinding = typeof(ModKeybind).GetProperty("DefaultBinding", InstanceFlags);
+        Check(
+            "particle suppression defaults to comma",
+            TerrariaQoL.ToggleParticleSuppressionKeybind != null
+            && (defaultBinding?.GetValue(TerrariaQoL.ToggleParticleSuppressionKeybind) as string) == nameof(Keys.OemComma));
+        Check(
+            "fog removal defaults to period",
+            TerrariaQoL.ToggleFogRemovalKeybind != null
+            && (defaultBinding?.GetValue(TerrariaQoL.ToggleFogRemovalKeybind) as string) == nameof(Keys.OemPeriod));
     }
 
     private void CheckCursorRules(Action<string, bool> Check)

@@ -19,8 +19,8 @@ public class TerrariaQoL : Mod
         CycleCursorOpacityKeybind = KeybindLoader.RegisterKeybind(this, "CycleOpacity", Keys.OemCloseBrackets);
         ToggleTileGridKeybind = KeybindLoader.RegisterKeybind(this, "ToggleGrid", Keys.OemOpenBrackets);
         PeekTileGridKeybind = KeybindLoader.RegisterKeybind(this, "PeekGrid", Keys.OemPipe);
-        ToggleParticleSuppressionKeybind = KeybindLoader.RegisterKeybind(this, "ToggleSuppression", Keys.F7);
-        ToggleFogRemovalKeybind = KeybindLoader.RegisterKeybind(this, "ToggleFog", Keys.F8);
+        ToggleParticleSuppressionKeybind = KeybindLoader.RegisterKeybind(this, "ToggleSuppression", Keys.OemComma);
+        ToggleFogRemovalKeybind = KeybindLoader.RegisterKeybind(this, "ToggleFog", Keys.OemPeriod);
         ResourcePackSearch.Load(this);
     }
 
