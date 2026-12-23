@@ -94,7 +94,7 @@ Typing forest filters both pack lists and shows the match counts.
 
 The PvP Lock page is a server-side setting. Set PvP Lock to Unlocked (the default), Always On or Always Off. Always On makes every player hostile and blocks turning PvP off; Always Off keeps nobody hostile and blocks turning PvP on. The server enforces the lock every tick and drops PvP toggle requests, so a modified client cannot keep its own value and other players do not see false PvP messages. Lock Messages is on by default and explains why a toggle was undone.
 
-Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp unlocked` to change it, and `/pvp help` for usage. Only the host or server console can change it, and a change applies to every player on the same tick. Teams are untouched and the mod stores no world data.
+Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp unlocked` to change it, and `/pvp help` for usage. In the dedicated server console, leave out the slash, such as `pvp on`. Only the host or server console can change it, and a change applies to every player on the same tick. Teams are untouched and the mod stores no world data.
 
 ![With PvP locked on, a notice in chat tells the player the server keeps PvP on.](https://raw.githubusercontent.com/cjber/terraria-qol/main/docs/screenshots/pvp-lock.png)
 
