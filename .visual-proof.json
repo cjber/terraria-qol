@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "4fe3ec2272e5320b3da7ff4f850b9db88af20bf880e09031ca9bacc1c66f0116",
-  "source_commit": "3f8ffd1e729bb0f237d5f8009aaf801dad0b77c0",
+  "input_digest": "b31ce0e17000917f8b6173ecf590ebe62fd1f8324f73503f4fe572be5c360729",
+  "source_commit": "70867e82232bc42eaf732a440a8aa4f7e216efc7",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T19:22:35Z"
+    "finished_at": "2026-12-23T01:28:00Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T19:22:52Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-23T01:30:39Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Flags, map, compass, cursor, grid, effects, fog, PvP and pack search each have a distinct capture."
+      "note": "Every README feature is shown; only the particle default changed and the particle shots set the switch explicitly"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "948636de1c6f2758b05fd2c818cca25e0336bd47a0aaf36e6786beb2d078a5ab",
+      "sha256": "3f1171cb8e452fb017aca4f36b55afeb3f4d042bd8cc58a57916c6a2cb8cb5e2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/cursor-opaque.png",
       "kind": "capture",
-      "sha256": "c0ed1422fafbcfb7338d295227dc103767874eb68866b3aaea7c5da0a0465e6f",
+      "sha256": "fba31dd577f87dbc4dd29342cb4fccc95d2e6d5cca647544c1c2a1fd7bb59383",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -54,7 +54,7 @@
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "21cab7cb8d328f380b84b137a89068d55fa9f4a0f9e840861b19e19133c44aed",
+      "sha256": "f3dffbf137f1addf58997ffce32fd6d280afedabeacbafc3eda875b605c27182",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -71,7 +71,7 @@
     {
       "path": "docs/screenshots/flag-colours.png",
       "kind": "capture",
-      "sha256": "6cb83d86b259372ec971b36df25c1e4c9f5d75645177d686e83ad83804aac073",
+      "sha256": "76321b553d682c73be44fd0f88c183efbc17ec21a13a3f5485d36f64964dc2b5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,7 +88,7 @@
     {
       "path": "docs/screenshots/flag-map.png",
       "kind": "capture",
-      "sha256": "e0948d5aa48dedcb900f30b4e0173a47edf224062d903c1edace9c5245bc8036",
+      "sha256": "9549a809ccf621007f3bfc9ca795235614cedeba1c833973d9b737d83cda3527",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -105,7 +105,7 @@
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "9ef02816d41520aca868fb402270ef4d4db100c02eafae8975b2ee7c7027a6d0",
+      "sha256": "8eed29de85e8a962ba8f0b4b8b4d76f6d2c02ac508b622b295e90c10bfb4f7f4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -122,7 +122,7 @@
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "d93d976f09fb92471f79c3d9585dc80a973557116fa6399ace6d942fab8e1abc",
+      "sha256": "b417373c01bd75706d385465742c40d2301748c98fef4fe692ba0246ad726ed1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -139,7 +139,7 @@
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "ba7e07d977585bf92cf2733a5fba9c66441712f3a1de143dca0be6d5a146d5b2",
+      "sha256": "c4fafae854c128226dea21e562702dbc5d91142e8a6af5e7eba25e5de2b4ebf8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -156,7 +156,7 @@
     {
       "path": "docs/screenshots/lead-flags.png",
       "kind": "capture",
-      "sha256": "0cc20c0d95031fd45715e75bf1cb4bbe0df10c7a38a7698286ece1a08a6e1559",
+      "sha256": "0bf0b668101fa4544c964603d99218dd1e8cc078fec179215d4676890d568275",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -173,7 +173,7 @@
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "ff6f83a4d3da14364916f6faab97bcc48f33a19d6ad15208a3ee5ed5a3aca50f",
+      "sha256": "adce42be17654aa69e788ea884ad0a1b54bd35bec857ef8828c80ef83c4b924a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -190,7 +190,7 @@
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "141fbdf94d70ae2273d748d96fdec7cd11705e7cb281004818c8b59615cc27de",
+      "sha256": "7a9f79521290e9087b79f7295617db4dab272ea49ced3d3eabd75dc674ae962e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -207,7 +207,7 @@
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "3836e1b5e51c91d6ce78bfd3714b7900beaa4d9a499f94dfe53166f64c5db954",
+      "sha256": "ac91c2fdeacac03541f338b790b2586b8afdba147f4f8c8703f70ade9a854d94",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -224,7 +224,7 @@
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "4b8b4252cc74332cb304c73ce2795242582d4d5a2673ffd9da4c6d913df2c8f0",
+      "sha256": "d2774242f0429f7a3667b6855ba10e068571e3073f4f888e9b9e420ddf15f1dd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -241,7 +241,7 @@
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "9804dc1e07214dfef77370ca2a999fbf81e5e90f729f9a3adafd0f0632e2eca5",
+      "sha256": "2ea9c3244fbaaad5bbfb73914414980e23375abe865b54ae4024cfc32ff44fef",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -258,7 +258,7 @@
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "a9395de4d61be95a5c390b240ad2c4c4e735e12825a1c0069131367e15f19fbc",
+      "sha256": "ddcac02379787b9157e97fbdfed6f282c9c2d0af7858e71330b9ddace7771670",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
