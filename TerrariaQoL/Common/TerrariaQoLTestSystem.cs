@@ -141,7 +141,7 @@ public class TerrariaQoLTestSystem : ModSystem
             Check("default grid opacity is 50 percent", config.TileGridOpacityPercent == GridOpacity.DefaultPercent);
             Check("default movement fade is 100 percent", config.TileGridMovementFadePercent == GridOpacity.DefaultMovementFadePercent);
             Check("default hide during bosses is off", config.TileGridHideDuringBosses == GridOpacity.DefaultHideDuringBosses);
-            Check("default particle master switch is on", config.ParticleEffectsEnabled == ParticleEffectsPolicy.DefaultEnabled);
+            Check("default particle master switch is off", !config.ParticleEffectsEnabled);
             Check("default disable dust is on", config.ParticleEffectsDisableDust == ParticleEffectsPolicy.DefaultDisableDust);
             Check("default disable particles is on", config.ParticleEffectsDisableParticles == ParticleEffectsPolicy.DefaultDisableParticles);
             Check("default disable gore is on", config.ParticleEffectsDisableGore == ParticleEffectsPolicy.DefaultDisableGore);
@@ -322,7 +322,7 @@ public class TerrariaQoLTestSystem : ModSystem
 
     private void CheckParticleRules(Action<string, bool> Check)
     {
-        Check("default suppression is active", ParticleEffectsPolicy.SuppressionActive(true, false, false, false, false));
+        Check("the master switch suppresses", ParticleEffectsPolicy.SuppressionActive(true, false, false, false, false));
         Check("master off stops suppression", !ParticleEffectsPolicy.SuppressionActive(false, false, true, true, true));
         Check("boss-only waits for a boss", !ParticleEffectsPolicy.SuppressionActive(true, true, false, false, false));
         Check("boss-only suppresses during a boss", ParticleEffectsPolicy.SuppressionActive(true, true, true, true, false));

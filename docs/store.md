@@ -58,7 +58,7 @@ The same tile with the grid at 100%, the vanilla strength.
 
 ## Particle effects
 
-Suppress dust, Particle Orchestrator effects such as weapon trails and gore chunks on your own screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore can each be turned off separately. Only during boss fights limits suppression to fights, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. Press `,` to toggle suppression with a chat line, or turn Suppress effects off to restore vanilla effects.
+Suppress dust, Particle Orchestrator effects such as weapon trails and gore chunks on your own screen to cut clutter and lag. Suppress effects is the master switch and is off by default; Disable dust, Disable particle effects and Disable gore can each be turned off separately. Only during boss fights limits suppression to fights, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. Press `,` to toggle suppression with a chat line, or turn Suppress effects off to restore vanilla effects.
 
 Open Settings > Controls and scroll down to Surveyor QoL. If a shortcut is unbound or still uses F7 or F8, click Reset to Default on that row or assign a key of your choice.
 

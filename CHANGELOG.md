@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Particle effect suppression is off by default in new configs. tModLoader only saves settings that differ from their default, so a config that never changed this now has suppression off too: turn Suppress effects on, or press `,`, to hide dust, particle effects and gore.
+
 ## [1.2.0] - 2026-12-21
 
 ### Changed
