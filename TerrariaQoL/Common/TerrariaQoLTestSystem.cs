@@ -322,7 +322,7 @@ public class TerrariaQoLTestSystem : ModSystem
 
     private void CheckParticleRules(Action<string, bool> Check)
     {
-        Check("default suppression is active", ParticleEffectsPolicy.SuppressionActive(true, false, false, false, false));
+        Check("the master switch suppresses", ParticleEffectsPolicy.SuppressionActive(true, false, false, false, false));
         Check("master off stops suppression", !ParticleEffectsPolicy.SuppressionActive(false, false, true, true, true));
         Check("boss-only waits for a boss", !ParticleEffectsPolicy.SuppressionActive(true, true, false, false, false));
         Check("boss-only suppresses during a boss", ParticleEffectsPolicy.SuppressionActive(true, true, true, true, false));
