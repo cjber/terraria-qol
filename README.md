@@ -29,7 +29,7 @@ To build inside tModLoader instead, copy the `TerrariaQoL` folder into `ModSourc
 
 1. Enable **Surveyor QoL** and enter a world.
 2. Open **Settings > Mod Configuration > Surveyor QoL > Settings** for the client options. The page is divided into Surveyor, Cursor, Tile grid, Particle effects, Fog and Resource pack search, each with its own switch.
-3. The Surveyor's flags, compass and map icons are on. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, dust, particles and gore are suppressed, fog is removed and the Resource Packs search is on.
+3. The Surveyor's flags, compass and map icons are on. The cursor starts Translucent with the held item icon on, the tile grid starts at 50%, particle suppression is off, fog is removed and the Resource Packs search is on.
 4. For a server PvP lock, open **Settings > Mod Configuration > Surveyor QoL > PvP Lock** or use the `/pvp` command.
 
 All settings apply straight away and are saved to your config file. The default keybinds are `]` to cycle cursor opacity, `[` to toggle the tile grid, `\` to hold the tile grid at least 100%, `,` to toggle particle suppression and `.` to toggle fog removal. Open Settings > Controls and scroll down to Surveyor QoL. If a shortcut is unbound or still uses F7 or F8, click Reset to Default on that row or assign a key of your choice.
@@ -98,7 +98,7 @@ The same tile with the grid at 100%, the vanilla strength.
 
 ## Particle effects
 
-The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is on by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `,` toggles suppression and shows a chat line.
+The Particle effects section suppresses Terraria dust, Particle Orchestrator effects such as weapon trails and gore chunks on your screen to cut clutter and lag. Suppress effects is the master switch and is off by default; Disable dust, Disable particle effects and Disable gore let you keep one kind while hiding the others. Only during boss fights limits suppression to fights with a live boss, and Also during events extends that to invasions, Blood Moon, Solar Eclipse, Frost Moon, Pumpkin Moon and Slime Rain. `,` toggles suppression and shows a chat line.
 
 The mod hooks the game's dust, gore and particle calls on the client while suppression is active, clears active effects and still runs the vanilla dust update so its counters reset. Turn Suppress effects off to restore vanilla effects immediately.
 

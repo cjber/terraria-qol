@@ -73,7 +73,7 @@ Configs: {
 
 		ParticleEffectsEnabled: {
 			Label: Suppress effects
-			Tooltip: Master switch. Turn off to restore all vanilla dust, particle effects and gore.
+			Tooltip: Master switch, off by default. Turn on to suppress dust, particle effects and gore; off keeps the vanilla effects.
 		}
 
 		ParticleEffectsDisableDust: {

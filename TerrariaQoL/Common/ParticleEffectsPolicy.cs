@@ -6,7 +6,7 @@ namespace TerrariaQoL.Common;
 /// </summary>
 public static class ParticleEffectsPolicy
 {
-    public const bool DefaultEnabled = true;
+    public const bool DefaultEnabled = false;
     public const bool DefaultDisableDust = true;
     public const bool DefaultDisableParticles = true;
     public const bool DefaultDisableGore = true;

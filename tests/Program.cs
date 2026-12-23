@@ -184,7 +184,7 @@ Check("Frost Moon counts as an event", ParticleEffectsPolicy.EventInProgress(fal
 Check("Pumpkin Moon counts as an event", ParticleEffectsPolicy.EventInProgress(false, false, false, false, true, false));
 Check("Slime Rain counts as an event", ParticleEffectsPolicy.EventInProgress(false, false, false, false, false, true));
 Check("no event when all flags are off", !ParticleEffectsPolicy.EventInProgress(false, false, false, false, false, false));
-Check("particle defaults match source", ParticleEffectsPolicy.DefaultEnabled
+Check("particle defaults match source", !ParticleEffectsPolicy.DefaultEnabled
     && ParticleEffectsPolicy.DefaultDisableDust
     && ParticleEffectsPolicy.DefaultDisableParticles
     && ParticleEffectsPolicy.DefaultDisableGore

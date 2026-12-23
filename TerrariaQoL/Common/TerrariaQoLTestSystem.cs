@@ -141,7 +141,7 @@ public class TerrariaQoLTestSystem : ModSystem
             Check("default grid opacity is 50 percent", config.TileGridOpacityPercent == GridOpacity.DefaultPercent);
             Check("default movement fade is 100 percent", config.TileGridMovementFadePercent == GridOpacity.DefaultMovementFadePercent);
             Check("default hide during bosses is off", config.TileGridHideDuringBosses == GridOpacity.DefaultHideDuringBosses);
-            Check("default particle master switch is on", config.ParticleEffectsEnabled == ParticleEffectsPolicy.DefaultEnabled);
+            Check("default particle master switch is off", !config.ParticleEffectsEnabled);
             Check("default disable dust is on", config.ParticleEffectsDisableDust == ParticleEffectsPolicy.DefaultDisableDust);
             Check("default disable particles is on", config.ParticleEffectsDisableParticles == ParticleEffectsPolicy.DefaultDisableParticles);
             Check("default disable gore is on", config.ParticleEffectsDisableGore == ParticleEffectsPolicy.DefaultDisableGore);
