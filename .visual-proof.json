@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "b31ce0e17000917f8b6173ecf590ebe62fd1f8324f73503f4fe572be5c360729",
-  "source_commit": "70867e82232bc42eaf732a440a8aa4f7e216efc7",
+  "input_digest": "e84973c26ccbadf5f0af2c5a35b3a570856bc2002532b4e18e4ff031b6d91701",
+  "digest_scheme": 4,
+  "source_commit": "b2901d656c48ac2b5f63901a1873a8480ddfec6d",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-23T01:28:00Z"
+    "finished_at": "2026-12-29T23:20:13Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T01:30:39Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-29T23:20:47Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every README feature is shown; only the particle default changed and the particle shots set the switch explicitly"
+      "note": "Flags on terrain and map, compass, four paired effects, pack search and PvP lock. All ten flag bases touch the grass."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/compass.png",
       "kind": "capture",
-      "sha256": "3f1171cb8e452fb017aca4f36b55afeb3f4d042bd8cc58a57916c6a2cb8cb5e2",
+      "sha256": "a70b4bfdd43ff385b95fb6dadb215c1aca286a059faf98d1e8c5a58cc7af0984",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,15 +30,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The 19 ft arrow points to the blue flag, with the farther red one in the same frame."
+      "note": "19 ft arrow points at the blue flag."
     },
     {
       "path": "docs/screenshots/cursor-opaque.png",
       "kind": "capture",
-      "sha256": "fba31dd577f87dbc4dd29342cb4fccc95d2e6d5cca647544c1c2a1fd7bb59383",
+      "sha256": "b34c93772f7448324edde49002ff07b2e4bebfbdb2993cd50000493467d42ffc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -46,15 +46,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The bright pointer visibly covers the face between the trees."
+      "note": "Opaque cursor with same target."
     },
     {
       "path": "docs/screenshots/cursor.png",
       "kind": "capture",
-      "sha256": "f3dffbf137f1addf58997ffce32fd6d280afedabeacbafc3eda875b605c27182",
+      "sha256": "4d3ebe49de922ab9d9f1d32ddeedd61965a77d0895d2c08193daaef23452fa50",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,15 +62,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The same face shows through the faded pointer."
+      "note": "Helmet remains visible under cursor."
     },
     {
       "path": "docs/screenshots/flag-colours.png",
       "kind": "capture",
-      "sha256": "76321b553d682c73be44fd0f88c183efbc17ec21a13a3f5485d36f64964dc2b5",
+      "sha256": "6329f6050cdcd733bd100a833a47df939cbce09ee4bd6b03e6dc486f4f1143ed",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,15 +78,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The four markers have distinct colours and shapes on separate steps."
+      "note": "Four colour designs visibly distinct."
     },
     {
       "path": "docs/screenshots/flag-map.png",
       "kind": "capture",
-      "sha256": "9549a809ccf621007f3bfc9ca795235614cedeba1c833973d9b737d83cda3527",
+      "sha256": "30ddef58a7d228f2e1c996fb581a0f39b01989ecb878eafd48de11e599dfde28",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -97,15 +94,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The map shows four markers with a hover label on the red flag."
+      "note": "All markers and red flag tooltip legible."
     },
     {
       "path": "docs/screenshots/fog-vanilla.png",
       "kind": "capture",
-      "sha256": "8eed29de85e8a962ba8f0b4b8b4d76f6d2c02ac508b622b295e90c10bfb4f7f4",
+      "sha256": "f5db9dd9f9b6339f5181b2a34838934712824a80b80ec76c3c5ecef5dbb20907",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -114,15 +110,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The graveyard haze softens the mountain behind the row of tombstones."
+      "note": "Graveyard scene with haze."
     },
     {
       "path": "docs/screenshots/fog.png",
       "kind": "capture",
-      "sha256": "b417373c01bd75706d385465742c40d2301748c98fef4fe692ba0246ad726ed1",
+      "sha256": "c467326059489ced1ae384b3222e86b91e74c60a6bf721bd92e311872c6f48d0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -131,15 +126,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The same graves remain aligned while the sun and mountain are clearer."
+      "note": "Same scene is clear."
     },
     {
       "path": "docs/screenshots/lead-build.png",
       "kind": "capture",
-      "sha256": "c4fafae854c128226dea21e562702dbc5d91142e8a6af5e7eba25e5de2b4ebf8",
+      "sha256": "484cfec5e986cbac5a1cbcec8ebaea31b100273f226c0a28cac2dee7c8905ee2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -148,15 +142,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The upstairs grid is clear above the unfinished roof and the bookcase fits below the torch."
+      "note": "Bright placement grid against a clean sky."
     },
     {
       "path": "docs/screenshots/lead-flags.png",
       "kind": "capture",
-      "sha256": "0bf0b668101fa4544c964603d99218dd1e8cc078fec179215d4676890d568275",
+      "sha256": "b6445eceb8b73fc37ae63d06afd1a40ab37ed7a7d6f6844a5492ea2b2962b2db",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,15 +158,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Lead. The 12 ft reading and arrow are distinct against the sky beside four markers on the hill."
+      "note": "Four flags at dusk and the 12 ft compass read better than the build shot. Bases now meet the ground."
     },
     {
       "path": "docs/screenshots/particles-suppressed.png",
       "kind": "capture",
-      "sha256": "adce42be17654aa69e788ea884ad0a1b54bd35bec857ef8828c80ef83c4b924a",
+      "sha256": "d08ba957381a35ece6103d9e20b226253cd41a960d408b4f0d3a18b0a4cf31c3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -182,15 +174,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The forest path and player stay clear after the effect is suppressed."
+      "note": "Matching composition shows suppression."
     },
     {
       "path": "docs/screenshots/particles-visible.png",
       "kind": "capture",
-      "sha256": "7a9f79521290e9087b79f7295617db4dab272ea49ced3d3eabd75dc674ae962e",
+      "sha256": "39c01f14d3f9a866c9b21d92021062f66aa6c655fe9b31a6cc65430d60099b81",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -199,15 +190,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The burst of fragments and droplets fills the space to the right of the player."
+      "note": "Particle burst clearly visible."
     },
     {
       "path": "docs/screenshots/pvp-lock.png",
       "kind": "capture",
-      "sha256": "ac91c2fdeacac03541f338b790b2586b8afdba147f4f8c8703f70ade9a854d94",
+      "sha256": "305285a83563869c40d06540e78886361c4ed40629534940da6d53046190a208",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -216,15 +206,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The red server notice sits below the player against dark soil."
+      "note": "Server lock notice legible."
     },
     {
       "path": "docs/screenshots/resource-packs.png",
       "kind": "capture",
-      "sha256": "d2774242f0429f7a3667b6855ba10e068571e3073f4f888e9b9e420ddf15f1dd",
+      "sha256": "fc75ebde3901faa3a05b861b17e369617db904d4e265a4f165c0273679a69348",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -233,15 +222,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The forest search separates an available pack and an enabled one with both counts visible."
+      "note": "Both filtered counts readable."
     },
     {
       "path": "docs/screenshots/tile-grid-full.png",
       "kind": "capture",
-      "sha256": "2ea9c3244fbaaad5bbfb73914414980e23375abe865b54ae4024cfc32ff44fef",
+      "sha256": "e352827d67cf64c840c6fb62783e1aef3a6abda945100718eb41bb6e5f38196b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -250,15 +238,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The brighter grid remains distinct above the unfinished roof."
+      "note": "Same target with stronger grid."
     },
     {
       "path": "docs/screenshots/tile-grid.png",
       "kind": "capture",
-      "sha256": "ddcac02379787b9157e97fbdfed6f282c9c2d0af7858e71330b9ddace7771670",
+      "sha256": "edf618725a09911f9fc800d06bc74e957c6db2ab1fea69cac8a5b4ca512b96f9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -267,10 +254,9 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The softer grid and held wood remain visible at the same roof gap."
+      "note": "Subtle placement grid visible."
     },
     {
       "path": "media/icon-400.png",
@@ -279,7 +265,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The red pennant, brown post and grey foot stand out at 64 pixels."
+      "note": "Distinct silhouette at thumbnail size."
     }
   ]
 }
