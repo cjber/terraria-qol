@@ -120,14 +120,14 @@
 			}
 		},
 		"PvpLockConfig": {
-			"DisplayName": "Bloqueio de PvP",
+			"DisplayName": "Bloqueio de JvJ",
 			"Lock": {
-				"Label": "Bloqueio de PvP",
-				"Tooltip": "Desbloqueado deixa cada jogador escolher. Sempre ligado e Sempre desligado fixam o PvP para todos e bloqueiam o botão."
+				"Label": "Bloqueio de JvJ",
+				"Tooltip": "Desbloqueado deixa cada jogador escolher. Sempre ligado e Sempre desligado fixam o JvJ para todos e bloqueiam o botão."
 			},
 			"Notify": {
 				"Label": "Avisos de bloqueio",
-				"Tooltip": "Avisa no chat quando alguém tenta mudar o PvP bloqueado."
+				"Tooltip": "Avisa no chat quando alguém tenta mudar o JvJ bloqueado."
 			}
 		},
 		"CursorOpacity": {
@@ -152,17 +152,17 @@
 		"PvpLockMode": {
 			"Unlocked": {
 				"Label": "Desbloqueado",
-				"Tooltip": "Os jogadores alternam o PvP normalmente."
+				"Tooltip": "Os jogadores alternam o JvJ normalmente."
 			},
 			"AlwaysOn": {
 				"Label": "Sempre ligado",
-				"Tooltip": "Todos são hostis e não podem desligar o PvP."
+				"Tooltip": "Todos são hostis e não podem desligar o JvJ."
 			},
 			"AlwaysOff": {
 				"Label": "Sempre desligado",
-				"Tooltip": "Ninguém é hostil nem pode ligar o PvP."
+				"Tooltip": "Ninguém é hostil nem pode ligar o JvJ."
 			},
-			"Tooltip": "Como o servidor trata o botão de PvP dos jogadores."
+			"Tooltip": "Como o servidor trata o botão de JvJ dos jogadores."
 		}
 	},
 	"Keybinds": {
@@ -192,17 +192,17 @@
 		"ParticleDisabled": "Supressão de partículas desativada.",
 		"FogEnabled": "Remoção de névoa ativada",
 		"FogDisabled": "Remoção de névoa desativada",
-		"LockedOn": "Este servidor força o PvP ligado.",
-		"LockedOff": "Este servidor força o PvP desligado.",
-		"HostOnly": "Só o anfitrião pode alterar o bloqueio de PvP.",
-		"LockChanged": "Bloqueio de PvP definido como {0}."
+		"LockedOn": "Este servidor força o JvJ ligado.",
+		"LockedOff": "Este servidor força o JvJ desligado.",
+		"HostOnly": "Só o anfitrião pode alterar o bloqueio de JvJ.",
+		"LockChanged": "Bloqueio de JvJ definido como {0}."
 	},
 	"Command": {
 		"Usage": "/pvp <on|off|unlocked|status>",
-		"Description": "Ver ou alterar o bloqueio de PvP.",
+		"Description": "Ver ou alterar o bloqueio de JvJ.",
 		"Invalid": "Uso: /pvp <on|off|unlocked|status>",
-		"Status": "Bloqueio de PvP: {0}.",
-		"SaveFailed": "Não foi possível salvar o bloqueio de PvP."
+		"Status": "Bloqueio de JvJ: {0}.",
+		"SaveFailed": "Não foi possível salvar o bloqueio de JvJ."
 	},
 	"Items": {
 		"SurveyorFlag": {

@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Machine translations for French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish.
+- In Brazilian Portuguese, the PvP lock appears as JvJ in settings and chat. The command is `/pvp`.
 
 ## [1.3.0] - 2026-12-23
 
