@@ -1,218 +1,270 @@
-{
-	"SearchPlaceholder": "Cerca pacchetti risorse...",
-	"SearchHelp": "Cerca ovunque o usa name:, author:, desc: o file: per scegliere un campo. Metti le frasi tra virgolette e anteponi - alle parole da escludere.",
-	"AvailableFiltered": "Pacchetti disponibili ({Matched} di {Total})",
-	"EnabledFiltered": "Pacchetti attivi ({Matched} di {Total})",
-	"Configs": {
-		"QoLConfig": {
-			"DisplayName": "Impostazioni",
-			"Headers": {
-				"Cursor": "Cursore",
-				"TileGrid": "Griglia mattonelle",
-				"ParticleEffects": "Effetti particellari",
-				"RemoveFog": "Nebbia",
-				"PackSearch": "Ricerca pacchetti risorse",
-				"Surveyor": "Bandiere del geometra"
-			},
-			"CursorEnabled": {
-				"Label": "Attiva opzioni cursore",
-				"Tooltip": "Attiva o disattiva opacità del cursore, icona dell’oggetto in mano e tasto di cambio."
-			},
-			"CursorOpacityMode": {
-				"Label": "Opacità cursore",
-				"Tooltip": "Opacità del cursore. Opaco mantiene l’aspetto originale, traslucido vale il 60%, quasi trasparente il 25% e personalizzato usa il tuo valore."
-			},
-			"CursorCustomOpacityPercent": {
-				"Label": "Opacità personalizzata",
-				"Tooltip": "Opacità del cursore personalizzato, dal 5% al 100%."
-			},
-			"CursorShowHeldItem": {
-				"Label": "Mostra oggetto in mano",
-				"Tooltip": "Nel mondo mostra accanto al cursore l’icona dell’oggetto scelto nella barra rapida."
-			},
-			"CursorKeepOpaqueInUi": {
-				"Label": "Opaco nei menu e nell’interfaccia",
-				"Tooltip": "Mantiene il cursore ben visibile in inventario, mappa, chat e altri menu."
-			},
-			"CursorHeldItemScale": {
-				"Label": "Dimensioni oggetto in mano",
-				"Tooltip": "Scala dell’icona dell’oggetto in mano accanto al cursore."
-			},
-			"CursorHeldItemOpacityPercent": {
-				"Label": "Opacità oggetto in mano",
-				"Tooltip": "Opacità dell’icona dell’oggetto in mano accanto al cursore."
-			},
-			"TileGridEnabled": {
-				"Label": "Attiva opzioni griglia",
-				"Tooltip": "Attiva opacità, dissolvenza, occultamento durante i boss e scorciatoie della griglia."
-			},
-			"TileGridOpacityPercent": {
-				"Label": "Opacità griglia (%)",
-				"Tooltip": "100% è l’aspetto originale, 0% nasconde la griglia e fino al 300% la rende più luminosa. Attivala in Impostazioni > Interfaccia > Griglia mattonelle."
-			},
-			"TileGridMovementFadePercent": {
-				"Label": "Dissolvenza in movimento (%)",
-				"Tooltip": "100% applica la dissolvenza normale in movimento, 0% mantiene l’opacità scelta."
-			},
-			"TileGridHideDuringBosses": {
-				"Label": "Nascondi contro i boss",
-				"Tooltip": "Nasconde la griglia finché un boss è vivo."
-			},
-			"ParticleEffectsEnabled": {
-				"Label": "Sopprimi effetti",
-				"Tooltip": "Interruttore principale disattivato di base. Sopprime polvere, particelle e resti. Se spento mantiene gli effetti originali."
-			},
-			"ParticleEffectsDisableDust": {
-				"Label": "Disattiva polvere",
-				"Tooltip": "Con la soppressione attiva elimina la polvere e impedisce che ne appaia altra."
-			},
-			"ParticleEffectsDisableParticles": {
-				"Label": "Disattiva particelle",
-				"Tooltip": "Con la soppressione attiva elimina e blocca gli effetti particellari come le scie delle armi."
-			},
-			"ParticleEffectsDisableGore": {
-				"Label": "Disattiva resti",
-				"Tooltip": "Con la soppressione attiva elimina i resti e impedisce che ne appaiano altri."
-			},
-			"ParticleEffectsOnlyDuringBossFights": {
-				"Label": "Solo contro i boss",
-				"Tooltip": "Sopprime gli effetti solo finché un boss è vivo. Il gioco normale resta invariato."
-			},
-			"ParticleEffectsIncludeEvents": {
-				"Label": "Anche durante gli eventi",
-				"Tooltip": "Estende «Solo contro i boss» a invasioni, Luna di sangue, eclissi solare, Luna del gelo, Luna a zucca e Pioggia di slime."
-			},
-			"RemoveFogEnabled": {
-				"Label": "Rimuovi nebbia",
-				"Tooltip": "Rimuove la nebbia in superficie. I cursori sotto regolano la parte visibile di ogni strato."
-			},
-			"RemoveFogRainMistOpacity": {
-				"Label": "Opacità foschia da pioggia",
-				"Tooltip": "0% rimuove questo strato, 100% mantiene l’aspetto originale."
-			},
-			"RemoveFogGraveyardFogOpacity": {
-				"Label": "Opacità nebbia del cimitero",
-				"Tooltip": "0% rimuove questo strato, 100% mantiene l’aspetto originale."
-			},
-			"PackSearchEnabled": {
-				"Label": "Attiva ricerca pacchetti",
-				"Tooltip": "Attiva la barra di ricerca e i filtri negli elenchi di Pacchetti risorse."
-			},
-			"PackSearchRememberLastQuery": {
-				"Label": "Ricorda ultima ricerca",
-				"Tooltip": "Mantiene il filtro riaprendo Pacchetti risorse finché il gioco è in esecuzione."
-			},
-			"PackSearchAccentInsensitive": {
-				"Label": "Ignora accenti",
-				"Tooltip": "Le lettere senza accento trovano anche quelle accentate. Ad esempio, cafe trova Café."
-			},
-			"PackSearchAvailablePacks": {
-				"Label": "Cerca nei pacchetti disponibili",
-				"Tooltip": "Filtra l’elenco dei pacchetti disponibili."
-			},
-			"PackSearchEnabledPacks": {
-				"Label": "Cerca nei pacchetti attivi",
-				"Tooltip": "Filtra l’elenco dei pacchetti attivi."
-			},
-			"SurveyorEnabled": {
-				"Label": "Mostra bandiere su mappa e bussola",
-				"Tooltip": "Mostra le bandiere del geometra sulla mappa e la freccia accanto al personaggio. Bandiere e bussola restano nel gioco anche disattivando l’opzione."
-			}
-		},
-		"PvpLockConfig": {
-			"DisplayName": "Blocco PvP",
-			"Lock": {
-				"Label": "Blocco PvP",
-				"Tooltip": "Sbloccato lascia scegliere ai giocatori. Sempre attivo e Sempre disattivo fissano il PvP per tutti e bloccano il pulsante."
-			},
-			"Notify": {
-				"Label": "Messaggi di blocco",
-				"Tooltip": "Avvisa in chat se un giocatore cerca di cambiare il PvP bloccato."
-			}
-		},
-		"CursorOpacity": {
-			"Opaque": {
-				"Label": "Opaco",
-				"Tooltip": ""
-			},
-			"Translucent": {
-				"Label": "Traslucido",
-				"Tooltip": ""
-			},
-			"NearTransparent": {
-				"Label": "Quasi trasparente",
-				"Tooltip": ""
-			},
-			"Custom": {
-				"Label": "Personalizzato",
-				"Tooltip": "Usa il cursore dell’opacità personalizzata."
-			},
-			"Tooltip": ""
-		},
-		"PvpLockMode": {
-			"Unlocked": {
-				"Label": "Sbloccato",
-				"Tooltip": "I giocatori cambiano il PvP come al solito."
-			},
-			"AlwaysOn": {
-				"Label": "Sempre attivo",
-				"Tooltip": "Tutti sono ostili e non possono disattivare il PvP."
-			},
-			"AlwaysOff": {
-				"Label": "Sempre disattivo",
-				"Tooltip": "Nessuno è ostile né può attivare il PvP."
-			},
-			"Tooltip": "Come il server gestisce il pulsante PvP dei giocatori."
+SearchPlaceholder: Cerca pacchetti risorse...
+SearchHelp: Cerca ovunque o usa name:, author:, desc: o file: per scegliere un campo. Metti le frasi tra virgolette e anteponi - alle parole da escludere.
+AvailableFiltered: Pacchetti disponibili ({Matched} di {Total})
+EnabledFiltered: Pacchetti attivi ({Matched} di {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Impostazioni
+
+		Headers: {
+			Cursor: Cursore
+			TileGrid: Griglia mattonelle
+			ParticleEffects: Effetti particellari
+			RemoveFog: Nebbia
+			PackSearch: Ricerca pacchetti risorse
+			Surveyor: Bandiere del geometra
 		}
-	},
-	"Keybinds": {
-		"CycleOpacity.DisplayName": "Cambia opacità cursore",
-		"ToggleGrid.DisplayName": "Attiva o disattiva griglia",
-		"PeekGrid.DisplayName": "Tieni premuto per la griglia completa",
-		"ToggleSuppression.DisplayName": "Attiva o disattiva soppressione particelle",
-		"ToggleFog.DisplayName": "Attiva o disattiva rimozione nebbia"
-	},
-	"Messages": {
-		"CompassTracking": "Bersaglio bussola: {0}",
-		"TrackAll": "tutte le bandiere",
-		"Colour0": "bandiere rosse",
-		"Colour1": "bandiere blu",
-		"Colour2": "bandiere verdi",
-		"Colour3": "bandiere dorate",
-		"FlagOnMap0": "Bandiera rossa del geometra",
-		"FlagOnMap1": "Bandiera blu del geometra",
-		"FlagOnMap2": "Bandiera verde del geometra",
-		"FlagOnMap3": "Bandiera dorata del geometra",
-		"CompassFeet": "{0} piedi",
-		"CompassHere": "Qui",
-		"OpacityChanged": "Opacità cursore: {0} ({1}%)",
-		"GridHidden": "Griglia nascosta",
-		"GridShown": "Griglia al {0}%",
-		"ParticleEnabled": "Soppressione particelle attiva.",
-		"ParticleDisabled": "Soppressione particelle disattivata.",
-		"FogEnabled": "Rimozione nebbia attiva",
-		"FogDisabled": "Rimozione nebbia disattivata",
-		"LockedOn": "Questo server impone il PvP.",
-		"LockedOff": "Questo server vieta il PvP.",
-		"HostOnly": "Solo l’host può cambiare il blocco PvP.",
-		"LockChanged": "Blocco PvP impostato su {0}."
-	},
-	"Command": {
-		"Usage": "/pvp <on|off|unlocked|status>",
-		"Description": "Mostra o cambia il blocco PvP.",
-		"Invalid": "Uso: /pvp <on|off|unlocked|status>",
-		"Status": "Blocco PvP: {0}.",
-		"SaveFailed": "Impossibile salvare il blocco PvP."
-	},
-	"Items": {
-		"SurveyorFlag": {
-			"DisplayName": "Bandiera del geometra",
-			"Tooltip": "Pianta un gagliardetto visibile sulla mappa.\nClic destro sulla bandiera piazzata per cambiarne il colore."
-		},
-		"SurveyorCompass": {
-			"DisplayName": "Bussola del geometra",
-			"Tooltip": "Portala con te e una freccia indicherà la bandiera più vicina.\nUsala per seguire tutte le bandiere o un colore."
+
+		CursorEnabled: {
+			Label: Attiva opzioni cursore
+			Tooltip: Attiva o disattiva opacità del cursore, icona dell’oggetto in mano e tasto di cambio.
 		}
-	},
-	"Tiles.SurveyorFlagTile.MapEntry": "Bandiera del geometra"
+
+		CursorOpacityMode: {
+			Label: Opacità cursore
+			Tooltip: Opacità del cursore. Opaco mantiene l’aspetto originale, traslucido vale il 60%, quasi trasparente il 25% e personalizzato usa il tuo valore.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Opacità personalizzata
+			Tooltip: Opacità del cursore personalizzato, dal 5% al 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Mostra oggetto in mano
+			Tooltip: Nel mondo mostra accanto al cursore l’icona dell’oggetto scelto nella barra rapida.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Opaco nei menu e nell’interfaccia
+			Tooltip: Mantiene il cursore ben visibile in inventario, mappa, chat e altri menu.
+		}
+
+		CursorHeldItemScale: {
+			Label: Dimensioni oggetto in mano
+			Tooltip: Scala dell’icona dell’oggetto in mano accanto al cursore.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Opacità oggetto in mano
+			Tooltip: Opacità dell’icona dell’oggetto in mano accanto al cursore.
+		}
+
+		TileGridEnabled: {
+			Label: Attiva opzioni griglia
+			Tooltip: Attiva opacità, dissolvenza, occultamento durante i boss e scorciatoie della griglia.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Opacità griglia (%)
+			Tooltip: 100% è l’aspetto originale, 0% nasconde la griglia e fino al 300% la rende più luminosa. Attivala in Impostazioni > Interfaccia > Griglia mattonelle.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Dissolvenza in movimento (%)
+			Tooltip: 100% applica la dissolvenza normale in movimento, 0% mantiene l’opacità scelta.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Nascondi contro i boss
+			Tooltip: Nasconde la griglia finché un boss è vivo.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Sopprimi effetti
+			Tooltip: Interruttore principale disattivato di base. Sopprime polvere, particelle e resti. Se spento mantiene gli effetti originali.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Disattiva polvere
+			Tooltip: Con la soppressione attiva elimina la polvere e impedisce che ne appaia altra.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Disattiva particelle
+			Tooltip: Con la soppressione attiva elimina e blocca gli effetti particellari come le scie delle armi.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Disattiva resti
+			Tooltip: Con la soppressione attiva elimina i resti e impedisce che ne appaiano altri.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Solo contro i boss
+			Tooltip: Sopprime gli effetti solo finché un boss è vivo. Il gioco normale resta invariato.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: Anche durante gli eventi
+			Tooltip: Estende «Solo contro i boss» a invasioni, Luna di sangue, eclissi solare, Luna del gelo, Luna a zucca e Pioggia di slime.
+		}
+
+		RemoveFogEnabled: {
+			Label: Rimuovi nebbia
+			Tooltip: Rimuove la nebbia in superficie. I cursori sotto regolano la parte visibile di ogni strato.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Opacità foschia da pioggia
+			Tooltip: 0% rimuove questo strato, 100% mantiene l’aspetto originale.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Opacità nebbia del cimitero
+			Tooltip: 0% rimuove questo strato, 100% mantiene l’aspetto originale.
+		}
+
+		PackSearchEnabled: {
+			Label: Attiva ricerca pacchetti
+			Tooltip: Attiva la barra di ricerca e i filtri negli elenchi di Pacchetti risorse.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Ricorda ultima ricerca
+			Tooltip: Mantiene il filtro riaprendo Pacchetti risorse finché il gioco è in esecuzione.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Ignora accenti
+			Tooltip: Le lettere senza accento trovano anche quelle accentate. Ad esempio, cafe trova Café.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Cerca nei pacchetti disponibili
+			Tooltip: Filtra l’elenco dei pacchetti disponibili.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Cerca nei pacchetti attivi
+			Tooltip: Filtra l’elenco dei pacchetti attivi.
+		}
+
+		SurveyorEnabled: {
+			Label: Mostra bandiere su mappa e bussola
+			Tooltip: Mostra le bandiere del geometra sulla mappa e la freccia accanto al personaggio. Bandiere e bussola restano nel gioco anche disattivando l’opzione.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: Blocco PvP
+
+		Lock: {
+			Label: Blocco PvP
+			Tooltip: Sbloccato lascia scegliere ai giocatori. Sempre attivo e Sempre disattivo fissano il PvP per tutti e bloccano il pulsante.
+		}
+
+		Notify: {
+			Label: Messaggi di blocco
+			Tooltip: Avvisa in chat se un giocatore cerca di cambiare il PvP bloccato.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Opaco
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Traslucido
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Quasi trasparente
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Personalizzato
+			Tooltip: Usa il cursore dell’opacità personalizzata.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Sbloccato
+			Tooltip: I giocatori cambiano il PvP come al solito.
+		}
+
+		AlwaysOn: {
+			Label: Sempre attivo
+			Tooltip: Tutti sono ostili e non possono disattivare il PvP.
+		}
+
+		AlwaysOff: {
+			Label: Sempre disattivo
+			Tooltip: Nessuno è ostile né può attivare il PvP.
+		}
+
+		Tooltip: Come il server gestisce il pulsante PvP dei giocatori.
+	}
 }
+
+Keybinds: {
+	CycleOpacity.DisplayName: Cambia opacità cursore
+	ToggleGrid.DisplayName: Attiva o disattiva griglia
+	PeekGrid.DisplayName: Tieni premuto per la griglia completa
+	ToggleSuppression.DisplayName: Attiva o disattiva soppressione particelle
+	ToggleFog.DisplayName: Attiva o disattiva rimozione nebbia
+}
+
+Messages: {
+	CompassTracking: Bersaglio bussola: {0}
+	TrackAll: tutte le bandiere
+	Colour0: bandiere rosse
+	Colour1: bandiere blu
+	Colour2: bandiere verdi
+	Colour3: bandiere dorate
+	FlagOnMap0: Bandiera rossa del geometra
+	FlagOnMap1: Bandiera blu del geometra
+	FlagOnMap2: Bandiera verde del geometra
+	FlagOnMap3: Bandiera dorata del geometra
+	CompassFeet: "{0} piedi"
+	CompassHere: Qui
+	OpacityChanged: Opacità cursore: {0} ({1}%)
+	GridHidden: Griglia nascosta
+	GridShown: Griglia al {0}%
+	ParticleEnabled: Soppressione particelle attiva.
+	ParticleDisabled: Soppressione particelle disattivata.
+	FogEnabled: Rimozione nebbia attiva
+	FogDisabled: Rimozione nebbia disattivata
+	LockedOn: Questo server impone il PvP.
+	LockedOff: Questo server vieta il PvP.
+	HostOnly: Solo l’host può cambiare il blocco PvP.
+	LockChanged: Blocco PvP impostato su {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: Mostra o cambia il blocco PvP.
+	Invalid: Uso: /pvp <on|off|unlocked|status>
+	Status: Blocco PvP: {0}.
+	SaveFailed: Impossibile salvare il blocco PvP.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Bandiera del geometra
+		Tooltip:
+			'''
+			Pianta un gagliardetto visibile sulla mappa.
+			Clic destro sulla bandiera piazzata per cambiarne il colore.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Bussola del geometra
+		Tooltip:
+			'''
+			Portala con te e una freccia indicherà la bandiera più vicina.
+			Usala per seguire tutte le bandiere o un colore.
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: Bandiera del geometra

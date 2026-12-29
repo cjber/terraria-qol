@@ -1,218 +1,270 @@
-{
-	"SearchPlaceholder": "Buscar pacotes de recursos...",
-	"SearchHelp": "Pesquise em todos os campos ou use name:, author:, desc: ou file: para escolher um. Ponha frases entre aspas e use - antes de uma palavra para excluí-la.",
-	"AvailableFiltered": "Pacotes disponíveis ({Matched} de {Total})",
-	"EnabledFiltered": "Pacotes ativados ({Matched} de {Total})",
-	"Configs": {
-		"QoLConfig": {
-			"DisplayName": "Configurações",
-			"Headers": {
-				"Cursor": "Cursor",
-				"TileGrid": "Grade de Blocos",
-				"ParticleEffects": "Efeitos de partículas",
-				"RemoveFog": "Névoa",
-				"PackSearch": "Busca de pacotes de recursos",
-				"Surveyor": "Bandeiras do Agrimensor"
-			},
-			"CursorEnabled": {
-				"Label": "Ativar opções do cursor",
-				"Tooltip": "Ativa ou desativa a opacidade do cursor, o ícone do item na mão e a tecla de alternância."
-			},
-			"CursorOpacityMode": {
-				"Label": "Opacidade do cursor",
-				"Tooltip": "Opacidade do cursor. Opaco mantém o original, translúcido usa 60%, quase transparente usa 25% e personalizado usa o valor escolhido."
-			},
-			"CursorCustomOpacityPercent": {
-				"Label": "Opacidade personalizada",
-				"Tooltip": "Opacidade do cursor personalizado, de 5% a 100%."
-			},
-			"CursorShowHeldItem": {
-				"Label": "Mostrar item na mão",
-				"Tooltip": "No mundo, mostra ao lado do cursor o ícone do item selecionado na barra de atalhos."
-			},
-			"CursorKeepOpaqueInUi": {
-				"Label": "Opaco em menus e na interface",
-				"Tooltip": "Mantém o cursor totalmente visível no inventário, mapa, chat e outros menus."
-			},
-			"CursorHeldItemScale": {
-				"Label": "Tamanho do item na mão",
-				"Tooltip": "Escala do ícone do item na mão ao lado do cursor."
-			},
-			"CursorHeldItemOpacityPercent": {
-				"Label": "Opacidade do item na mão",
-				"Tooltip": "Opacidade do ícone do item na mão ao lado do cursor."
-			},
-			"TileGridEnabled": {
-				"Label": "Ativar opções da grade",
-				"Tooltip": "Controla opacidade, esmaecimento, ocultação em lutas com chefes e atalhos da grade."
-			},
-			"TileGridOpacityPercent": {
-				"Label": "Opacidade da grade (%)",
-				"Tooltip": "100% mantém o original, 0% oculta a grade e até 300% aumenta o brilho. Ative em Configurações > Interface > Grade de Blocos."
-			},
-			"TileGridMovementFadePercent": {
-				"Label": "Esmaecer ao se mover (%)",
-				"Tooltip": "100% usa o esmaecimento padrão ao se mover e 0% mantém a opacidade escolhida."
-			},
-			"TileGridHideDuringBosses": {
-				"Label": "Ocultar em lutas com chefes",
-				"Tooltip": "Oculta a grade enquanto houver um chefe vivo."
-			},
-			"ParticleEffectsEnabled": {
-				"Label": "Suprimir efeitos",
-				"Tooltip": "Chave geral desativada por padrão. Suprime poeira, partículas e restos. Desativada, mantém os efeitos originais."
-			},
-			"ParticleEffectsDisableDust": {
-				"Label": "Desativar poeira",
-				"Tooltip": "Com a supressão ativa, remove a poeira e impede que apareça mais."
-			},
-			"ParticleEffectsDisableParticles": {
-				"Label": "Desativar partículas",
-				"Tooltip": "Com a supressão ativa, remove e bloqueia efeitos de partículas como rastros de armas."
-			},
-			"ParticleEffectsDisableGore": {
-				"Label": "Desativar restos",
-				"Tooltip": "Com a supressão ativa, remove os restos e impede que apareçam mais."
-			},
-			"ParticleEffectsOnlyDuringBossFights": {
-				"Label": "Só em lutas com chefes",
-				"Tooltip": "Só suprime efeitos enquanto houver um chefe vivo. O jogo normal não muda."
-			},
-			"ParticleEffectsIncludeEvents": {
-				"Label": "Também em eventos",
-				"Tooltip": "Estende “Só em lutas com chefes” a invasões, Lua de Sangue, Eclipse Solar, Lua Congelada, Lua de Abóbora e Chuva de Geleias."
-			},
-			"RemoveFogEnabled": {
-				"Label": "Remover névoa",
-				"Tooltip": "Remove a névoa da superfície. Os controles abaixo ajustam quanto manter de cada camada."
-			},
-			"RemoveFogRainMistOpacity": {
-				"Label": "Opacidade da névoa de chuva",
-				"Tooltip": "0% remove esta camada e 100% mantém a aparência original."
-			},
-			"RemoveFogGraveyardFogOpacity": {
-				"Label": "Opacidade da névoa do cemitério",
-				"Tooltip": "0% remove esta camada e 100% mantém a aparência original."
-			},
-			"PackSearchEnabled": {
-				"Label": "Ativar busca de pacotes",
-				"Tooltip": "Ativa a barra de busca e os filtros das listas em Pacotes de recursos."
-			},
-			"PackSearchRememberLastQuery": {
-				"Label": "Lembrar última busca",
-				"Tooltip": "Mantém o filtro ao reabrir Pacotes de recursos até sair do jogo."
-			},
-			"PackSearchAccentInsensitive": {
-				"Label": "Ignorar acentos",
-				"Tooltip": "Letras sem acento também encontram as acentuadas. Assim, cafe encontra Café."
-			},
-			"PackSearchAvailablePacks": {
-				"Label": "Buscar em pacotes disponíveis",
-				"Tooltip": "Filtra a lista de pacotes disponíveis."
-			},
-			"PackSearchEnabledPacks": {
-				"Label": "Buscar em pacotes ativados",
-				"Tooltip": "Filtra a lista de pacotes ativados."
-			},
-			"SurveyorEnabled": {
-				"Label": "Mostrar bandeiras no mapa e na bússola",
-				"Tooltip": "Mostra bandeiras do agrimensor no mapa e a seta ao lado do personagem. Desativar mantém bandeiras e bússola no jogo."
-			}
-		},
-		"PvpLockConfig": {
-			"DisplayName": "Bloqueio de JvJ",
-			"Lock": {
-				"Label": "Bloqueio de JvJ",
-				"Tooltip": "Desbloqueado deixa cada jogador escolher. Sempre ligado e Sempre desligado fixam o JvJ para todos e bloqueiam o botão."
-			},
-			"Notify": {
-				"Label": "Avisos de bloqueio",
-				"Tooltip": "Avisa no chat quando alguém tenta mudar o JvJ bloqueado."
-			}
-		},
-		"CursorOpacity": {
-			"Opaque": {
-				"Label": "Opaco",
-				"Tooltip": ""
-			},
-			"Translucent": {
-				"Label": "Translúcido",
-				"Tooltip": ""
-			},
-			"NearTransparent": {
-				"Label": "Quase transparente",
-				"Tooltip": ""
-			},
-			"Custom": {
-				"Label": "Personalizado",
-				"Tooltip": "Use o controle de opacidade personalizada."
-			},
-			"Tooltip": ""
-		},
-		"PvpLockMode": {
-			"Unlocked": {
-				"Label": "Desbloqueado",
-				"Tooltip": "Os jogadores alternam o JvJ normalmente."
-			},
-			"AlwaysOn": {
-				"Label": "Sempre ligado",
-				"Tooltip": "Todos são hostis e não podem desligar o JvJ."
-			},
-			"AlwaysOff": {
-				"Label": "Sempre desligado",
-				"Tooltip": "Ninguém é hostil nem pode ligar o JvJ."
-			},
-			"Tooltip": "Como o servidor trata o botão de JvJ dos jogadores."
+SearchPlaceholder: Buscar pacotes de recursos...
+SearchHelp: Pesquise em todos os campos ou use name:, author:, desc: ou file: para escolher um. Ponha frases entre aspas e use - antes de uma palavra para excluí-la.
+AvailableFiltered: Pacotes disponíveis ({Matched} de {Total})
+EnabledFiltered: Pacotes ativados ({Matched} de {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Configurações
+
+		Headers: {
+			Cursor: Cursor
+			TileGrid: Grade de Blocos
+			ParticleEffects: Efeitos de partículas
+			RemoveFog: Névoa
+			PackSearch: Busca de pacotes de recursos
+			Surveyor: Bandeiras do Agrimensor
 		}
-	},
-	"Keybinds": {
-		"CycleOpacity.DisplayName": "Alternar opacidade do cursor",
-		"ToggleGrid.DisplayName": "Alternar grade de blocos",
-		"PeekGrid.DisplayName": "Segure para ver toda a grade",
-		"ToggleSuppression.DisplayName": "Alternar supressão de partículas",
-		"ToggleFog.DisplayName": "Alternar remoção da névoa"
-	},
-	"Messages": {
-		"CompassTracking": "A bússola segue: {0}",
-		"TrackAll": "todas as bandeiras",
-		"Colour0": "bandeiras vermelhas",
-		"Colour1": "bandeiras azuis",
-		"Colour2": "bandeiras verdes",
-		"Colour3": "bandeiras douradas",
-		"FlagOnMap0": "Bandeira Vermelha do Agrimensor",
-		"FlagOnMap1": "Bandeira Azul do Agrimensor",
-		"FlagOnMap2": "Bandeira Verde do Agrimensor",
-		"FlagOnMap3": "Bandeira Dourada do Agrimensor",
-		"CompassFeet": "{0} pés",
-		"CompassHere": "Aqui",
-		"OpacityChanged": "Opacidade do cursor: {0} ({1}%)",
-		"GridHidden": "Grade de blocos oculta",
-		"GridShown": "Grade de blocos em {0}%",
-		"ParticleEnabled": "Supressão de partículas ativada.",
-		"ParticleDisabled": "Supressão de partículas desativada.",
-		"FogEnabled": "Remoção de névoa ativada",
-		"FogDisabled": "Remoção de névoa desativada",
-		"LockedOn": "Este servidor força o JvJ ligado.",
-		"LockedOff": "Este servidor força o JvJ desligado.",
-		"HostOnly": "Só o anfitrião pode alterar o bloqueio de JvJ.",
-		"LockChanged": "Bloqueio de JvJ definido como {0}."
-	},
-	"Command": {
-		"Usage": "/pvp <on|off|unlocked|status>",
-		"Description": "Ver ou alterar o bloqueio de JvJ.",
-		"Invalid": "Uso: /pvp <on|off|unlocked|status>",
-		"Status": "Bloqueio de JvJ: {0}.",
-		"SaveFailed": "Não foi possível salvar o bloqueio de JvJ."
-	},
-	"Items": {
-		"SurveyorFlag": {
-			"DisplayName": "Bandeira do Agrimensor",
-			"Tooltip": "Coloca uma flâmula visível no mapa.\nClique com o botão direito na bandeira colocada para mudar a cor."
-		},
-		"SurveyorCompass": {
-			"DisplayName": "Bússola do Agrimensor",
-			"Tooltip": "Leve a bússola e uma seta apontará para a bandeira mais próxima.\nUse para seguir todas as bandeiras ou uma cor."
+
+		CursorEnabled: {
+			Label: Ativar opções do cursor
+			Tooltip: Ativa ou desativa a opacidade do cursor, o ícone do item na mão e a tecla de alternância.
 		}
-	},
-	"Tiles.SurveyorFlagTile.MapEntry": "Bandeira do Agrimensor"
+
+		CursorOpacityMode: {
+			Label: Opacidade do cursor
+			Tooltip: Opacidade do cursor. Opaco mantém o original, translúcido usa 60%, quase transparente usa 25% e personalizado usa o valor escolhido.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Opacidade personalizada
+			Tooltip: Opacidade do cursor personalizado, de 5% a 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Mostrar item na mão
+			Tooltip: No mundo, mostra ao lado do cursor o ícone do item selecionado na barra de atalhos.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Opaco em menus e na interface
+			Tooltip: Mantém o cursor totalmente visível no inventário, mapa, chat e outros menus.
+		}
+
+		CursorHeldItemScale: {
+			Label: Tamanho do item na mão
+			Tooltip: Escala do ícone do item na mão ao lado do cursor.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Opacidade do item na mão
+			Tooltip: Opacidade do ícone do item na mão ao lado do cursor.
+		}
+
+		TileGridEnabled: {
+			Label: Ativar opções da grade
+			Tooltip: Controla opacidade, esmaecimento, ocultação em lutas com chefes e atalhos da grade.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Opacidade da grade (%)
+			Tooltip: 100% mantém o original, 0% oculta a grade e até 300% aumenta o brilho. Ative em Configurações > Interface > Grade de Blocos.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Esmaecer ao se mover (%)
+			Tooltip: 100% usa o esmaecimento padrão ao se mover e 0% mantém a opacidade escolhida.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Ocultar em lutas com chefes
+			Tooltip: Oculta a grade enquanto houver um chefe vivo.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Suprimir efeitos
+			Tooltip: Chave geral desativada por padrão. Suprime poeira, partículas e restos. Desativada, mantém os efeitos originais.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Desativar poeira
+			Tooltip: Com a supressão ativa, remove a poeira e impede que apareça mais.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Desativar partículas
+			Tooltip: Com a supressão ativa, remove e bloqueia efeitos de partículas como rastros de armas.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Desativar restos
+			Tooltip: Com a supressão ativa, remove os restos e impede que apareçam mais.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Só em lutas com chefes
+			Tooltip: Só suprime efeitos enquanto houver um chefe vivo. O jogo normal não muda.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: Também em eventos
+			Tooltip: Estende “Só em lutas com chefes” a invasões, Lua de Sangue, Eclipse Solar, Lua Congelada, Lua de Abóbora e Chuva de Geleias.
+		}
+
+		RemoveFogEnabled: {
+			Label: Remover névoa
+			Tooltip: Remove a névoa da superfície. Os controles abaixo ajustam quanto manter de cada camada.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Opacidade da névoa de chuva
+			Tooltip: 0% remove esta camada e 100% mantém a aparência original.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Opacidade da névoa do cemitério
+			Tooltip: 0% remove esta camada e 100% mantém a aparência original.
+		}
+
+		PackSearchEnabled: {
+			Label: Ativar busca de pacotes
+			Tooltip: Ativa a barra de busca e os filtros das listas em Pacotes de recursos.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Lembrar última busca
+			Tooltip: Mantém o filtro ao reabrir Pacotes de recursos até sair do jogo.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Ignorar acentos
+			Tooltip: Letras sem acento também encontram as acentuadas. Assim, cafe encontra Café.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Buscar em pacotes disponíveis
+			Tooltip: Filtra a lista de pacotes disponíveis.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Buscar em pacotes ativados
+			Tooltip: Filtra a lista de pacotes ativados.
+		}
+
+		SurveyorEnabled: {
+			Label: Mostrar bandeiras no mapa e na bússola
+			Tooltip: Mostra bandeiras do agrimensor no mapa e a seta ao lado do personagem. Desativar mantém bandeiras e bússola no jogo.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: Bloqueio de JvJ
+
+		Lock: {
+			Label: Bloqueio de JvJ
+			Tooltip: Desbloqueado deixa cada jogador escolher. Sempre ligado e Sempre desligado fixam o JvJ para todos e bloqueiam o botão.
+		}
+
+		Notify: {
+			Label: Avisos de bloqueio
+			Tooltip: Avisa no chat quando alguém tenta mudar o JvJ bloqueado.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Opaco
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Translúcido
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Quase transparente
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Personalizado
+			Tooltip: Use o controle de opacidade personalizada.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Desbloqueado
+			Tooltip: Os jogadores alternam o JvJ normalmente.
+		}
+
+		AlwaysOn: {
+			Label: Sempre ligado
+			Tooltip: Todos são hostis e não podem desligar o JvJ.
+		}
+
+		AlwaysOff: {
+			Label: Sempre desligado
+			Tooltip: Ninguém é hostil nem pode ligar o JvJ.
+		}
+
+		Tooltip: Como o servidor trata o botão de JvJ dos jogadores.
+	}
 }
+
+Keybinds: {
+	CycleOpacity.DisplayName: Alternar opacidade do cursor
+	ToggleGrid.DisplayName: Alternar grade de blocos
+	PeekGrid.DisplayName: Segure para ver toda a grade
+	ToggleSuppression.DisplayName: Alternar supressão de partículas
+	ToggleFog.DisplayName: Alternar remoção da névoa
+}
+
+Messages: {
+	CompassTracking: A bússola segue: {0}
+	TrackAll: todas as bandeiras
+	Colour0: bandeiras vermelhas
+	Colour1: bandeiras azuis
+	Colour2: bandeiras verdes
+	Colour3: bandeiras douradas
+	FlagOnMap0: Bandeira Vermelha do Agrimensor
+	FlagOnMap1: Bandeira Azul do Agrimensor
+	FlagOnMap2: Bandeira Verde do Agrimensor
+	FlagOnMap3: Bandeira Dourada do Agrimensor
+	CompassFeet: "{0} pés"
+	CompassHere: Aqui
+	OpacityChanged: Opacidade do cursor: {0} ({1}%)
+	GridHidden: Grade de blocos oculta
+	GridShown: Grade de blocos em {0}%
+	ParticleEnabled: Supressão de partículas ativada.
+	ParticleDisabled: Supressão de partículas desativada.
+	FogEnabled: Remoção de névoa ativada
+	FogDisabled: Remoção de névoa desativada
+	LockedOn: Este servidor força o JvJ ligado.
+	LockedOff: Este servidor força o JvJ desligado.
+	HostOnly: Só o anfitrião pode alterar o bloqueio de JvJ.
+	LockChanged: Bloqueio de JvJ definido como {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: Ver ou alterar o bloqueio de JvJ.
+	Invalid: Uso: /pvp <on|off|unlocked|status>
+	Status: Bloqueio de JvJ: {0}.
+	SaveFailed: Não foi possível salvar o bloqueio de JvJ.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Bandeira do Agrimensor
+		Tooltip:
+			'''
+			Coloca uma flâmula visível no mapa.
+			Clique com o botão direito na bandeira colocada para mudar a cor.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Bússola do Agrimensor
+		Tooltip:
+			'''
+			Leve a bússola e uma seta apontará para a bandeira mais próxima.
+			Use para seguir todas as bandeiras ou uma cor.
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: Bandeira do Agrimensor

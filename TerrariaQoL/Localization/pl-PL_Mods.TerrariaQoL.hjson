@@ -1,218 +1,270 @@
-{
-	"SearchPlaceholder": "Szukaj pakietów zasobów...",
-	"SearchHelp": "Szukaj wszędzie lub wybierz pole za pomocą name:, author:, desc: lub file:. Ujmij frazę w cudzysłów i dodaj - przed słowem, aby je wykluczyć.",
-	"AvailableFiltered": "Dostępne pakiety ({Matched} z {Total})",
-	"EnabledFiltered": "Włączone pakiety ({Matched} z {Total})",
-	"Configs": {
-		"QoLConfig": {
-			"DisplayName": "Ustawienia",
-			"Headers": {
-				"Cursor": "Kursor",
-				"TileGrid": "Siatka płytek",
-				"ParticleEffects": "Efekty cząsteczkowe",
-				"RemoveFog": "Mgła",
-				"PackSearch": "Wyszukiwanie pakietów zasobów",
-				"Surveyor": "Flagi geodety"
-			},
-			"CursorEnabled": {
-				"Label": "Włącz opcje kursora",
-				"Tooltip": "Włącza lub wyłącza krycie kursora, ikonę trzymanego przedmiotu i klawisz zmiany krycia."
-			},
-			"CursorOpacityMode": {
-				"Label": "Krycie kursora",
-				"Tooltip": "Krycie kursora. Nieprzezroczysty zachowuje domyślny wygląd, półprzezroczysty ma 60% krycia, prawie przezroczysty 25%, a własny używa twojej wartości."
-			},
-			"CursorCustomOpacityPercent": {
-				"Label": "Własne krycie",
-				"Tooltip": "Krycie własnego kursora, od 5% do 100%."
-			},
-			"CursorShowHeldItem": {
-				"Label": "Pokaż trzymany przedmiot",
-				"Tooltip": "W świecie wyświetla przy kursorze ikonę przedmiotu wybranego na pasku skrótów."
-			},
-			"CursorKeepOpaqueInUi": {
-				"Label": "Nieprzezroczysty w menu i interfejsie",
-				"Tooltip": "Kursor pozostaje w pełni widoczny w ekwipunku, na mapie, na czacie i w innych menu."
-			},
-			"CursorHeldItemScale": {
-				"Label": "Rozmiar trzymanego przedmiotu",
-				"Tooltip": "Skala ikony trzymanego przedmiotu obok kursora."
-			},
-			"CursorHeldItemOpacityPercent": {
-				"Label": "Krycie trzymanego przedmiotu",
-				"Tooltip": "Krycie ikony trzymanego przedmiotu obok kursora."
-			},
-			"TileGridEnabled": {
-				"Label": "Włącz opcje siatki płytek",
-				"Tooltip": "Przełącza krycie, zanikanie, ukrywanie siatki podczas walk z bossami i skróty."
-			},
-			"TileGridOpacityPercent": {
-				"Label": "Krycie siatki (%)",
-				"Tooltip": "100% to wygląd domyślny, 0% ukrywa siatkę, a wartości do 300% ją rozjaśniają. Włącz w Ustawienia > Interfejs > Siatka płytek."
-			},
-			"TileGridMovementFadePercent": {
-				"Label": "Zanikanie w ruchu (%)",
-				"Tooltip": "100% to zwykłe zanikanie siatki w ruchu, 0% zachowuje wybrane krycie."
-			},
-			"TileGridHideDuringBosses": {
-				"Label": "Ukryj podczas walk z bossami",
-				"Tooltip": "Ukrywa siatkę, dopóki żyje boss."
-			},
-			"ParticleEffectsEnabled": {
-				"Label": "Wyłącz efekty",
-				"Tooltip": "Główny przełącznik, domyślnie wyłączony. Usuwa pył, cząsteczki i szczątki. Po wyłączeniu zachowuje zwykłe efekty."
-			},
-			"ParticleEffectsDisableDust": {
-				"Label": "Wyłącz pył",
-				"Tooltip": "Przy włączonym tłumieniu usuwa istniejący pył i zapobiega powstawaniu nowego."
-			},
-			"ParticleEffectsDisableParticles": {
-				"Label": "Wyłącz cząsteczki",
-				"Tooltip": "Przy włączonym tłumieniu usuwa i blokuje efekty cząsteczkowe, np. smugi broni."
-			},
-			"ParticleEffectsDisableGore": {
-				"Label": "Wyłącz szczątki",
-				"Tooltip": "Przy włączonym tłumieniu usuwa szczątki i blokuje pojawianie się nowych."
-			},
-			"ParticleEffectsOnlyDuringBossFights": {
-				"Label": "Tylko podczas walk z bossami",
-				"Tooltip": "Tłumi efekty tylko wtedy, gdy żyje boss. Nie zmienia zwykłej rozgrywki."
-			},
-			"ParticleEffectsIncludeEvents": {
-				"Label": "Także podczas wydarzeń",
-				"Tooltip": "Rozszerza „Tylko podczas walk z bossami” na inwazje, Krwawy księżyc, zaćmienie Słońca, Mroźny księżyc, Dyniowy księżyc i Deszcz szlamów."
-			},
-			"RemoveFogEnabled": {
-				"Label": "Usuń mgłę",
-				"Tooltip": "Usuwa mgłę na powierzchni. Suwaki poniżej określają, ile każdej warstwy zachować."
-			},
-			"RemoveFogRainMistOpacity": {
-				"Label": "Krycie mgiełki deszczowej",
-				"Tooltip": "0% usuwa tę warstwę, 100% zachowuje domyślny wygląd."
-			},
-			"RemoveFogGraveyardFogOpacity": {
-				"Label": "Krycie mgły cmentarnej",
-				"Tooltip": "0% usuwa tę warstwę, 100% zachowuje domyślny wygląd."
-			},
-			"PackSearchEnabled": {
-				"Label": "Włącz wyszukiwanie pakietów",
-				"Tooltip": "Przełącza pasek wyszukiwania i filtrowanie list na ekranie Pakiety zasobów."
-			},
-			"PackSearchRememberLastQuery": {
-				"Label": "Zapamiętaj ostatnie wyszukiwanie",
-				"Tooltip": "Zachowuje filtr po ponownym otwarciu pakietów zasobów do czasu zamknięcia gry."
-			},
-			"PackSearchAccentInsensitive": {
-				"Label": "Ignoruj znaki diakrytyczne",
-				"Tooltip": "Litery bez znaków diakrytycznych pasują też do liter z nimi, więc cafe znajdzie Café."
-			},
-			"PackSearchAvailablePacks": {
-				"Label": "Szukaj w dostępnych pakietach",
-				"Tooltip": "Filtruje listę dostępnych pakietów."
-			},
-			"PackSearchEnabledPacks": {
-				"Label": "Szukaj we włączonych pakietach",
-				"Tooltip": "Filtruje listę włączonych pakietów."
-			},
-			"SurveyorEnabled": {
-				"Label": "Pokaż flagi na mapie i kompasie",
-				"Tooltip": "Pokazuje flagi geodety na mapie i strzałkę przy postaci. Po wyłączeniu flagi i kompas pozostają w grze."
-			}
-		},
-		"PvpLockConfig": {
-			"DisplayName": "Blokada PvP",
-			"Lock": {
-				"Label": "Blokada PvP",
-				"Tooltip": "Odblokowane pozwala każdemu przełączać PvP. Zawsze włączone i Zawsze wyłączone ustawiają PvP wszystkim i blokują przycisk."
-			},
-			"Notify": {
-				"Label": "Komunikaty blokady",
-				"Tooltip": "Wyświetla wiadomość na czacie przy próbie zmiany zablokowanego PvP."
-			}
-		},
-		"CursorOpacity": {
-			"Opaque": {
-				"Label": "Nieprzezroczysty",
-				"Tooltip": ""
-			},
-			"Translucent": {
-				"Label": "Półprzezroczysty",
-				"Tooltip": ""
-			},
-			"NearTransparent": {
-				"Label": "Prawie przezroczysty",
-				"Tooltip": ""
-			},
-			"Custom": {
-				"Label": "Własny",
-				"Tooltip": "Użyj suwaka własnego krycia."
-			},
-			"Tooltip": ""
-		},
-		"PvpLockMode": {
-			"Unlocked": {
-				"Label": "Odblokowane",
-				"Tooltip": "Gracze przełączają PvP jak zwykle."
-			},
-			"AlwaysOn": {
-				"Label": "Zawsze włączone",
-				"Tooltip": "Wszyscy gracze są wrogo nastawieni i nie mogą wyłączyć PvP."
-			},
-			"AlwaysOff": {
-				"Label": "Zawsze wyłączone",
-				"Tooltip": "Nikt nie jest wrogo nastawiony ani nie może włączyć PvP."
-			},
-			"Tooltip": "Sposób obsługi przełącznika PvP graczy przez serwer."
+SearchPlaceholder: Szukaj pakietów zasobów...
+SearchHelp: Szukaj wszędzie lub wybierz pole za pomocą name:, author:, desc: lub file:. Ujmij frazę w cudzysłów i dodaj - przed słowem, aby je wykluczyć.
+AvailableFiltered: Dostępne pakiety ({Matched} z {Total})
+EnabledFiltered: Włączone pakiety ({Matched} z {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Ustawienia
+
+		Headers: {
+			Cursor: Kursor
+			TileGrid: Siatka płytek
+			ParticleEffects: Efekty cząsteczkowe
+			RemoveFog: Mgła
+			PackSearch: Wyszukiwanie pakietów zasobów
+			Surveyor: Flagi geodety
 		}
-	},
-	"Keybinds": {
-		"CycleOpacity.DisplayName": "Zmień krycie kursora",
-		"ToggleGrid.DisplayName": "Przełącz siatkę płytek",
-		"PeekGrid.DisplayName": "Przytrzymaj, by pokazać pełną siatkę",
-		"ToggleSuppression.DisplayName": "Przełącz tłumienie cząsteczek",
-		"ToggleFog.DisplayName": "Przełącz usuwanie mgły"
-	},
-	"Messages": {
-		"CompassTracking": "Cel kompasu: {0}",
-		"TrackAll": "wszystkie flagi",
-		"Colour0": "czerwone flagi",
-		"Colour1": "niebieskie flagi",
-		"Colour2": "zielone flagi",
-		"Colour3": "złote flagi",
-		"FlagOnMap0": "Czerwona flaga geodety",
-		"FlagOnMap1": "Niebieska flaga geodety",
-		"FlagOnMap2": "Zielona flaga geodety",
-		"FlagOnMap3": "Złota flaga geodety",
-		"CompassFeet": "{0} stóp",
-		"CompassHere": "Tutaj",
-		"OpacityChanged": "Krycie kursora: {0} ({1}%)",
-		"GridHidden": "Siatka płytek ukryta",
-		"GridShown": "Widoczność siatki: {0}%",
-		"ParticleEnabled": "Włączono tłumienie cząsteczek.",
-		"ParticleDisabled": "Wyłączono tłumienie cząsteczek.",
-		"FogEnabled": "Włączono usuwanie mgły",
-		"FogDisabled": "Wyłączono usuwanie mgły",
-		"LockedOn": "Ten serwer wymusza włączone PvP.",
-		"LockedOff": "Ten serwer wymusza wyłączone PvP.",
-		"HostOnly": "Tylko gospodarz może zmienić blokadę PvP.",
-		"LockChanged": "Ustawiono blokadę PvP: {0}."
-	},
-	"Command": {
-		"Usage": "/pvp <on|off|unlocked|status>",
-		"Description": "Pokaż lub zmień blokadę PvP.",
-		"Invalid": "Użycie: /pvp <on|off|unlocked|status>",
-		"Status": "Blokada PvP: {0}.",
-		"SaveFailed": "Nie udało się zapisać blokady PvP."
-	},
-	"Items": {
-		"SurveyorFlag": {
-			"DisplayName": "Flaga geodety",
-			"Tooltip": "Stawia chorągiewkę widoczną na mapie.\nKliknij postawioną flagę prawym przyciskiem, aby zmienić kolor."
-		},
-		"SurveyorCompass": {
-			"DisplayName": "Kompas geodety",
-			"Tooltip": "Noś kompas, a strzałka wskaże najbliższą flagę.\nUżyj go, by śledzić wszystkie flagi lub jeden kolor."
+
+		CursorEnabled: {
+			Label: Włącz opcje kursora
+			Tooltip: Włącza lub wyłącza krycie kursora, ikonę trzymanego przedmiotu i klawisz zmiany krycia.
 		}
-	},
-	"Tiles.SurveyorFlagTile.MapEntry": "Flaga geodety"
+
+		CursorOpacityMode: {
+			Label: Krycie kursora
+			Tooltip: Krycie kursora. Nieprzezroczysty zachowuje domyślny wygląd, półprzezroczysty ma 60% krycia, prawie przezroczysty 25%, a własny używa twojej wartości.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Własne krycie
+			Tooltip: Krycie własnego kursora, od 5% do 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Pokaż trzymany przedmiot
+			Tooltip: W świecie wyświetla przy kursorze ikonę przedmiotu wybranego na pasku skrótów.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Nieprzezroczysty w menu i interfejsie
+			Tooltip: Kursor pozostaje w pełni widoczny w ekwipunku, na mapie, na czacie i w innych menu.
+		}
+
+		CursorHeldItemScale: {
+			Label: Rozmiar trzymanego przedmiotu
+			Tooltip: Skala ikony trzymanego przedmiotu obok kursora.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Krycie trzymanego przedmiotu
+			Tooltip: Krycie ikony trzymanego przedmiotu obok kursora.
+		}
+
+		TileGridEnabled: {
+			Label: Włącz opcje siatki płytek
+			Tooltip: Przełącza krycie, zanikanie, ukrywanie siatki podczas walk z bossami i skróty.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Krycie siatki (%)
+			Tooltip: 100% to wygląd domyślny, 0% ukrywa siatkę, a wartości do 300% ją rozjaśniają. Włącz w Ustawienia > Interfejs > Siatka płytek.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Zanikanie w ruchu (%)
+			Tooltip: 100% to zwykłe zanikanie siatki w ruchu, 0% zachowuje wybrane krycie.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Ukryj podczas walk z bossami
+			Tooltip: Ukrywa siatkę, dopóki żyje boss.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Wyłącz efekty
+			Tooltip: Główny przełącznik, domyślnie wyłączony. Usuwa pył, cząsteczki i szczątki. Po wyłączeniu zachowuje zwykłe efekty.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Wyłącz pył
+			Tooltip: Przy włączonym tłumieniu usuwa istniejący pył i zapobiega powstawaniu nowego.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Wyłącz cząsteczki
+			Tooltip: Przy włączonym tłumieniu usuwa i blokuje efekty cząsteczkowe, np. smugi broni.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Wyłącz szczątki
+			Tooltip: Przy włączonym tłumieniu usuwa szczątki i blokuje pojawianie się nowych.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Tylko podczas walk z bossami
+			Tooltip: Tłumi efekty tylko wtedy, gdy żyje boss. Nie zmienia zwykłej rozgrywki.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: Także podczas wydarzeń
+			Tooltip: Rozszerza „Tylko podczas walk z bossami” na inwazje, Krwawy księżyc, zaćmienie Słońca, Mroźny księżyc, Dyniowy księżyc i Deszcz szlamów.
+		}
+
+		RemoveFogEnabled: {
+			Label: Usuń mgłę
+			Tooltip: Usuwa mgłę na powierzchni. Suwaki poniżej określają, ile każdej warstwy zachować.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Krycie mgiełki deszczowej
+			Tooltip: 0% usuwa tę warstwę, 100% zachowuje domyślny wygląd.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Krycie mgły cmentarnej
+			Tooltip: 0% usuwa tę warstwę, 100% zachowuje domyślny wygląd.
+		}
+
+		PackSearchEnabled: {
+			Label: Włącz wyszukiwanie pakietów
+			Tooltip: Przełącza pasek wyszukiwania i filtrowanie list na ekranie Pakiety zasobów.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Zapamiętaj ostatnie wyszukiwanie
+			Tooltip: Zachowuje filtr po ponownym otwarciu pakietów zasobów do czasu zamknięcia gry.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Ignoruj znaki diakrytyczne
+			Tooltip: Litery bez znaków diakrytycznych pasują też do liter z nimi, więc cafe znajdzie Café.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Szukaj w dostępnych pakietach
+			Tooltip: Filtruje listę dostępnych pakietów.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Szukaj we włączonych pakietach
+			Tooltip: Filtruje listę włączonych pakietów.
+		}
+
+		SurveyorEnabled: {
+			Label: Pokaż flagi na mapie i kompasie
+			Tooltip: Pokazuje flagi geodety na mapie i strzałkę przy postaci. Po wyłączeniu flagi i kompas pozostają w grze.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: Blokada PvP
+
+		Lock: {
+			Label: Blokada PvP
+			Tooltip: Odblokowane pozwala każdemu przełączać PvP. Zawsze włączone i Zawsze wyłączone ustawiają PvP wszystkim i blokują przycisk.
+		}
+
+		Notify: {
+			Label: Komunikaty blokady
+			Tooltip: Wyświetla wiadomość na czacie przy próbie zmiany zablokowanego PvP.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Nieprzezroczysty
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Półprzezroczysty
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Prawie przezroczysty
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Własny
+			Tooltip: Użyj suwaka własnego krycia.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Odblokowane
+			Tooltip: Gracze przełączają PvP jak zwykle.
+		}
+
+		AlwaysOn: {
+			Label: Zawsze włączone
+			Tooltip: Wszyscy gracze są wrogo nastawieni i nie mogą wyłączyć PvP.
+		}
+
+		AlwaysOff: {
+			Label: Zawsze wyłączone
+			Tooltip: Nikt nie jest wrogo nastawiony ani nie może włączyć PvP.
+		}
+
+		Tooltip: Sposób obsługi przełącznika PvP graczy przez serwer.
+	}
 }
+
+Keybinds: {
+	CycleOpacity.DisplayName: Zmień krycie kursora
+	ToggleGrid.DisplayName: Przełącz siatkę płytek
+	PeekGrid.DisplayName: Przytrzymaj, by pokazać pełną siatkę
+	ToggleSuppression.DisplayName: Przełącz tłumienie cząsteczek
+	ToggleFog.DisplayName: Przełącz usuwanie mgły
+}
+
+Messages: {
+	CompassTracking: Cel kompasu: {0}
+	TrackAll: wszystkie flagi
+	Colour0: czerwone flagi
+	Colour1: niebieskie flagi
+	Colour2: zielone flagi
+	Colour3: złote flagi
+	FlagOnMap0: Czerwona flaga geodety
+	FlagOnMap1: Niebieska flaga geodety
+	FlagOnMap2: Zielona flaga geodety
+	FlagOnMap3: Złota flaga geodety
+	CompassFeet: "{0} stóp"
+	CompassHere: Tutaj
+	OpacityChanged: Krycie kursora: {0} ({1}%)
+	GridHidden: Siatka płytek ukryta
+	GridShown: Widoczność siatki: {0}%
+	ParticleEnabled: Włączono tłumienie cząsteczek.
+	ParticleDisabled: Wyłączono tłumienie cząsteczek.
+	FogEnabled: Włączono usuwanie mgły
+	FogDisabled: Wyłączono usuwanie mgły
+	LockedOn: Ten serwer wymusza włączone PvP.
+	LockedOff: Ten serwer wymusza wyłączone PvP.
+	HostOnly: Tylko gospodarz może zmienić blokadę PvP.
+	LockChanged: Ustawiono blokadę PvP: {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: Pokaż lub zmień blokadę PvP.
+	Invalid: Użycie: /pvp <on|off|unlocked|status>
+	Status: Blokada PvP: {0}.
+	SaveFailed: Nie udało się zapisać blokady PvP.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Flaga geodety
+		Tooltip:
+			'''
+			Stawia chorągiewkę widoczną na mapie.
+			Kliknij postawioną flagę prawym przyciskiem, aby zmienić kolor.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Kompas geodety
+		Tooltip:
+			'''
+			Noś kompas, a strzałka wskaże najbliższą flagę.
+			Użyj go, by śledzić wszystkie flagi lub jeden kolor.
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: Flaga geodety
