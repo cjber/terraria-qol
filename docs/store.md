@@ -100,6 +100,10 @@ Use `/pvp` or `/pvp status` to show the lock, `/pvp on`, `/pvp off` and `/pvp un
 
 With PvP locked on, a notice in chat tells the player the server keeps PvP on.
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Requires tModLoader for Terraria 1.4.4. The mod uses `side = Both`: the flags are world content and the PvP lock is a server option, so in multiplayer install it on the server and on every client. The interface options change only your own screen. Flags are kept in the world file; removing the mod takes the flags and the compass with it. The compass, map icons and every other option can be switched off in the mod config.

@@ -1,0 +1,218 @@
+{
+	"SearchPlaceholder": "Rechercher des packs de ressources...",
+	"SearchHelp": "Recherchez partout ou ciblez un champ avec name:, author:, desc: ou file:. Mettez une expression entre guillemets et placez - devant un mot pour l’exclure.",
+	"AvailableFiltered": "Packs disponibles ({Matched} sur {Total})",
+	"EnabledFiltered": "Packs activés ({Matched} sur {Total})",
+	"Configs": {
+		"QoLConfig": {
+			"DisplayName": "Paramètres",
+			"Headers": {
+				"Cursor": "Curseur",
+				"TileGrid": "Grille de tuiles",
+				"ParticleEffects": "Effets de particules",
+				"RemoveFog": "Brouillard",
+				"PackSearch": "Recherche de packs de ressources",
+				"Surveyor": "Drapeaux d’arpenteur"
+			},
+			"CursorEnabled": {
+				"Label": "Activer les options du curseur",
+				"Tooltip": "Active ou désactive l’opacité du curseur, l’icône de l’objet en main et la touche de changement."
+			},
+			"CursorOpacityMode": {
+				"Label": "Opacité du curseur",
+				"Tooltip": "Opacité du curseur. Opaque conserve l’aspect initial, translucide vaut 60 %, presque transparent 25 % et personnalisé utilise votre valeur."
+			},
+			"CursorCustomOpacityPercent": {
+				"Label": "Opacité personnalisée",
+				"Tooltip": "Opacité du curseur personnalisé, de 5 % à 100 %."
+			},
+			"CursorShowHeldItem": {
+				"Label": "Afficher l’objet en main",
+				"Tooltip": "En jeu, affiche près du curseur l’icône de l’objet choisi dans la barre de raccourcis."
+			},
+			"CursorKeepOpaqueInUi": {
+				"Label": "Opaque dans les menus et l’interface",
+				"Tooltip": "Le curseur reste bien visible dans l’inventaire, la carte, le chat et les autres menus."
+			},
+			"CursorHeldItemScale": {
+				"Label": "Taille de l’objet en main",
+				"Tooltip": "Échelle de l’icône de l’objet en main près du curseur."
+			},
+			"CursorHeldItemOpacityPercent": {
+				"Label": "Opacité de l’objet en main",
+				"Tooltip": "Opacité de l’icône de l’objet en main près du curseur."
+			},
+			"TileGridEnabled": {
+				"Label": "Activer les options de grille",
+				"Tooltip": "Active l’opacité, le fondu, le masquage face aux boss et les raccourcis de grille."
+			},
+			"TileGridOpacityPercent": {
+				"Label": "Opacité de la grille (%)",
+				"Tooltip": "100 % donne l’aspect initial, 0 % masque la grille et jusqu’à 300 % la rend plus lumineuse. Activez-la dans Paramètres > Interface > Grille de tuiles."
+			},
+			"TileGridMovementFadePercent": {
+				"Label": "Fondu en mouvement (%)",
+				"Tooltip": "100 % applique le fondu normal en mouvement, 0 % conserve l’opacité choisie."
+			},
+			"TileGridHideDuringBosses": {
+				"Label": "Masquer face aux boss",
+				"Tooltip": "Masque la grille tant qu’un boss est en vie."
+			},
+			"ParticleEffectsEnabled": {
+				"Label": "Masquer les effets",
+				"Tooltip": "Interrupteur général désactivé par défaut. Masque poussière, particules et débris sanglants. Désactivé, il conserve les effets d’origine."
+			},
+			"ParticleEffectsDisableDust": {
+				"Label": "Désactiver la poussière",
+				"Tooltip": "Quand les effets sont masqués, supprime la poussière et empêche sa formation."
+			},
+			"ParticleEffectsDisableParticles": {
+				"Label": "Désactiver les particules",
+				"Tooltip": "Quand les effets sont masqués, supprime et bloque les effets de particules tels que les traînées d’armes."
+			},
+			"ParticleEffectsDisableGore": {
+				"Label": "Désactiver les débris sanglants",
+				"Tooltip": "Quand les effets sont masqués, supprime les débris sanglants et empêche leur apparition."
+			},
+			"ParticleEffectsOnlyDuringBossFights": {
+				"Label": "Uniquement face aux boss",
+				"Tooltip": "Ne masque les effets que tant qu’un boss est en vie. Le reste du jeu est inchangé."
+			},
+			"ParticleEffectsIncludeEvents": {
+				"Label": "Aussi pendant les événements",
+				"Tooltip": "Étend « Uniquement face aux boss » aux invasions, à la Lune de sang, à l’éclipse solaire, à la Lune de givre, à la Lune citrouille et à la Pluie de gelées."
+			},
+			"RemoveFogEnabled": {
+				"Label": "Retirer le brouillard",
+				"Tooltip": "Retire le brouillard de surface. Les curseurs suivants règlent la part visible de chaque couche."
+			},
+			"RemoveFogRainMistOpacity": {
+				"Label": "Opacité de la brume de pluie",
+				"Tooltip": "0 % retire cette couche, 100 % conserve son aspect initial."
+			},
+			"RemoveFogGraveyardFogOpacity": {
+				"Label": "Opacité du brouillard du cimetière",
+				"Tooltip": "0 % retire cette couche, 100 % conserve son aspect initial."
+			},
+			"PackSearchEnabled": {
+				"Label": "Activer la recherche de packs",
+				"Tooltip": "Active la barre de recherche et le filtrage des listes dans Packs de ressources."
+			},
+			"PackSearchRememberLastQuery": {
+				"Label": "Mémoriser la dernière recherche",
+				"Tooltip": "Conserve le filtre à la réouverture des packs de ressources tant que le jeu tourne."
+			},
+			"PackSearchAccentInsensitive": {
+				"Label": "Ignorer les accents",
+				"Tooltip": "Les lettres sans accent trouvent aussi les lettres accentuées. Ainsi, cafe trouve Café."
+			},
+			"PackSearchAvailablePacks": {
+				"Label": "Chercher dans les packs disponibles",
+				"Tooltip": "Filtre la liste des packs disponibles."
+			},
+			"PackSearchEnabledPacks": {
+				"Label": "Chercher dans les packs activés",
+				"Tooltip": "Filtre la liste des packs activés."
+			},
+			"SurveyorEnabled": {
+				"Label": "Afficher les drapeaux sur la carte et la boussole",
+				"Tooltip": "Affiche les drapeaux d’arpenteur sur la carte et la flèche près du personnage. Les drapeaux et la boussole restent en jeu si vous désactivez l’option."
+			}
+		},
+		"PvpLockConfig": {
+			"DisplayName": "Verrouillage du JcJ",
+			"Lock": {
+				"Label": "Verrouillage du JcJ",
+				"Tooltip": "Débloqué laisse chacun choisir. Toujours activé et Toujours désactivé imposent le JcJ à tous et bloquent le bouton."
+			},
+			"Notify": {
+				"Label": "Messages de verrouillage",
+				"Tooltip": "Affiche un message dans le chat si un joueur tente de changer le JcJ verrouillé."
+			}
+		},
+		"CursorOpacity": {
+			"Opaque": {
+				"Label": "Opaque",
+				"Tooltip": ""
+			},
+			"Translucent": {
+				"Label": "Translucide",
+				"Tooltip": ""
+			},
+			"NearTransparent": {
+				"Label": "Presque transparent",
+				"Tooltip": ""
+			},
+			"Custom": {
+				"Label": "Personnalisé",
+				"Tooltip": "Utilisez le curseur d’opacité personnalisée."
+			},
+			"Tooltip": ""
+		},
+		"PvpLockMode": {
+			"Unlocked": {
+				"Label": "Débloqué",
+				"Tooltip": "Les joueurs changent le JcJ comme d’habitude."
+			},
+			"AlwaysOn": {
+				"Label": "Toujours activé",
+				"Tooltip": "Tous les joueurs sont hostiles et ne peuvent pas désactiver le JcJ."
+			},
+			"AlwaysOff": {
+				"Label": "Toujours désactivé",
+				"Tooltip": "Personne n’est hostile et personne ne peut activer le JcJ."
+			},
+			"Tooltip": "Gestion du bouton JcJ de chaque joueur par le serveur."
+		}
+	},
+	"Keybinds": {
+		"CycleOpacity.DisplayName": "Changer l’opacité du curseur",
+		"ToggleGrid.DisplayName": "Afficher ou masquer la grille",
+		"PeekGrid.DisplayName": "Maintenir pour voir toute la grille",
+		"ToggleSuppression.DisplayName": "Basculer le masquage des particules",
+		"ToggleFog.DisplayName": "Basculer le retrait du brouillard"
+	},
+	"Messages": {
+		"CompassTracking": "Cible de la boussole : {0}",
+		"TrackAll": "tous les drapeaux",
+		"Colour0": "drapeaux rouges",
+		"Colour1": "drapeaux bleus",
+		"Colour2": "drapeaux verts",
+		"Colour3": "drapeaux dorés",
+		"FlagOnMap0": "Drapeau rouge d’arpenteur",
+		"FlagOnMap1": "Drapeau bleu d’arpenteur",
+		"FlagOnMap2": "Drapeau vert d’arpenteur",
+		"FlagOnMap3": "Drapeau doré d’arpenteur",
+		"CompassFeet": "{0} pieds",
+		"CompassHere": "Ici",
+		"OpacityChanged": "Opacité du curseur : {0} ({1} %)",
+		"GridHidden": "Grille de tuiles masquée",
+		"GridShown": "Grille de tuiles à {0} %",
+		"ParticleEnabled": "Masquage des particules activé.",
+		"ParticleDisabled": "Masquage des particules désactivé.",
+		"FogEnabled": "Retrait du brouillard activé",
+		"FogDisabled": "Retrait du brouillard désactivé",
+		"LockedOn": "Ce serveur impose le JcJ.",
+		"LockedOff": "Ce serveur interdit le JcJ.",
+		"HostOnly": "Seul l’hôte peut modifier le verrouillage du JcJ.",
+		"LockChanged": "Verrouillage du JcJ réglé sur {0}."
+	},
+	"Command": {
+		"Usage": "/pvp <on|off|unlocked|status>",
+		"Description": "Afficher ou modifier le verrouillage du JcJ.",
+		"Invalid": "Utilisation : /pvp <on|off|unlocked|status>",
+		"Status": "Verrouillage du JcJ : {0}.",
+		"SaveFailed": "Impossible d’enregistrer le verrouillage du JcJ."
+	},
+	"Items": {
+		"SurveyorFlag": {
+			"DisplayName": "Drapeau d’arpenteur",
+			"Tooltip": "Plante un fanion visible sur la carte.\nClic droit sur le drapeau posé pour changer sa couleur."
+		},
+		"SurveyorCompass": {
+			"DisplayName": "Boussole d’arpenteur",
+			"Tooltip": "Portez-la pour qu’une flèche indique le drapeau le plus proche.\nUtilisez-la pour suivre tous les drapeaux ou une seule couleur."
+		}
+	},
+	"Tiles.SurveyorFlagTile.MapEntry": "Drapeau d’arpenteur"
+}

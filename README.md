@@ -144,6 +144,10 @@ On a dedicated server or in multiplayer, the host or the server console can chan
 
 With PvP locked on, a notice in chat tells the player the server keeps PvP on.
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Built for tModLoader 2026.10.3.1 on Terraria 1.4.4. The mod uses `side = Both` because the PvP lock is a server option: in multiplayer install it on the server and on every client. The client options change only your own screen and do not change world data, drops, movement or gameplay; they work in single player and on a multiplayer server with the mod installed. The PvP lock works in single player and multiplayer and leaves teams untouched. The mod adds two items and one block: flags stay in the world file, so a world that held flags keeps them only while the mod is installed.
