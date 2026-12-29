@@ -1,0 +1,270 @@
+SearchPlaceholder: Buscar paquetes de recursos...
+SearchHelp: Busca en todos los campos o usa name:, author:, desc: o file: para elegir uno. Entrecomilla las frases y añade - delante de una palabra para excluirla.
+AvailableFiltered: Paquetes disponibles ({Matched} de {Total})
+EnabledFiltered: Paquetes activos ({Matched} de {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Ajustes
+
+		Headers: {
+			Cursor: Cursor
+			TileGrid: Red de ladrillos
+			ParticleEffects: Efectos de partículas
+			RemoveFog: Niebla
+			PackSearch: Búsqueda de paquetes de recursos
+			Surveyor: Banderas de topógrafo
+		}
+
+		CursorEnabled: {
+			Label: Activar opciones del cursor
+			Tooltip: Activa o desactiva la opacidad del cursor, el icono del objeto en mano y la tecla de cambio.
+		}
+
+		CursorOpacityMode: {
+			Label: Opacidad del cursor
+			Tooltip: Opacidad del cursor. Opaco es el original, translúcido equivale al 60%, casi transparente al 25% y personalizado usa tu valor.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Opacidad personalizada
+			Tooltip: Opacidad del cursor personalizado, del 5% al 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Mostrar objeto en mano
+			Tooltip: Muestra en el mundo el icono del objeto seleccionado en la barra rápida junto al cursor.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Opaco en menús e interfaz
+			Tooltip: Mantiene el cursor totalmente visible en el inventario, el mapa, el chat y otros menús.
+		}
+
+		CursorHeldItemScale: {
+			Label: Tamaño del objeto en mano
+			Tooltip: Escala del icono del objeto en mano junto al cursor.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Opacidad del objeto en mano
+			Tooltip: Opacidad del icono del objeto en mano junto al cursor.
+		}
+
+		TileGridEnabled: {
+			Label: Activar opciones de la red de ladrillos
+			Tooltip: Controla la opacidad, el desvanecimiento, la ocultación ante jefes y los atajos de la red.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Opacidad de la red (%)
+			Tooltip: 100% es el aspecto original, 0% oculta la red y hasta un 300% la hace más brillante. Actívala en Ajustes > Interfaz > Red de ladrillos.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Desvanecer al moverse (%)
+			Tooltip: 100% aplica el desvanecimiento normal al moverte y 0% conserva la opacidad elegida.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Ocultar al luchar contra jefes
+			Tooltip: Oculta la red mientras haya un jefe vivo.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Suprimir efectos
+			Tooltip: Interruptor general desactivado por defecto. Suprime polvo, partículas y restos. Apagado conserva los efectos originales.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Desactivar polvo
+			Tooltip: Al suprimir efectos, elimina el polvo existente e impide que aparezca más.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Desactivar partículas
+			Tooltip: Al suprimir efectos, elimina y bloquea las partículas coordinadas, como las estelas de armas.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Desactivar restos
+			Tooltip: Al suprimir efectos, elimina los restos existentes e impide que aparezcan más.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Solo al luchar contra jefes
+			Tooltip: Solo suprime efectos mientras haya un jefe vivo. No afecta al juego normal.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: También en eventos
+			Tooltip: Amplía «Solo al luchar contra jefes» a invasiones, Luna de Sangre, eclipse solar, Luna Gélida, Luna calabaza y Lluvia de slime.
+		}
+
+		RemoveFogEnabled: {
+			Label: Quitar niebla
+			Tooltip: Quita la niebla de la superficie. Los controles siguientes ajustan cuánto conservar de cada capa.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Opacidad de la bruma de lluvia
+			Tooltip: El 0% quita esta capa y el 100% conserva su aspecto original.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Opacidad de la niebla del cementerio
+			Tooltip: El 0% quita esta capa y el 100% conserva su aspecto original.
+		}
+
+		PackSearchEnabled: {
+			Label: Activar búsqueda de paquetes
+			Tooltip: Activa la barra de búsqueda y los filtros de listas en Paquetes de recursos.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Recordar última búsqueda
+			Tooltip: Conserva el filtro al volver a abrir Paquetes de recursos hasta salir del juego.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Ignorar tildes
+			Tooltip: Las letras sin tilde coinciden con las acentuadas. Así, cafe encuentra Café.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Buscar en paquetes disponibles
+			Tooltip: Filtra la lista de paquetes disponibles.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Buscar en paquetes activos
+			Tooltip: Filtra la lista de paquetes activos.
+		}
+
+		SurveyorEnabled: {
+			Label: Mostrar banderas en mapa y brújula
+			Tooltip: Muestra las banderas de topógrafo en el mapa y la flecha junto al personaje. Al desactivarlo, las banderas y la brújula siguen en el juego.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: Bloqueo de JcJ
+
+		Lock: {
+			Label: Bloqueo de JcJ
+			Tooltip: Desbloqueado deja elegir a cada jugador. Siempre activo y Siempre inactivo fijan el JcJ para todos y bloquean el botón.
+		}
+
+		Notify: {
+			Label: Avisos de bloqueo
+			Tooltip: Avisa en el chat al intentar cambiar el JcJ bloqueado.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Opaco
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Translúcido
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Casi transparente
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Personalizado
+			Tooltip: Usa el control de opacidad personalizada.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Desbloqueado
+			Tooltip: Cada jugador cambia el JcJ como siempre.
+		}
+
+		AlwaysOn: {
+			Label: Siempre activo
+			Tooltip: Todos son hostiles y no pueden desactivar el JcJ.
+		}
+
+		AlwaysOff: {
+			Label: Siempre inactivo
+			Tooltip: Nadie es hostil ni puede activar el JcJ.
+		}
+
+		Tooltip: Cómo gestiona el servidor el botón de JcJ de cada jugador.
+	}
+}
+
+Keybinds: {
+	CycleOpacity.DisplayName: Alternar opacidad del cursor
+	ToggleGrid.DisplayName: Alternar red de ladrillos
+	PeekGrid.DisplayName: Mantener para ver la red completa
+	ToggleSuppression.DisplayName: Alternar supresión de partículas
+	ToggleFog.DisplayName: Alternar eliminación de niebla
+}
+
+Messages: {
+	CompassTracking: La brújula sigue: {0}
+	TrackAll: todas las banderas
+	Colour0: banderas rojas
+	Colour1: banderas azules
+	Colour2: banderas verdes
+	Colour3: banderas doradas
+	FlagOnMap0: Bandera roja de topógrafo
+	FlagOnMap1: Bandera azul de topógrafo
+	FlagOnMap2: Bandera verde de topógrafo
+	FlagOnMap3: Bandera dorada de topógrafo
+	CompassFeet: "{0} pies"
+	CompassHere: Aquí
+	OpacityChanged: Opacidad del cursor: {0} ({1}%)
+	GridHidden: Red de ladrillos oculta
+	GridShown: Red de ladrillos al {0}%
+	ParticleEnabled: Supresión de partículas activada.
+	ParticleDisabled: Supresión de partículas desactivada.
+	FogEnabled: Eliminación de niebla activada
+	FogDisabled: Eliminación de niebla desactivada
+	LockedOn: Este servidor obliga a activar el JcJ.
+	LockedOff: Este servidor obliga a desactivar el JcJ.
+	HostOnly: Solo el anfitrión puede cambiar el bloqueo de JcJ.
+	LockChanged: Bloqueo de JcJ ajustado a {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: Ver o cambiar el bloqueo de JcJ.
+	Invalid: Uso: /pvp <on|off|unlocked|status>
+	Status: Bloqueo de JcJ: {0}.
+	SaveFailed: No se pudo guardar el bloqueo de JcJ.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Bandera de topógrafo
+		Tooltip:
+			'''
+			Planta un banderín visible en el mapa.
+			Haz clic derecho en la bandera colocada para cambiar su color.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Brújula de topógrafo
+		Tooltip:
+			'''
+			Llévala para que una flecha señale la bandera más cercana.
+			Úsala para seguir todas las banderas o un solo color.
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: Bandera de topógrafo

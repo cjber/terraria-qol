@@ -1,0 +1,270 @@
+SearchPlaceholder: 搜索资源包……
+SearchHelp: 搜索所有字段，或用 name:、author:、desc: 或 file: 指定字段。用引号括住短语，在字词前加 - 可将其排除。
+AvailableFiltered: 可用资源包（{Matched}/{Total}）
+EnabledFiltered: 已启用资源包（{Matched}/{Total}）
+
+Configs: {
+	QoLConfig: {
+		DisplayName: 设置
+
+		Headers: {
+			Cursor: 光标
+			TileGrid: 图格网格
+			ParticleEffects: 粒子效果
+			RemoveFog: 雾
+			PackSearch: 资源包搜索
+			Surveyor: 测量旗
+		}
+
+		CursorEnabled: {
+			Label: 启用光标选项
+			Tooltip: 开关光标不透明度、手持物品图标和切换键。
+		}
+
+		CursorOpacityMode: {
+			Label: 光标不透明度
+			Tooltip: 鼠标光标的不透明度。不透明为原版样式，半透明为60%，近乎透明为25%，自定义使用你选择的百分比。
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: 自定义不透明度
+			Tooltip: 选择自定义光标时的不透明度，范围为5%到100%。
+		}
+
+		CursorShowHeldItem: {
+			Label: 显示手持物品
+			Tooltip: 进入世界后在光标旁显示快捷栏所选物品的图标。
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: 菜单和界面中不透明
+			Tooltip: 打开物品栏、地图、聊天或其他菜单时保持光标完全可见。
+		}
+
+		CursorHeldItemScale: {
+			Label: 手持物品大小
+			Tooltip: 光标旁手持物品图标的缩放比例。
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: 手持物品不透明度
+			Tooltip: 光标旁手持物品图标的不透明度。
+		}
+
+		TileGridEnabled: {
+			Label: 启用图格网格选项
+			Tooltip: 开关网格不透明度、淡出、Boss战隐藏和快捷键。
+		}
+
+		TileGridOpacityPercent: {
+			Label: 网格不透明度（%）
+			Tooltip: 100%为原版外观，0%隐藏网格，最高可调至300%以提高亮度。请在设置 > 界面 > 图格网格中开启。
+		}
+
+		TileGridMovementFadePercent: {
+			Label: 移动时淡出（%）
+			Tooltip: 移动时网格的淡出程度。100%为原版淡出效果，0%保持所选不透明度。
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Boss战时隐藏
+			Tooltip: 有Boss存活时隐藏图格网格。
+		}
+
+		ParticleEffectsEnabled: {
+			Label: 屏蔽特效
+			Tooltip: 总开关，默认关闭。开启后屏蔽尘埃、粒子效果和残骸，关闭则保留原版效果。
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: 禁用尘埃
+			Tooltip: 屏蔽特效时清除已有尘埃并阻止生成新尘埃。
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: 禁用粒子效果
+			Tooltip: 屏蔽特效时清除并阻止粒子编排器生成的效果，如武器拖尾。
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: 禁用残骸
+			Tooltip: 屏蔽特效时清除已有残骸并阻止生成新残骸。
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: 仅限Boss战
+			Tooltip: 仅在有Boss存活时屏蔽特效，平时不受影响。
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: 事件期间也屏蔽
+			Tooltip: 启用“仅限Boss战”时，在入侵、血月、日食、霜月、南瓜月和史莱姆雨期间也屏蔽特效。
+		}
+
+		RemoveFogEnabled: {
+			Label: 移除雾气
+			Tooltip: 移除地表雾气。下方滑块可设置每层雾气的保留量。
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: 雨雾不透明度
+			Tooltip: 设为0%移除此层，100%保持原版外观。
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: 墓地雾气不透明度
+			Tooltip: 设为0%移除此层，100%保持原版外观。
+		}
+
+		PackSearchEnabled: {
+			Label: 启用资源包搜索
+			Tooltip: 开关资源包界面的搜索栏和列表筛选功能。
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: 记住上次搜索
+			Tooltip: 本次游戏期间保留上次搜索，重新打开资源包时使用相同筛选条件。
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: 忽略重音符号
+			Tooltip: 无重音字母也匹配带重音的字母，例如输入cafe可找到Café。
+		}
+
+		PackSearchAvailablePacks: {
+			Label: 搜索可用资源包
+			Tooltip: 将搜索应用于可用资源包列表。
+		}
+
+		PackSearchEnabledPacks: {
+			Label: 搜索已启用资源包
+			Tooltip: 将搜索应用于已启用资源包列表。
+		}
+
+		SurveyorEnabled: {
+			Label: 在地图和罗盘上显示旗帜
+			Tooltip: 在地图上显示测量旗，在角色旁显示罗盘箭头。关闭后旗帜与罗盘仍会保留在游戏中。
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: PvP锁定
+
+		Lock: {
+			Label: PvP锁定
+			Tooltip: 已解锁时玩家可自行切换PvP。始终开启或始终关闭会统一设置所有玩家的状态并锁定按钮。
+		}
+
+		Notify: {
+			Label: 锁定消息
+			Tooltip: 玩家尝试切换已锁定的PvP时在聊天中提示。
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: 不透明
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: 半透明
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: 近乎透明
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: 自定义
+			Tooltip: 使用自定义不透明度滑块。
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: 已解锁
+			Tooltip: 玩家可照常切换PvP。
+		}
+
+		AlwaysOn: {
+			Label: 始终开启
+			Tooltip: 所有玩家均处于敌对状态，无法关闭PvP。
+		}
+
+		AlwaysOff: {
+			Label: 始终关闭
+			Tooltip: 所有玩家均处于非敌对状态，无法开启PvP。
+		}
+
+		Tooltip: 服务器如何处理每位玩家的PvP开关。
+	}
+}
+
+Keybinds: {
+	CycleOpacity.DisplayName: 循环切换光标不透明度
+	ToggleGrid.DisplayName: 切换图格网格
+	PeekGrid.DisplayName: 按住显示完整网格
+	ToggleSuppression.DisplayName: 切换粒子屏蔽
+	ToggleFog.DisplayName: 切换移除雾气
+}
+
+Messages: {
+	CompassTracking: 罗盘追踪：{0}
+	TrackAll: 所有旗帜
+	Colour0: 红旗
+	Colour1: 蓝旗
+	Colour2: 绿旗
+	Colour3: 金旗
+	FlagOnMap0: 红色测量旗
+	FlagOnMap1: 蓝色测量旗
+	FlagOnMap2: 绿色测量旗
+	FlagOnMap3: 金色测量旗
+	CompassFeet: "{0}英尺"
+	CompassHere: 此处
+	OpacityChanged: 光标不透明度已设为{0}（{1}%）
+	GridHidden: 图格网格已隐藏
+	GridShown: 图格网格已显示，不透明度为{0}%
+	ParticleEnabled: 已开启粒子屏蔽。
+	ParticleDisabled: 已关闭粒子屏蔽。
+	FogEnabled: 已开启移除雾气
+	FogDisabled: 已关闭移除雾气
+	LockedOn: 此服务器强制开启PvP。
+	LockedOff: 此服务器强制关闭PvP。
+	HostOnly: 只有主机才能更改PvP锁定。
+	LockChanged: PvP锁定已设为{0}。
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: 查看或更改PvP锁定。
+	Invalid: 用法：/pvp <on|off|unlocked|status>
+	Status: 当前PvP锁定：{0}。
+	SaveFailed: 无法保存PvP锁定设置。
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: 测量旗
+		Tooltip:
+			'''
+			插下一面会显示在地图上的小旗。
+			右键点击已放置的旗帜可更改颜色。
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: 测量罗盘
+		Tooltip:
+			'''
+			携带时箭头会指向最近的旗帜。
+			使用可选择追踪所有旗帜或只追踪一种颜色。
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: 测量旗

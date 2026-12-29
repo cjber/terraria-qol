@@ -1,0 +1,270 @@
+SearchPlaceholder: Ressourcenpakete suchen...
+SearchHelp: Durchsuche alle Felder oder wähle mit name:, author:, desc: oder file: ein Feld. Setze Wortgruppen in Anführungszeichen und schließe Wörter mit einem vorangestellten - aus.
+AvailableFiltered: Verfügbare Pakete ({Matched} von {Total})
+EnabledFiltered: Aktivierte Pakete ({Matched} von {Total})
+
+Configs: {
+	QoLConfig: {
+		DisplayName: Einstellungen
+
+		Headers: {
+			Cursor: Cursor
+			TileGrid: Feldraster
+			ParticleEffects: Partikeleffekte
+			RemoveFog: Nebel
+			PackSearch: Ressourcenpaketsuche
+			Surveyor: Vermesserflaggen
+		}
+
+		CursorEnabled: {
+			Label: Cursoroptionen aktivieren
+			Tooltip: Schaltet Cursordeckkraft, Gegenstandssymbol und Wechseltaste ein oder aus.
+		}
+
+		CursorOpacityMode: {
+			Label: Cursordeckkraft
+			Tooltip: Deckkraft des Mauszeigers. Blickdicht entspricht dem Original, durchscheinend 60%, fast transparent 25%. Benutzerdefiniert nutzt deinen Wert.
+		}
+
+		CursorCustomOpacityPercent: {
+			Label: Eigene Deckkraft
+			Tooltip: Deckkraft bei „Benutzerdefiniert“, von 5% bis 100%.
+		}
+
+		CursorShowHeldItem: {
+			Label: Gehaltenen Gegenstand anzeigen
+			Tooltip: Zeigt im Spiel das Symbol des gewählten Schnellleistengegenstands neben dem Cursor.
+		}
+
+		CursorKeepOpaqueInUi: {
+			Label: Blickdicht in Menüs und Oberfläche
+			Tooltip: Hält den Cursor in Inventar, Karte, Chat und anderen Menüs voll sichtbar.
+		}
+
+		CursorHeldItemScale: {
+			Label: Symbolgröße
+			Tooltip: Größe des Gegenstandssymbols neben dem Cursor.
+		}
+
+		CursorHeldItemOpacityPercent: {
+			Label: Symboldeckkraft
+			Tooltip: Deckkraft des Gegenstandssymbols neben dem Cursor.
+		}
+
+		TileGridEnabled: {
+			Label: Feldrasteroptionen aktivieren
+			Tooltip: Schaltet Deckkraft, Ausblenden bei Bewegung und Bosskämpfen sowie Schnelltasten für das Raster um.
+		}
+
+		TileGridOpacityPercent: {
+			Label: Rasterdeckkraft (%)
+			Tooltip: 100% entspricht dem Original, 0% blendet das Raster aus, bis zu 300% macht es heller. Einschalten unter Einstellungen > Oberfläche > Feldraster.
+		}
+
+		TileGridMovementFadePercent: {
+			Label: Bei Bewegung ausblenden (%)
+			Tooltip: 100% blendet das Raster beim Bewegen wie gewohnt aus, 0% behält die gewählte Deckkraft.
+		}
+
+		TileGridHideDuringBosses: {
+			Label: Bei Bosskämpfen ausblenden
+			Tooltip: Verbirgt das Feldraster, solange ein Boss lebt.
+		}
+
+		ParticleEffectsEnabled: {
+			Label: Effekte unterdrücken
+			Tooltip: Hauptschalter, standardmäßig aus. Unterdrückt Staub, Partikel und Körperteile. Ausgeschaltet bleiben die Originaleffekte.
+		}
+
+		ParticleEffectsDisableDust: {
+			Label: Staub deaktivieren
+			Tooltip: Bei aktiver Unterdrückung wird vorhandener Staub entfernt und kein neuer erzeugt.
+		}
+
+		ParticleEffectsDisableParticles: {
+			Label: Partikeleffekte deaktivieren
+			Tooltip: Bei aktiver Unterdrückung werden Partikeleffekte wie Waffenspuren entfernt und blockiert.
+		}
+
+		ParticleEffectsDisableGore: {
+			Label: Körperteile deaktivieren
+			Tooltip: Bei aktiver Unterdrückung werden herumfliegende Körperteile entfernt und blockiert.
+		}
+
+		ParticleEffectsOnlyDuringBossFights: {
+			Label: Nur bei Bosskämpfen
+			Tooltip: Unterdrückt Effekte nur, solange ein Boss lebt. Sonst bleibt alles wie gewohnt.
+		}
+
+		ParticleEffectsIncludeEvents: {
+			Label: Auch bei Ereignissen
+			Tooltip: Erweitert „Nur bei Bosskämpfen“ auf Invasionen, Blutmond, Sonnenfinsternis, Frostmond, Kürbismond und Schleimregen.
+		}
+
+		RemoveFogEnabled: {
+			Label: Nebel entfernen
+			Tooltip: Entfernt den Nebel an der Oberfläche. Die Regler unten bestimmen, wie viel jeder Schicht sichtbar bleibt.
+		}
+
+		RemoveFogRainMistOpacity: {
+			Label: Deckkraft des Regendunsts
+			Tooltip: 0% entfernt diese Schicht, 100% behält das Original bei.
+		}
+
+		RemoveFogGraveyardFogOpacity: {
+			Label: Deckkraft des Friedhofsnebels
+			Tooltip: 0% entfernt diese Schicht, 100% behält das Original bei.
+		}
+
+		PackSearchEnabled: {
+			Label: Paketsuche aktivieren
+			Tooltip: Schaltet Suchleiste und Listenfilter unter Ressourcenpakete um.
+		}
+
+		PackSearchRememberLastQuery: {
+			Label: Letzte Suche merken
+			Tooltip: Behält den Filter beim erneuten Öffnen der Ressourcenpakete bis zum Spielende bei.
+		}
+
+		PackSearchAccentInsensitive: {
+			Label: Akzente ignorieren
+			Tooltip: Findet auch Buchstaben mit Akzent, etwa Café bei der Suche nach cafe.
+		}
+
+		PackSearchAvailablePacks: {
+			Label: Verfügbare Pakete durchsuchen
+			Tooltip: Filtert die Liste der verfügbaren Pakete.
+		}
+
+		PackSearchEnabledPacks: {
+			Label: Aktivierte Pakete durchsuchen
+			Tooltip: Filtert die Liste der aktivierten Pakete.
+		}
+
+		SurveyorEnabled: {
+			Label: Flaggen auf Karte und Kompass anzeigen
+			Tooltip: Zeigt Vermesserflaggen auf der Karte und den Kompasspfeil neben deiner Figur. Ausgeschaltet bleiben Flaggen und Kompass im Spiel.
+		}
+	}
+
+	PvpLockConfig: {
+		DisplayName: PvP-Sperre
+
+		Lock: {
+			Label: PvP-Sperre
+			Tooltip: Freigeschaltet lässt Spieler selbst entscheiden. Immer an und Immer aus legen PvP für alle fest und sperren die Taste.
+		}
+
+		Notify: {
+			Label: Sperrmeldungen
+			Tooltip: Zeigt eine Chatmeldung beim Versuch, gesperrtes PvP umzuschalten.
+		}
+	}
+
+	CursorOpacity: {
+		Opaque: {
+			Label: Blickdicht
+			Tooltip: ""
+		}
+
+		Translucent: {
+			Label: Durchscheinend
+			Tooltip: ""
+		}
+
+		NearTransparent: {
+			Label: Fast transparent
+			Tooltip: ""
+		}
+
+		Custom: {
+			Label: Benutzerdefiniert
+			Tooltip: Nutze den Regler „Eigene Deckkraft“.
+		}
+
+		Tooltip: ""
+	}
+
+	PvpLockMode: {
+		Unlocked: {
+			Label: Freigeschaltet
+			Tooltip: Spieler schalten PvP wie gewohnt um.
+		}
+
+		AlwaysOn: {
+			Label: Immer an
+			Tooltip: Alle Spieler sind feindlich und können PvP nicht ausschalten.
+		}
+
+		AlwaysOff: {
+			Label: Immer aus
+			Tooltip: Niemand ist feindlich und niemand kann PvP einschalten.
+		}
+
+		Tooltip: Legt fest, wie der Server den PvP-Schalter der Spieler behandelt.
+	}
+}
+
+Keybinds: {
+	CycleOpacity.DisplayName: Cursordeckkraft wechseln
+	ToggleGrid.DisplayName: Feldraster umschalten
+	PeekGrid.DisplayName: Für volles Feldraster gedrückt halten
+	ToggleSuppression.DisplayName: Partikelunterdrückung umschalten
+	ToggleFog.DisplayName: Nebelentfernung umschalten
+}
+
+Messages: {
+	CompassTracking: Kompassziel: {0}
+	TrackAll: alle Flaggen
+	Colour0: rote Flaggen
+	Colour1: blaue Flaggen
+	Colour2: grüne Flaggen
+	Colour3: goldene Flaggen
+	FlagOnMap0: Rote Vermesserflagge
+	FlagOnMap1: Blaue Vermesserflagge
+	FlagOnMap2: Grüne Vermesserflagge
+	FlagOnMap3: Goldene Vermesserflagge
+	CompassFeet: "{0} Fuß"
+	CompassHere: Hier
+	OpacityChanged: Cursordeckkraft: {0} ({1}%)
+	GridHidden: Feldraster ausgeblendet
+	GridShown: Feldraster sichtbar: {0}%
+	ParticleEnabled: Partikelunterdrückung an.
+	ParticleDisabled: Partikelunterdrückung aus.
+	FogEnabled: Nebelentfernung an
+	FogDisabled: Nebelentfernung aus
+	LockedOn: Dieser Server erzwingt PvP.
+	LockedOff: Dieser Server verbietet PvP.
+	HostOnly: Nur der Host kann die PvP-Sperre ändern.
+	LockChanged: PvP-Sperre geändert: {0}.
+}
+
+Command: {
+	Usage: /pvp <on|off|unlocked|status>
+	Description: PvP-Sperre anzeigen oder ändern.
+	Invalid: Verwendung: /pvp <on|off|unlocked|status>
+	Status: PvP-Sperre: {0}.
+	SaveFailed: PvP-Sperre konnte nicht gespeichert werden.
+}
+
+Items: {
+	SurveyorFlag: {
+		DisplayName: Vermesserflagge
+		Tooltip:
+			'''
+			Stellt einen Wimpel auf, der auf der Karte erscheint.
+			Rechtsklick ändert die Farbe der Flagge.
+			'''
+	}
+
+	SurveyorCompass: {
+		DisplayName: Vermesserkompass
+		Tooltip:
+			'''
+			Trage ihn, damit ein Pfeil zur nächsten Flagge zeigt.
+			Benutze ihn, um alle Flaggen oder eine Farbe zu verfolgen.
+			'''
+	}
+}
+
+Tiles.SurveyorFlagTile.MapEntry: Vermesserflagge

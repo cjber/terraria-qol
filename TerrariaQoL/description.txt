@@ -5,3 +5,5 @@ Open Settings > Mod Configuration > Surveyor QoL > Settings for the client optio
 The PvP lock is a server-side setting in Settings > Mod Configuration > Surveyor QoL > PvP Lock, with /pvp on, /pvp off, /pvp unlocked and /pvp status for the host or server console.
 
 Client options change only your own screen and store no world data. Install it on the server and on each client to use the PvP lock in multiplayer.
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
