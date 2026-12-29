@@ -31,6 +31,8 @@ public class SurveyorFlagTile : ModTile
 
         TileObjectData.newTile.CopyFrom(TileObjectData.Style1xX);
         TileObjectData.newTile.Height = FlagHeight;
+        // The bottom frame has three transparent rows below the base.
+        TileObjectData.newTile.DrawYOffset = 3;
         TileObjectData.newTile.CoordinateHeights = new[] { 16, 16, 16 };
         TileObjectData.newTile.Origin = new Point16(0, FlagHeight - 1);
         TileObjectData.newTile.StyleHorizontal = true;
