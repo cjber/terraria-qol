@@ -431,6 +431,7 @@ run_client() {
 run_client "$scratch/client-world.log"
 
 python3 - "$out" <<'PY'
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -457,12 +458,19 @@ names = [
 ]
 # Daylight scenes must not be dark; the Resource Packs menu is a dark panel on a dark background.
 max_dark = {"resource-packs.png": 0.5}
-failed = False
+failed = set()
+# Passing shots are copied even when others fail; CAPTURE_SHOTS=a,b judges and copies only those.
+only = os.environ.get("CAPTURE_SHOTS", "").replace(",", " ").split()
+if only:
+    unknown = set(only) - {name[:-4] for name in names}
+    if unknown:
+        sys.exit(f"unknown CAPTURE_SHOTS: {', '.join(sorted(unknown))}")
+    names = [name for name in names if name[:-4] in only]
 for name in names:
     path = out / name
     if not path.is_file():
         print(f"missing capture {path}", file=sys.stderr)
-        failed = True
+        failed.add(name)
         continue
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -477,18 +485,18 @@ for name in names:
         qp = list(q.resize((80, 45)).getdata())
         if sum(1 for r, g, b in qp if r + g + b < 15) / len(qp) > 0.6 and name != "resource-packs.png":
             print("  rejected: a quadrant is mostly pure black", file=sys.stderr)
-            failed = True
+            failed.add(name)
             break
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
-        failed = True
+        failed.add(name)
     if mean < 20.0 or std < 8.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
-        failed = True
+        failed.add(name)
     limit = max_dark.get(name, 0.15)
     if dark > limit:
         print(f"  rejected: too many dark pixels ({dark:.2f} over {limit})", file=sys.stderr)
-        failed = True
+        failed.add(name)
 import numpy as np
 pairs = [
     ("cursor.png", "cursor-opaque.png", 30),
@@ -497,6 +505,12 @@ pairs = [
     ("fog-vanilla.png", "fog.png", 50000),
 ]
 for first, second, minimum in pairs:
+    if first not in names and second not in names:
+        continue
+    if {first, second} & failed or not (out / first).is_file() or not (out / second).is_file():
+        print(f"  rejected: {first} and {second} are a pair and one of them failed", file=sys.stderr)
+        failed.update((first, second))
+        continue
     a = np.asarray(Image.open(out / first).convert("RGB"), dtype=int)
     b = np.asarray(Image.open(out / second).convert("RGB"), dtype=int)
     changed = int((np.abs(a - b).sum(axis=2) > 40).sum())
@@ -506,11 +520,13 @@ for first, second, minimum in pairs:
     print(f"{first} vs {second}: {changed} changed pixels")
     if changed < minimum:
         print(f"  rejected: the pair looks the same ({changed} < {minimum})", file=sys.stderr)
-        failed = True
-if failed:
-    sys.exit(1)
+        failed.update((first, second))
 dest.mkdir(parents=True, exist_ok=True)
-for name in names:
+passed = [name for name in names if name not in failed]
+for name in passed:
     shutil.copyfile(out / name, dest / name)
-print("captured docs/screenshots/" + ", ".join(names))
+print("captured docs/screenshots/" + ", ".join(passed))
+rejected = [name[:-4] for name in names if name in failed]
+if rejected:
+    sys.exit(f"rejected: {', '.join(rejected)}; redo with CAPTURE_SHOTS={','.join(rejected)}")
 PY
